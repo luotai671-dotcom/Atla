@@ -25,8 +25,14 @@ function collectHtmlFiles(dir: string): string[] {
 function routeExistsInDist(pathname: string): boolean {
   if (pathname === '/') return fs.existsSync(path.join(DIST, 'index.html'));
   const clean = pathname.replace(/^\/|\/$/g, '');
-  if (fs.existsSync(path.join(DIST, clean, 'index.html'))) return true;
-  if (fs.existsSync(path.join(DIST, clean))) return true;
+  let decoded = clean;
+  try {
+    decoded = decodeURIComponent(clean);
+  } catch {}
+  for (const candidate of new Set([clean, decoded])) {
+    if (fs.existsSync(path.join(DIST, candidate, 'index.html'))) return true;
+    if (fs.existsSync(path.join(DIST, candidate))) return true;
+  }
   return false;
 }
 
@@ -67,8 +73,9 @@ for (const s of services) {
 for (const file of htmlFiles) {
   const rel = path.relative(DIST, file).replaceAll('\\', '/');
   const html = fs.readFileSync(file, 'utf8');
+  const htmlWithoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 
-  const anchorTags = [...html.matchAll(/<a\b([^>]*)>/gi)];
+  const anchorTags = [...htmlWithoutScripts.matchAll(/<a\b([^>]*)>/gi)];
   for (const match of anchorTags) {
     const attrs = match[1];
     const hrefMatch = attrs.match(/\bhref="([^"]+)"/i);

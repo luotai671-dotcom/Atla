@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+import type { SectionThemeKey } from '@utils/theme';
+
+export async function getStaticPaths() {
+  const [guides, tutorials, tech, wiki, reviews] = await Promise.all([
+    getCollection('guides'),
+    getCollection('tutorials'),
+    getCollection('tech'),
+    getCollection('wiki'),
+    getCollection('reviews'),
+  ]);
+
+  type TagEntry = {
+    title: string;
+    description: string;
+    href: string;
+    theme: SectionThemeKey;
+    badgeText: string;
+    metaText: string;
+    tags: string[];
+  };
+
+  const map = new Map<string, TagEntry[]>();
+  const push = (tag: string, entry: TagEntry) => {
+    const arr = map.get(tag) || [];
+    arr.push(entry);
+    map.set(tag, arr);
+  };
+
+  for (const g of guides) {
+    for (const t of g.data.tags) {
+      push(t, {
+        title: g.data.title,
+        description: g.data.description,
+        href: `/guides/${g.id}/`,
+        theme: g.data.section,
+        badgeText: g.data.categoryLabel,
+        metaText: g.data.readingTime,
+        tags: g.data.tags,
+      });
+    }
+  }
+  for (const item of tutorials) {
+    for (const t of item.data.tags) {
+      push(t, {
+        title: item.data.title,
+        description: item.data.description,
+        href: `/tutorials/${item.id}/`,
+        theme: 'tutorials',
+        badgeText: item.data.categoryLabel,
+        metaText: item.data.readingTime,
+        tags: item.data.tags,
+      });
+    }
+  }
+  for (const item of tech) {
+    for (const t of item.data.tags) {
+      push(t, {
+        title: item.data.title,
+        description: item.data.description,
+        href: `/tech/${item.id}/`,
+        theme: 'tech',
+        badgeText: item.data.categoryLabel,
+        metaText: item.data.readingTime,
+        tags: item.data.tags,
+      });
+    }
+  }
+  for (const item of wiki) {
+    for (const t of item.data.tags) {
+      push(t, {
+        title: item.data.title,
+        description: item.data.description,
+        href: `/wiki/${item.id}/`,
+        theme: 'wiki',
+        badgeText: item.data.categoryLabel,
+        metaText: item.data.readingTime,
+        tags: item.data.tags,
+      });
+    }
+  }
+  for (const item of reviews) {
+    for (const t of item.data.tags || []) {
+      push(t, {
+        title: item.data.title,
+        description: item.data.description,
+        href: `/reviews/${item.id}/`,
+        theme: 'reviews',
+        badgeText: `${item.data.brandName}评测`,
+        metaText: item.data.readingTime,
+        tags: item.data.tags || [],
+      });
+    }
+  }
+
+  return [...map.entries()].map(([tag, items]) => ({
+    params: { tag },
+    props: { tag, items },
+  }));
+}
+
+interface Props {
+  tag: string;
+  items: Array<{
+    title: string;
+    description: string;
+    href: string;
+    theme: SectionThemeKey;
+    badgeText: string;
+    metaText: string;
+    tags: string[];
+  }>;
+}
+
+const { tag, items } = Astro.props;
+---
+
+<CategoryLayout
+  title={`标签：#${tag} — 相关专题、教程与技术解析`}
+  description={`汇聚机场 Atlas 站内全部标注为 #${tag} 的深度专题、教程、评测与技术百科内容。`}
+  theme="wiki"
+  eyebrow={`标签聚合 · #${tag}`}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '标签索引', href: '/tags/' },
+    { label: `#${tag}` },
+  ]}
+  stats={[
+    { label: '当前标签', value: `#${tag}` },
+    { label: '关联页面数', value: `${items.length} 篇` },
+  ]}
+>
+  <div class="grid-3">
+    {items.map((item) => (
+      <TopicCard
+        title={item.title}
+        description={item.description}
+        href={item.href}
+        theme={item.theme}
+        badgeText={item.badgeText}
+        metaText={item.metaText}
+        tags={item.tags}
+      />
+    ))}
+  </div>
+</CategoryLayout>

@@ -17,6 +17,7 @@ const PROBE_URLS = [
   '/reviews/',
   '/reviews/shandianshu-review/',
   '/reviews/dalaoyun-review/',
+  '/reviews/feiv-review/',
   '/brands/',
   '/brands/shandianshu/',
   '/brands/dalaoyun/',
@@ -24,11 +25,18 @@ const PROBE_URLS = [
   '/go/shandianshu/',
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
+  '/tutorials/shadowrocket-guide/',
   '/tech/',
   '/tech/iepl-vs-iplc-routes/',
+  '/tech/hysteria2-protocol/',
   '/speedlab/',
   '/wiki/',
   '/wiki/bgp-anycast-explained/',
+  '/wiki/tun-mode-guide/',
+  '/guides/',
+  '/guides/airport-recommend/',
+  '/tools/',
+  '/tags/',
   '/compare/',
   '/risk-alerts/',
   '/faq/',
@@ -48,6 +56,13 @@ const BROWSER_ROUTES = [
   '/brands/',
   '/brands/shandianshu/',
   '/reviews/shandianshu-review/',
+  '/reviews/feiv-review/',
+  '/tutorials/shadowrocket-guide/',
+  '/tech/hysteria2-protocol/',
+  '/wiki/tun-mode-guide/',
+  '/guides/',
+  '/tools/',
+  '/tags/',
   '/go/shandianshu/',
 ];
 
@@ -343,6 +358,64 @@ async function run() {
       throw new Error(`Mobile drawer interaction failed: ${JSON.stringify(mobileInteractive)}`);
     }
     console.log(`MOBILE INTERACTION PASSED: ${JSON.stringify(mobileInteractive)}`);
+
+    // 4. Decision Tools (/tools/) & Brands Search + CouponCopy verification on desktop
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await cdp.send('Page.navigate', { url: `${BASE_URL}/tools/` });
+    await sleep(900);
+
+    const toolsCheck = await cdp.eval(`(() => {
+      const monthsSel = document.querySelector('[data-pc-months]');
+      monthsSel.value = '3';
+      monthsSel.dispatchEvent(new Event('change', { bubbles: true }));
+      const totalAfter = document.querySelector('[data-pc-total]')?.textContent?.trim();
+
+      const budgetSel = document.querySelector('[data-bs-budget]');
+      budgetSel.value = '999';
+      budgetSel.dispatchEvent(new Event('change', { bubbles: true }));
+      const budgetAllCount = Array.from(document.querySelectorAll('[data-bs-item]')).filter(el => !el.hidden).length;
+
+      const osSel = document.querySelector('[data-cc-os]');
+      osSel.value = 'iOS';
+      osSel.dispatchEvent(new Event('change', { bubbles: true }));
+      const iosClients = Array.from(document.querySelectorAll('[data-cc-item]')).filter(el => !el.hidden).length;
+
+      return { totalAfter, budgetAllCount, iosClients };
+    })()`);
+
+    if (!toolsCheck.totalAfter || toolsCheck.totalAfter === '¥8.00') {
+      throw new Error(`PriceCalculator did not recalculate on /tools/: ${JSON.stringify(toolsCheck)}`);
+    }
+    if (toolsCheck.budgetAllCount !== 23) {
+      throw new Error(`BudgetSelector expected 23 items on 'all': ${JSON.stringify(toolsCheck)}`);
+    }
+    if (toolsCheck.iosClients < 1 || toolsCheck.iosClients >= 12) {
+      throw new Error(`ClientCompatChecker iOS filter failed: ${JSON.stringify(toolsCheck)}`);
+    }
+    console.log(`TOOLS INTERACTION PASSED: ${JSON.stringify(toolsCheck)}`);
+
+    await cdp.send('Page.navigate', { url: `${BASE_URL}/brands/` });
+    await sleep(700);
+    const brandsCheck = await cdp.eval(`(() => {
+      const input = document.getElementById('brands-hub-search');
+      input.value = '闪电鼠';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      const visibleBrands = Array.from(document.querySelectorAll('#brands-grid > *')).filter(el => !el.hidden).length;
+      const copyBtn = document.querySelector('[data-copy-coupon]');
+      const beforeText = copyBtn?.textContent?.trim();
+      copyBtn?.click();
+      return { visibleBrands, hasCopyBtn: Boolean(copyBtn), beforeText };
+    })()`);
+
+    if (brandsCheck.visibleBrands !== 1 || !brandsCheck.hasCopyBtn) {
+      throw new Error(`Brands hub search or CouponCopy failed: ${JSON.stringify(brandsCheck)}`);
+    }
+    console.log(`BRANDS & COUPON PASSED: ${JSON.stringify(brandsCheck)}`);
     console.log('ALL RUNTIME VERIFICATION CHECKS PASSED.');
   } finally {
     try { cdp?.close(); } catch {}

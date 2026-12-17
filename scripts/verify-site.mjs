@@ -11,21 +11,27 @@ const REQUIRED_ROUTES = [
   '/budget/',
   '/one-yuan/',
   '/reviews/',
-  '/reviews/shandianshu-review/',
-  '/reviews/dalaoyun-review/',
+  ...services.map((s) => `/reviews/${s.id}-review/`),
   '/brands/',
   ...services.map((s) => `/brands/${s.id}/`),
   ...services.map((s) => `/go/${s.id}/`),
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
+  '/tutorials/shadowrocket-guide/',
   '/tutorials/sing-box-atlas-guide/',
   '/tech/',
   '/tech/iepl-vs-iplc-routes/',
   '/tech/vless-reality-protocol/',
+  '/tech/hysteria2-protocol/',
   '/speedlab/',
   '/wiki/',
   '/wiki/bgp-anycast-explained/',
   '/wiki/unlock-streaming-guide/',
+  '/wiki/tun-mode-guide/',
+  '/guides/',
+  '/guides/airport-recommend/',
+  '/tools/',
+  '/tags/',
   '/compare/',
   '/risk-alerts/',
   '/faq/',
@@ -46,7 +52,14 @@ const REQUIRED_ASSETS = [
 function routeToFile(route) {
   if (route === '/') return path.join(DIST, 'index.html');
   const trimmed = route.replace(/^\/|\/$/g, '');
-  return path.join(DIST, trimmed, 'index.html');
+  const direct = path.join(DIST, trimmed, 'index.html');
+  if (fs.existsSync(direct)) return direct;
+  try {
+    const decoded = decodeURIComponent(trimmed);
+    const decodedFile = path.join(DIST, decoded, 'index.html');
+    if (fs.existsSync(decodedFile)) return decodedFile;
+  } catch {}
+  return direct;
 }
 
 function collectHtmlFiles(dir) {
@@ -123,9 +136,10 @@ for (const file of htmlFiles) {
     errors.push(`Suspiciously thin <main> content (${mainTextLen} chars) in ${rel}`);
   }
 
+  const htmlWithoutScripts = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   const anchorRegex = /<a\b[^>]*href="([^"]+)"[^>]*>/gi;
   let m;
-  while ((m = anchorRegex.exec(html)) !== null) {
+  while ((m = anchorRegex.exec(htmlWithoutScripts)) !== null) {
     const href = m[1];
     if (href.includes('sitemap')) {
       sitemapExposed.push(`${rel} -> ${href}`);

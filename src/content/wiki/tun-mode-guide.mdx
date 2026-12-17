@@ -1,0 +1,37 @@
+---
+title: "TUN 模式完整解析：虚拟网卡接管、权限配置与常见副作用处理"
+description: "详解代理客户端 TUN 模式的工作原理、与系统代理的本质差别，以及 Windows/macOS 下安装服务权限和路由回环避免方法。"
+categoryLabel: "故障排查"
+primaryKeyword: "TUN模式指南"
+directAnswer: "TUN 模式在操作系统内核三层创建虚拟网络适配器，作为全局默认网关接管所有进程发出的 IP 数据包（包括不支持系统代理的终端 CLI、游戏客户端和 UDP 流量）。首次在 Windows 启用通常需要安装服务模式以获取最高网卡路由修改权。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "6 分钟"
+tags: ["TUN模式", "虚拟网卡", "Service Mode", "配置指南"]
+featured: false
+faq:
+  - question: "打开 TUN 模式后，还需要同时开启“系统代理”吗？"
+    answer: "通常不需要。同时开启系统代理与 TUN 会让部分流量多绕一次本地端口并可能增加规则冲突；纯用 TUN 时保持系统代理关闭即可，只有极少数强制校验本地端口的独立插件除外。"
+  - question: "为什么开了 TUN 模式反而无法打开或者比系统代理感觉更慢？"
+    answer: "原因主要有三点：虚拟网卡驱动堆栈（如 gVisor vs System）选择不当、本地防火墙（如 Windows Defender / 第三方安全管家）持续扫描虚拟网卡数据包，或未排除局域网网段引发冲突。"
+---
+
+初次使用 [Clash Verge Rev](/tutorials/clash-verge-quickstart/)、[FlClash](/tutorials/flclash-guide/) 或 [sing-box](/tutorials/sing-box-atlas-guide/) 的用户经常困惑界面上两个并排的开关：**“系统代理（System Proxy）”** 与 **“TUN 模式”**。为什么有时候浏览器畅通无阻，终端执行 `git push` 或某些海外桌面软件却纹丝不动？答案就在 TUN 模式。
+
+## 从“礼貌询问”到“强制接管”的层级跨越
+
+常规**系统代理**工作在操作系统应用层：软件向 Windows 注册表写入“本机代理在 `127.0.0.1:7897`”。支持读取该设置的程序（Chrome、Edge 等浏览器）就会乖乖把 HTTP/HTTPS 请求转过去；但大批命令行工具、Docker 守护进程、大型 PC 游戏及 Electron 桌面客户端根本不理会系统代理，直接朝本地网关直连发包，自然纷纷报错超时。
+
+**TUN（Tunnel，网络层虚拟网卡）** 彻底绕过这一缺陷：它在操作系统内核底层直接注册一块名为 `Meta` 或 `utun` 的虚拟网卡，并通过修改系统路由表（将 `0.0.0.0/1` 与 `128.0.0.0/1` 指向虚拟网卡），把电脑上**所有软件产生的全部 TCP/UDP 流量在网卡出口前无差别捕获**，统一送入代理核心按规则（Rule）分流。
+
+## Windows 与 macOS 启用 TUN 的核心注意事项
+
+1. **Windows 必须安装服务模式（Service Mode）**：在普通用户权限下，Windows 不允许普通程序随意接管系统路由表和虚拟网卡驱动（Wintun）。打开 TUN 按钮变灰或无效时，请先在软件“设置 → 服务模式”中点击安装系统服务，或首次以管理员身份运行软件完成授权。
+2. **协议栈选择（`system` vs `gVisor` / `mixed`）**：
+   - `system` 栈直接使用操作系统底层 TCP/IP 协议栈，速度最快、CPU 占用最低，适合绝大多数 Windows 10/11 与 macOS；
+   - `mixed` 栈常见于默认推荐配置，用 system 处理 TCP 并由 gVisor 处理复杂 UDP，兼顾稳定性与吞吐表现。
+3. **局域网与企业内网跳过（`auto-route` / `route-exclude-address`）**：如果公司同时运行着局域网 NAS 共享或内网 VPN（如 EasyConnect），需确认配置文件中已保留私有网段（`192.168.0.0/16`、`10.0.0.0/8`）不被虚拟网卡死抓，否则公司内网打卡和打印机访问会失效。
+
+## 常见副作用与快速回退
+
+开启 TUN 后若出现本地网速骤降或安全软件频繁弹出高 CPU 警告，首先检查第三方杀毒软件是否开启了“深度流量防护”导致对虚拟网卡流量反复加解密校验。若只在浏览器查阅网页文档，建议日常仅开启轻便的[系统代理模式](/wiki/system-proxy-guide/)，待运行开发工具或跨区应用时再打开 TUN，按需切换最为从容稳妥。

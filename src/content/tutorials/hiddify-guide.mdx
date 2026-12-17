@@ -1,0 +1,74 @@
+---
+title: "Hiddify 使用教程：基于 sing-box 的开源全平台极简客户端"
+description: "详解 Hiddify Next 全平台开源客户端的官方发布源、一键订阅导入、自动格式转换、分流模式切换与常见连接故障排查。"
+categoryLabel: "全平台教程"
+primaryKeyword: "Hiddify 教程"
+directAnswer: "Hiddify（Hiddify-app）是一款基于 sing-box 内核打造、界面极简现代的开源全平台代理客户端，完整覆盖 Windows、macOS、Linux、iOS 与 Android，能自动吞吐兼容几乎所有机场订阅格式，官方仓库为 github.com/hiddify/hiddify-app。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["Hiddify", "sing-box", "全平台", "VLESS"]
+faq:
+  - question: "Hiddify 和原生 sing-box 客户端有什么区别？"
+    answer: "原生 sing-box 客户端要求服务商下发严格的 JSON 格式配置；而 Hiddify 在底层 sing-box 之上自研了一套强兼容解析前端，哪怕机场只提供普通的 Clash YAML 或 V2Ray Base64 链接，Hiddify 也能自动识别并转化运行。"
+  - question: "Hiddify 在哪里下载最安全？"
+    answer: "唯一开源发布源为 GitHub hiddify/hiddify-app 仓库；同时在非大陆区 App Store 与 Google Play 商店也可搜索安装官方正版。"
+  - question: "新手使用 Hiddify 需要自己写复杂分流规则吗？"
+    answer: "不需要。在 Hiddify 设置里把区域预设（Region）选为对应所在国家（如 China），系统就会自动配置好国内直连与海外代理的平衡分流规则，开箱即用。"
+---
+
+## 工具简介与官方核实地址
+
+很多刚接触代理生态的新手常被不同软件的格式限制搞糊涂：“我的机场给了 V2Ray 链接能导入这个吗？只有 Clash 链接能用 sing-box 吗？”为了解决这种格式割裂感，开源项目 **Hiddify**（原名 `Hiddify Next`）应运而生。它底层跑的是高性能现代核心 `sing-box`，外面则套了一层极简漂亮、支持智能解析转换的全平台图形壳，几乎把所有常见订阅格式一网打尽。
+
+- **官方源码与安装包发布页**：`https://github.com/hiddify/hiddify-app`
+- **开源许可协议**：GPL-3.0 开源免费
+- **全端支持范围**：Windows、macOS、Linux、Android、iOS（海外区 App Store 上架）
+- **核心兼容协议**：`VLESS`、`Reality`、`Hysteria 2`、`TUIC`、`Trojan`、`Shadowsocks`、`SSH`
+
+## 下载安装与开箱初始设置
+
+### 第一步：各平台对应官方安装包挑选
+
+访问官方 GitHub Releases 页面挑选匹配设备环境的安装文件：
+- **Windows**：选择 `Hiddify-Windows-Setup-x64.exe` 或绿色便携压缩包；
+- **macOS**：支持通用 `.dmg` 安装包（拖拽入 Applications 即可）；
+- **Android**：常规手机下载 `Hiddify-Android-arm64.apk`；
+- **iOS**：通过海外个人 Apple ID 在 App Store 搜索 `Hiddify` 获取，免去签名过期烦恼。
+
+### 第二步：务必先配置“区域预设（Region）”
+
+首次进入 Hiddify 主界面的那一刻，建议先别急着点连接，而是进 **设置（Settings） → 配置选项（Config Options）** 把 **区域（Region）** 切换为 **`中国（China）`**。这一步非常关键——Hiddify 会自动启用针对中国大陆网络环境优化的内建分流规则集，确保后续启用代理后国内日常网站依然直接走本地宽带不绕路。
+
+## 订阅导入与一键连接实操
+
+### 1. 复制机场订阅一键导入
+
+登录你在机场 Atlas 选定的服务商面板（全库 23 家均支持标准 `VLESS`，参见 [品牌数据库](/brands/)），复制任意标准的通用订阅或 Clash 订阅 URL：
+1. 在 Hiddify 主页点击中央大号 **`+ 新的配置文件（New Profile）`**。
+2. 选择 **从剪贴板添加（Add from Clipboard）** 或手动粘贴 URL。
+3. Hiddify 会自动联网解析所有节点并转换入 sing-box 内核结构，几秒钟后主屏卡片就会展示可用的流量余额和到期时间。
+
+### 2. 启动连接与挑选延迟最优节点
+
+回到首页，直接点击巨大的圆形 **“点击连接”** 按钮：
+- 软件底部或顶部的“代理（Proxies）”标签里会展示机场全套地区节点列表；
+- 建议从默认的“自动选择”切换到“手动挑选”，点击右上角测速图标获取真实延迟，选定延迟稳定且标明 `1x` 倍率的节点作为主力。
+
+### 3. 桌面端连接模式切换（System Proxy vs VPN）
+
+点击 Hiddify 主页右上角的设置调节图标，可以看到模式选项：
+- **系统代理（System Proxy）**：普通浏览器查阅资料推荐模式，无需管理员提权，开关最轻快；
+- **VPN（即 TUN 模式）**：需要用终端命令行、玩跨区桌面应用或者确保全域流量无遗漏接管时开启（Windows 下需要右键以管理员身份启动 Hiddify 才能开启此项）。
+
+## 常见故障排查与排错清单
+
+1. **点击连接后提示 `TUN interface failed` 或权限不足**：Windows 电脑如果勾选了 VPN/TUN 模式，必须彻底退出软件后“右键 → 以管理员身份运行”；若只浏览网页，切回 `System Proxy` 模式即可免权限正常跑通。
+2. **国内 App 打开变慢或打不开**：第一时间核查刚才提到的 **区域（Region）** 是否仍停留在 `Other`，必须改回 `China` 才能生效国内直连分流规则。
+3. **订阅拉取报错 SSL 或无法解析**：先确认本地网络时间是否准确；若服务商域名被本地运营商临时阻断解析，可尝试在手机切 5G 流量刷新一次订阅，或查阅 [订阅更新失败排查](/wiki/subscription-failed-fix/)。
+
+## 相关教程与站内链接
+
+- 探索底层同源核心：[sing-box 全平台指南](/tutorials/sing-box-atlas-guide/)
+- 对比另一款双格式通吃软件：[Karing 使用教程](/tutorials/karing-guide/)
+- 快速查询支持协议：[12 款客户端兼容性查询器](/tools/)

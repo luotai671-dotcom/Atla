@@ -1,0 +1,69 @@
+---
+title: "Shadowrocket 小火箭使用教程：iOS 安装、订阅导入与分流规则配置"
+description: "详解 Apple iOS 生态主力工具 Shadowrocket 的 App Store 正版获取途径、一键导入机场订阅、全局路由配置与常见断流排查。"
+categoryLabel: "iOS 教程"
+primaryKeyword: "Shadowrocket 教程"
+directAnswer: "Shadowrocket（俗称小火箭）是 iOS / iPadOS 上生态最成熟、占用极低的付费买断制代理客户端，全面兼容 VLESS、Reality、Trojan、Shadowsocks 与 Hysteria 2，唯一官方下载渠道为非国区 App Store（apps.apple.com/app/shadowrocket/id932747118）。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "8 分钟"
+tags: ["Shadowrocket", "iOS", "iPadOS", "小火箭"]
+faq:
+  - question: "为什么在中国大陆区 App Store 里搜不到 Shadowrocket？"
+    answer: "因区域应用商店上架政策限制，Shadowrocket 未在中国大陆区展示，需要切换至美区、港区或日区等非大陆 Apple ID 登录 App Store 搜索购买并下载安装。"
+  - question: "可以在网上随便找别人免费分享的 Apple ID 直接在手机设置里登录 iCloud 下载小火箭吗？"
+    answer: "绝对禁止在“系统设置 - iCloud”登录陌生共享账号，否则存在设备被远程抹除锁死（变砖）的高风险！仅可在 App Store 商店右上角安全切换已购账号，且更建议自行注册个人外区账号独立买断（仅 $2.99 美元）。"
+  - question: "Shadowrocket 连上之后国内 App 和微信消息变慢怎么办？"
+    answer: "进入 Shadowrocket 首页“全局路由（Global Routing）”，把模式从“代理（Proxy）”改为“配置（Config）”即可让国内请求直连。"
+---
+
+## 工具定位与官方核实地址
+
+在苹果 iPhone 与 iPad 生态中，**Shadowrocket**（社区常称“小火箭”）凭借多年的打磨、低至几兆的内存占用以及对新传输协议的闪电跟进，稳居移动端普及率第一的位置。不管是老牌协议还是现代流行的 **`VLESS`**、**`VLESS-Reality`** 与 **`Hysteria 2`**，Shadowrocket 都能以极低的电量消耗常驻后台运行。
+
+- **唯一官方 App Store 分发页**：`https://apps.apple.com/app/shadowrocket/id932747118`
+- **软件性质与定价**：商业买断制（海外区 App Store 一次性购买，无包月内购）
+- **支持平台**：iOS、iPadOS、macOS（仅搭载 Apple Silicon M 系列芯片机型）
+- **支持协议矩阵**：`VLESS`、`Reality`、`Trojan`、`Shadowsocks`、`Hysteria 2`、`TUIC`、`WireGuard`
+
+## 安全获取与安装红线提醒
+
+1. **严禁登录陌生 Apple ID 到系统 iCloud**：任何声称“免费借你账号下小火箭”且要求在“手机设置顶部”登录的教程都极度危险。正确的做法是自己注册一个美区或港区个人 Apple ID，通过合规礼品卡购入正版应用，账号安全百分百掌握在自己手里。
+2. **核对正版图标与开发者信息**：在 App Store 搜索时务必认准开发者为 `Shadow Launch Technology Limited`，不要误装名称近似的国产高仿订阅广告壳。
+
+## 订阅导入与核心配置操作步骤
+
+### 第一步：复制订阅或使用面板一键导入
+
+登录服务商控制面板（例如排名 #1 的 [闪电鼠](/brands/shandianshu/) 或 [23 家机场品牌数据库](/brands/) 内任意服务商）：
+- **网页端直接调起**：在 Safari 浏览器打开机场面板，点击“导入到 Shadowrocket”按钮，系统会自动询问是否在 Shadowrocket 中打开并同步拉取节点列表；
+- **手动复制粘贴**：在后台复制通用订阅或 Shadowrocket 专用 URL，回到小火箭首页点击右上角 `+` 号 → 类型选 **`Subscribe`** → 粘贴 URL → 右上角点击完成保存。
+
+### 第二步：将“全局路由”锁定在“配置（Config）”
+
+很多 iOS 新用户一上手只点顶部连接开关，却忘了看下面那一行的 **全局路由（Global Routing）** 选项：
+- **`配置（Config）`（强烈推荐日常使用）**：严格依照默认或下载的分流规则表判定域名，国内银行、微信、抖音及爱奇艺全部直连，只有需要加速的目标域名才走代理；
+- **`代理（Proxy）`**：所有流量强行穿过海外节点，极度耗电且拖慢国内生活服务软件；
+- **`直连（Direct）`**：仅在排查本地问题时使用，相当于完全关闭代理效果。
+
+### 第三步：连通性测试（Ping）与节点选定
+
+回到首页下拉列表，点击 **“连通性测试”**。Shadowrocket 会快速返回每个节点的毫秒延迟数值；注意默认如果后台设置的是 `TCP` 延迟测试，可在 **设置 → 延迟测试方法** 里把方式切换为 **`CONNECT`**，这样测出来的响应数字才真正包含完整握手耗时。随后点击选择一个绿色且标注 `1x` 倍率的节点，打开最顶部的总开关，首次会弹出 iOS 系统允许添加 VPN 配置弹窗，输入锁屏密码确认即刻生效。
+
+## iOS 端进阶省电与自动化技巧
+
+- **开启订阅自动更新**：在 **设置 → 订阅** 中打开“打开时更新”或“后台自动更新”，这样就算机场服务商轮换了某台服务器的落地 IP，你的小火箭也能保持配置最新。
+- **使用“按需连接”规则**：借助 iOS 快捷指令（Shortcuts）或小火箭内置的按需规则，可以设定连入家庭软路由 Wi-Fi 时自动休眠代理，离开家切回 5G 蜂窝数据时自动亮起，避免内外网双重代理冲突。
+- **挂载去广告与精细分流规则模块**：Shadowrocket 支持直接导入第三方规则配置（`.conf`），在首页底部 **配置（Config）** 标签页添加适合自己日常工作流的社区纯净配置即可（注意切勿使用来源不明修改过默认 DNS 的陌生规则）。
+
+## 常见故障排查与排错清单
+
+1. **连上以后无法加载任何网页，提示 `Timeout`**：优先检查节点订阅是否过期、流量是否耗尽；其次点击首页底部的“配置”，重置使用系统默认自带配置排除了坏规则冲突后重新尝试。
+2. **微信或支付宝在开启时转圈圈**：检查全局路由是否误切成了“代理（Proxy）”，立刻改回“配置（Config）”；如果依然个别国内域名走错路径，检查机场订阅是否附带完整国内直连规则集。
+3. **测试全部超时但确定服务正常**：在 iPhone **设置 → 通用 → 日期与时间** 中打开“自动设置”，修正本地设备时间漂移即可恢复 `VLESS` 正常握手。更多排查指引参阅 [节点超时与连接异常排查](/wiki/node-timeout-fix/)。
+
+## 相关教程与站内链接
+
+- 苹果生态进阶规则选手：[Stash 完全教程](/tutorials/stash-guide/)
+- 桌面端主力软件配置：[Clash Verge Rev 指南](/tutorials/clash-verge-quickstart/)
+- 查全端协议支持表：[客户端兼容性查询器](/tools/)

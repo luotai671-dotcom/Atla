@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import Badge from '@components/ui/Badge.astro';
+
+const collections = await Promise.all([
+  getCollection('guides'),
+  getCollection('tutorials'),
+  getCollection('tech'),
+  getCollection('wiki'),
+  getCollection('reviews'),
+]);
+
+const tagCounts = new Map<string, number>();
+for (const list of collections) {
+  for (const item of list) {
+    for (const tag of item.data.tags || []) {
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    }
+  }
+}
+
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<CategoryLayout
+  title="全站主题标签索引 — 按协议、客户端与选型需求检索"
+  description="汇总机场 Atlas 所有专题文章、深度评测与技术百科的主题标签，支持按标签快速聚合浏览相关页面。"
+  theme="wiki"
+  eyebrow="标签目录 · TAGS"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '标签索引' }]}
+  stats={[
+    { label: '已建立标签数', value: `${tags.length} 个` },
+    { label: '覆盖范围', value: '全站内容矩阵' },
+  ]}
+>
+  <div class="tags-cloud atlas-card">
+    {tags.map(([tag, count]) => (
+      <a class="tag-pill" href={`/tags/${encodeURIComponent(tag)}/`}>
+        <Badge theme="wiki" variant="tint">#{tag}</Badge>
+        <span>{count} 篇</span>
+      </a>
+    ))}
+  </div>
+</CategoryLayout>
+
+<style>
+  .tags-cloud {
+    padding: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .tag-pill:hover {
+    border-color: var(--color-brand-blue);
+  }
+</style>

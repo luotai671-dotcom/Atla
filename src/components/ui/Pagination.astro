@@ -1,0 +1,110 @@
+---
+interface Props {
+  totalItems: number;
+  pageSize: number;
+  rootSelector: string;
+  itemSelector: string;
+}
+
+const { totalItems, pageSize, rootSelector, itemSelector } = Astro.props;
+const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+---
+
+{totalPages > 1 && (
+  <nav
+    class="atlas-pagination"
+    aria-label="分页导航"
+    data-pagination-controls
+    data-root-selector={rootSelector}
+    data-item-selector={itemSelector}
+    data-page-size={pageSize}
+    data-total-pages={totalPages}
+  >
+    <button type="button" class="btn btn--outline" data-page-prev disabled>← 上一页</button>
+    <div class="atlas-pagination__pages" data-page-numbers>
+      {Array.from({ length: totalPages }, (_, i) => (
+        <button
+          type="button"
+          class={`page-num-btn ${i === 0 ? 'is-active' : ''}`}
+          data-page-goto={i + 1}
+        >
+          {i + 1}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="btn btn--outline" data-page-next>下一页 →</button>
+  </nav>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pagination-controls]').forEach((nav) => {
+    const rootSel = nav.dataset.rootSelector || '';
+    const itemSel = nav.dataset.itemSelector || '';
+    const pageSize = Number(nav.dataset.pageSize || 9);
+    const totalPages = Number(nav.dataset.totalPages || 1);
+    const root = document.querySelector(rootSel);
+    if (!root) return;
+
+    const items = Array.from(root.querySelectorAll<HTMLElement>(itemSel));
+    const prevBtn = nav.querySelector<HTMLButtonElement>('[data-page-prev]');
+    const nextBtn = nav.querySelector<HTMLButtonElement>('[data-page-next]');
+    const pageBtns = Array.from(nav.querySelectorAll<HTMLButtonElement>('[data-page-goto]'));
+    let currentPage = 1;
+
+    function renderPage(page: number) {
+      currentPage = Math.min(totalPages, Math.max(1, page));
+      const start = (currentPage - 1) * pageSize;
+      const end = start + pageSize;
+      items.forEach((el, idx) => {
+        el.hidden = idx < start || idx >= end;
+      });
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      pageBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.pageGoto) === currentPage);
+      });
+    }
+
+    prevBtn?.addEventListener('click', () => renderPage(currentPage - 1));
+    nextBtn?.addEventListener('click', () => renderPage(currentPage + 1));
+    pageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => renderPage(Number(btn.dataset.pageGoto || 1)));
+    });
+
+    renderPage(1);
+  });
+</script>
+
+<style>
+  .atlas-pagination {
+    margin-top: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .atlas-pagination__pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .page-num-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-secondary);
+  }
+
+  .page-num-btn.is-active {
+    background: var(--color-brand-blue);
+    border-color: var(--color-brand-blue);
+    color: #FFFFFF;
+  }
+</style>

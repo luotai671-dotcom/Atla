@@ -1,0 +1,74 @@
+---
+title: "Clash Meta 客户端与内核指南：VLESS、Reality 兼容与迁移全解"
+description: "详述 Clash Meta 生态从老旧 Clash 过渡演进的技术背景，解析对 VLESS 与 Hysteria 2 协议的支持及桌面/安卓端迁移方法。"
+categoryLabel: "跨平台教程"
+primaryKeyword: "Clash Meta 教程"
+directAnswer: "Clash Meta 是承接原 Clash 内核并率先扩展支持 VLESS、Reality、Hysteria 2 与 TUIC 等现代协议的开源分支核心（现上游已正式更名为 Mihomo）。官方开源仓库为 github.com/MetaCubeX/mihomo，兼容 Windows、macOS、Linux 与 Android 等多端图形外壳。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["Clash Meta", "Mihomo", "VLESS", "Reality"]
+faq:
+  - question: "网上搜索 Clash Meta 下载时应该下哪一个软件？"
+    answer: "Clash Meta 本身是底层核心引擎（已更名为 Mihomo），普通桌面用户建议直接下载集成了该核心的图形客户端，例如 Clash Verge Rev、FlClash 或 Android 端的 Clash Meta for Android。"
+  - question: "原版 Clash 的 YAML 配置文件可以直接拿给 Clash Meta 用吗？"
+    answer: "绝大多数通用语法完全向下兼容，原版规则和策略组可以直接导入运行；但若需要解析机场提供的 VLESS 或 Hysteria 2 节点，则必须由 Clash Meta/Mihomo 内核承载。"
+  - question: "为什么导入某些机场订阅时提示不支持的协议类型 vless？"
+    answer: "这几乎百分百说明你电脑或手机上运行的还是老版本原版 Clash 内核，更换为集成 Clash Meta（Mihomo）内核的客户端即可立刻识别。"
+---
+
+## 工具背景与官方核实地址
+
+随着早期原版 Clash 停止更新、以及现代传输协议（如 **`VLESS`**、**`VLESS-Reality`**、**`Hysteria 2`**）在抗探测和弱网传输效率上的快速迭代，由社区主导开源重构的 **Clash Meta**（现已正式统一项目名为 `Mihomo`）成为了承接整个规则分流生态的事实标准。
+
+- **官方项目源代码仓库**：`https://github.com/MetaCubeX/mihomo`
+- **开源许可**：GPL-3.0 开源免费
+- **支撑平台范围**：Windows、macOS、Linux、Android（以及 OpenClash 软路由内嵌核心）
+- **核心支持协议**：完整涵盖 `VLESS`、`Trojan`、`Shadowsocks`、`Hysteria 2`、`TUIC`、`WireGuard` 与 `Reality`
+
+## 为什么机场 Atlas 23 家品牌强依赖 Clash Meta 生态
+
+检视机场 Atlas 数据库收录的 23 家品牌（参见 [品牌图鉴库](/brands/)），你会发现传输协议这一栏整齐划一地标注为 **`VLESS`**。而十多年前的老一代 Clash 原版内核压根不认识 `VLESS` 字段——如果你至今还在用老版安装包导入这些服务商提供的托管订阅，客户端要么报解析语法错误，要么把所有 VLESS 节点全部静默忽略，导致列表空空如也。迁移到基于 Clash Meta（Mihomo）的现代生态，是跑通现代专线机场订阅的刚性技术门槛。
+
+## 安装与图形客户端选择对照
+
+因为 Clash Meta 本质上是命令行后台引擎，不同平台用户应选择对应的“前端外壳”安装，无需手动编写复杂命令行启动脚本：
+
+| 终端系统 | 推荐对应图形前端 | 内核接入状态 | 详细图文入口 |
+| --- | --- | --- | --- |
+| Windows / macOS / Linux | **Clash Verge Rev** | 内置最新版 Mihomo（Clash Meta）核心 | [Clash Verge Rev 教程](/tutorials/clash-verge-quickstart/) |
+| 跨平台极简体验 | **FlClash** | Flutter 壳体直接封装 Clash Meta 核心 | [FlClash 使用指南](/tutorials/flclash-guide/) |
+| Android 移动端 | **Clash Meta for Android** | 原生移动版官方分支适配 VLESS | 下文配置步骤详解 |
+| OpenWrt 软路由 | **OpenClash** | 支持在插件更新页切换 Meta 核心 | [OpenClash 部署](/tutorials/openclash-guide/) |
+
+## 订阅导入与核心配置参数要点
+
+### 1. 标准订阅获取与核查
+
+无论在桌面前端还是 Android 移动版中，在机场官网控制面板复制链接时，留意挑选明确标注了 `Clash` 或 `Clash Meta` 格式的托管 URL。若面板只提供了通用地址，客户端一般也能直接识别转化。
+
+### 2. 开启 Meta 专属高级 DNS（Fake-IP / Redir-Host）
+
+Clash Meta 引入了比原版更健壮的异步并发 DNS 解析机制。普通用户保持托管默认 `Fake-IP` 模式即可大幅降低首次打开网页的 DNS 延迟；若你在开发环境下需要直接看到真实的海外目标 IP（例如测试特定 CDN 或终端远程 SSH 调试），可调整为 `Redir-Host` 并在配置中搭配 `geosite` 分流库。
+
+### 3. 合理利用 Geosite 与 Rule-Provider 规则集
+
+与老旧的几千行冗长纯文本域名规则不同，Clash Meta 支持将庞大的分流规则编译为体积极小的二进制 `.mrs` 或 `.srs` 格式，大幅降低手机后台驻留内存，防止在低内存安卓手机上被系统杀后台。
+
+## 从老版本平稳迁移的操作清单
+
+1. **导出并备份个人自定义直连规则**：在卸载旧版软件前，先把平时手动添加的公司内网域名或特别直连项抄录保存。
+2. **彻底退出并卸载旧版系统服务**：尤其是曾经在 Windows 上开启过老版 Clash 虚拟网卡服务的朋友，先点击卸载服务再移除主程序，防止老驱动占用新网卡端口。
+3. **安装新版图形客户端并重新拉取订阅**：直接填入服务商提供的原始 HTTPS 订阅链接更新，切忌把几年前本地陈旧的缓存 `config.yaml` 原封不动拷贝覆盖。
+
+## 常见故障排查与问答
+
+- **提示 `unsupported proxy type: vless`**：确认你没有误装成古老分支，进入软件“内核版本 / Core Version”页核实当前正在运行 `mihomo` / `Clash.Meta`。
+- **开启后部分国内手机银行或网盘打不开**：检查软件内是否选择了 `Global` 模式，或者配置中是否正确加载了国内 IP 段绕过列表，可对照 [系统代理与分流指南](/wiki/system-proxy-guide/) 检查。
+- **安卓端息屏几分钟后断网**：在手机系统电池优化设置里，把客户端设为“无限制/允许后台高耗电运行”，并锁定通知栏常驻图标。
+
+## 相关教程与站内工具
+
+- 深入内核源码级配置：[Mihomo 核心使用指南](/tutorials/mihomo-core-guide/)
+- 了解 VLESS 原理：[VLESS 与 Reality 技术解析](/tech/vless-reality-protocol/)
+- 快速查询平台兼容性：[12 款客户端兼容性查询器](/tools/)

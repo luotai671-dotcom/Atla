@@ -25,3 +25,15 @@
 - **[23:48]** 运行 `validate-brands.ts --strict-source` 及全套校验脚本（`validate:ranking`, `validate:links`, `validate:sitemap`, `validate:seo`, `verify`）全部通过，正式达成第二阶段验收。
 
 **STAGE_02_DATA_SEO_COMPLETE**
+
+---
+
+## 2026-12-17 ~ 2026-12-18 — 第三阶段（全站内容矩阵、决策工具、UX 完善与最终验收）
+
+- **内容矩阵建设**：分批完成并校验全站 `101` 篇原创 MDX 内容（`guides=38`, `reviews=23`, `tech=16`, `tutorials=12`, `wiki=12`），`node scripts/validate-content.ts` 实测最大两两 6-gram 相似度 `6.86%`（`<= 10.00%`），零虚构测速与评分。
+- **决策工具与 UX 完善**：上线 `/tools/` 6 款可交互决策工具（价格/流量/预算/品牌对比/12 款客户端兼容性/多条件筛选器）、`ReadingProgress`、`RelatedArticles`、`Pagination`、`/guides/` 与 `/tags/[tag]/` 标签页，以及 `118` 条 `src/data/keywords.ts` 关键词映射；同步更新栏目首页卡片、`/sitemap.xml`、`/llms.txt`、`/llms-full.txt` 与 `/search-index.json`。
+- **全量构建与静态验收**：清理 `dist/` 后运行 `npm run check`（`89` 文件 `0` 错误）与 `npm run build`（产出 `448` HTML 页面，Pagefind `v1.6.0` 索引 `424` 页 / `41,682` 词）。依次通过 `validate-brands.ts --strict-source`、`validate:ranking`、`validate:content`、`validate:links`（`448` HTML / `0` 断链 / `70` 合规推广锚点）、`validate:sitemap`（唯一 `/sitemap.xml` 含 `424` 条 URL，`0` 子地图，`0` 前台暴露链接）、`validate:seo` 与 `verify`（`96` 必选路由全通）。
+- **无头浏览器双端实测**：`npm run verify:runtime` 完成 `39` 端点 `200 OK` 探测、Edge 无头桌面 `1440×900` 与移动 `390×844` 各 `13` 条核心路由零报错验收，以及首页全部交互与 `/tools/`、`/brands/` 功能实测。
+- **交付报告与本地 Git**：生成 `AGENT_STAGE_03_REPORT.md` 与 `AGENT_FINAL_REPORT.md`，更新 `.ag-task.json` 至 `STAGE_03_COMPLETE`；按用户指示跳过远程推送，仅执行本地 Git 提交。
+
+**STAGE_03_COMPLETE**

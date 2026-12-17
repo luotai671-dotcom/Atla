@@ -13,6 +13,7 @@
     "verify:runtime": "node scripts/runtime-verify.mjs",
     "validate:brands": "node scripts/validate-brands.ts",
     "validate:ranking": "node scripts/validate-ranking.ts",
+    "validate:content": "node scripts/validate-content.ts",
     "validate:links": "node scripts/validate-links.ts",
     "validate:sitemap": "node scripts/validate-sitemap.ts",
     "validate:seo": "node scripts/validate-seo.ts"

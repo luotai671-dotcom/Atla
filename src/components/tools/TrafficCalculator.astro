@@ -1,0 +1,188 @@
+<section class="tool-card atlas-card" id="tool-traffic-calc" data-traffic-calc>
+  <div class="tool-card__head">
+    <span class="tool-badge">工具 02</span>
+    <h3>月度网络流量需求与倍率估算器</h3>
+    <p>根据日常 4K/1080P 流媒体时长、工作下载与节点计费倍率，估算合理的月度流量档位。</p>
+  </div>
+
+  <div class="tool-form-grid">
+    <label class="tool-field">
+      <span>每日 4K 视频小时数：<strong data-tc-val-4k>1</strong> 小时</span>
+      <input type="range" min="0" max="6" step="0.5" value="1" data-tc-4k />
+    </label>
+
+    <label class="tool-field">
+      <span>每日 1080P / 会议小时数：<strong data-tc-val-hd>2</strong> 小时</span>
+      <input type="range" min="0" max="10" step="0.5" value="2" data-tc-hd />
+    </label>
+
+    <label class="tool-field">
+      <span>每月大文件 / 镜像下载（GB）：<strong data-tc-val-dl>20</strong> GB</span>
+      <input type="range" min="0" max="200" step="10" value="20" data-tc-dl />
+    </label>
+
+    <label class="tool-field">
+      <span>节点平均计费倍率</span>
+      <select data-tc-mult>
+        <option value="1">1.0x 标准倍率</option>
+        <option value="1.5">1.5x 混合节点</option>
+        <option value="2">2.0x 特殊专线节点</option>
+        <option value="3">3.0x 高倍率节点</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="tool-output-grid" aria-live="polite">
+    <div class="tool-metric">
+      <span>月实际消耗流量</span>
+      <strong data-tc-raw>-- GB</strong>
+    </div>
+    <div class="tool-metric">
+      <span>计入倍率扣费额度</span>
+      <strong data-tc-billed>-- GB</strong>
+    </div>
+    <div class="tool-metric">
+      <span>建议最低套餐</span>
+      <strong data-tc-tier>--</strong>
+    </div>
+    <div class="tool-metric">
+      <span>冗余安全系数</span>
+      <strong>预留 +20% 缓冲</strong>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-traffic-calc]').forEach((root) => {
+    const r4k = root.querySelector<HTMLInputElement>('[data-tc-4k]');
+    const rHd = root.querySelector<HTMLInputElement>('[data-tc-hd]');
+    const rDl = root.querySelector<HTMLInputElement>('[data-tc-dl]');
+    const multSel = root.querySelector<HTMLSelectElement>('[data-tc-mult]');
+
+    const v4k = root.querySelector<HTMLElement>('[data-tc-val-4k]');
+    const vHd = root.querySelector<HTMLElement>('[data-tc-val-hd]');
+    const vDl = root.querySelector<HTMLElement>('[data-tc-val-dl]');
+
+    const outRaw = root.querySelector<HTMLElement>('[data-tc-raw]');
+    const outBilled = root.querySelector<HTMLElement>('[data-tc-billed]');
+    const outTier = root.querySelector<HTMLElement>('[data-tc-tier]');
+
+    function update() {
+      const h4k = Number(r4k?.value || 0);
+      const hHd = Number(rHd?.value || 0);
+      const dl = Number(rDl?.value || 0);
+      const mult = Number(multSel?.value || 1);
+
+      if (v4k) v4k.textContent = String(h4k);
+      if (vHd) vHd.textContent = String(hHd);
+      if (vDl) vDl.textContent = String(dl);
+
+      // 4K ~ 7 GB/h, 1080P/meeting ~ 1.5 GB/h, baseline web/AI ~ 15 GB/month
+      const rawGb = Math.round((h4k * 7 + hHd * 1.5) * 30 + dl + 15);
+      const billedGb = Math.round(rawGb * mult);
+      const recommended = Math.ceil((billedGb * 1.2) / 50) * 50;
+
+      if (outRaw) outRaw.textContent = `${rawGb} GB`;
+      if (outBilled) outBilled.textContent = `${billedGb} GB`;
+      if (outTier) outTier.textContent = `${Math.max(100, recommended)} GB/月档`;
+    }
+
+    r4k?.addEventListener('input', update);
+    rHd?.addEventListener('input', update);
+    rDl?.addEventListener('input', update);
+    multSel?.addEventListener('change', update);
+    update();
+  });
+</script>
+
+<style>
+  .tool-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-teal);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .tool-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-green);
+    color: #0D5E4F;
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-card__head h3 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .tool-card__head p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .tool-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .tool-form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tool-field {
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tool-field select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+  }
+
+  .tool-output-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .tool-output-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .tool-metric {
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-tint-green);
+  }
+
+  .tool-metric span {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .tool-metric strong {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--text-lg);
+    color: var(--color-deep-sea);
+  }
+</style>

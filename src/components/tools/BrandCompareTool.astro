@@ -1,0 +1,201 @@
+---
+import { getOrderedServices } from '@data/brands';
+
+const services = getOrderedServices();
+const serialized = JSON.stringify(
+  services.map((s) => ({
+    id: s.id,
+    name: s.name,
+    rank: s.rank,
+    submittedRank: s.submittedRank,
+    priceStart: s.priceStart,
+    billingUnit: s.billingUnit,
+    coupon: s.coupon,
+    lineType: s.lineType,
+    protocol: s.protocol,
+  }))
+);
+---
+
+<section class="tool-card atlas-card" id="tool-brand-compare" data-compare-tool>
+  <div class="tool-card__head">
+    <span class="tool-badge">工具 04</span>
+    <h3>23 品牌交互式横向对比工具</h3>
+    <p>自由选择 2 至 4 个品牌，即时生成固定排位、真实起步价、线路架构、协议与优惠码对比表。</p>
+  </div>
+
+  <div class="compare-selectors">
+    {[0, 1, 2].map((slotIdx) => (
+      <label class="tool-field">
+        <span>对比栏位 #{slotIdx + 1}</span>
+        <select data-ct-select={slotIdx}>
+          {services.map((s, idx) => (
+            <option value={s.id} selected={idx === slotIdx}>
+              #{s.rank} {s.name}（¥{s.priceStart}/{s.billingUnit}）
+            </option>
+          ))}
+        </select>
+      </label>
+    ))}
+  </div>
+
+  <div class="table-scroll" data-ct-table-wrap data-services-json={serialized}></div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare-tool]').forEach((root) => {
+    const wrap = root.querySelector<HTMLElement>('[data-ct-table-wrap]');
+    const selects = Array.from(root.querySelectorAll<HTMLSelectElement>('[data-ct-select]'));
+    if (!wrap) return;
+    const services = JSON.parse(wrap.dataset.servicesJson || '[]') as Array<{
+      id: string;
+      name: string;
+      rank: number;
+      submittedRank: number;
+      priceStart: number | null;
+      billingUnit: string | null;
+      coupon: string | null;
+      lineType: string | null;
+      protocol: string | null;
+    }>;
+    const byId = new Map(services.map((s) => [s.id, s]));
+
+    function render() {
+      if (!wrap) return;
+      const chosen = selects
+        .map((sel) => byId.get(sel.value))
+        .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+      wrap.innerHTML = `
+        <table class="ct-table">
+          <thead>
+            <tr>
+              <th>对比项目</th>
+              ${chosen.map((c) => `<th><a href="/brands/${c.id}/">#${c.rank} ${c.name}</a></th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>固定排名 / 原始序</th>
+              ${chosen.map((c) => `<td>#${c.rank} / submitted #${c.submittedRank}</td>`).join('')}
+            </tr>
+            <tr>
+              <th>起步价格</th>
+              ${chosen.map((c) => `<td><strong>¥${c.priceStart}/${c.billingUnit || '月'}</strong></td>`).join('')}
+            </tr>
+            <tr>
+              <th>优惠码</th>
+              ${chosen.map((c) => `<td><code>${c.coupon || '无'}</code></td>`).join('')}
+            </tr>
+            <tr>
+              <th>线路类型</th>
+              ${chosen.map((c) => `<td>${c.lineType || '未标注'}</td>`).join('')}
+            </tr>
+            <tr>
+              <th>支持协议</th>
+              ${chosen.map((c) => `<td>${c.protocol || 'VLESS'}</td>`).join('')}
+            </tr>
+            <tr>
+              <th>推广访问</th>
+              ${chosen
+                .map(
+                  (c) =>
+                    `<td><a href="/go/${c.id}/" target="_blank" rel="nofollow sponsored noopener noreferrer">跳转推广页 ↗</a></td>`
+                )
+                .join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    selects.forEach((s) => s.addEventListener('change', render));
+    render();
+  });
+</script>
+
+<style>
+  .tool-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-purple);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .tool-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-purple);
+    color: #493499;
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-card__head h3 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .tool-card__head p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .compare-selectors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .compare-selectors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .tool-field {
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tool-field select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+  }
+
+  :global(.ct-table) {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  :global(.ct-table th),
+  :global(.ct-table td) {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  :global(.ct-table thead th) {
+    background: var(--color-tint-purple);
+    color: var(--color-deep-sea);
+    font-weight: 800;
+  }
+
+  :global(.ct-table tbody th) {
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    width: 150px;
+  }
+</style>

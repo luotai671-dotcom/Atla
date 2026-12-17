@@ -219,12 +219,13 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
   },
   {
     id: 'atlas-lab',
-    title: '实测与深度研究',
+    title: '实测与决策工具',
     icon: 'lab',
     defaultOpen: true,
     items: [
       { label: '长周期深度评测', href: '/reviews/', theme: 'reviews' },
       { label: '测速实验室', href: '/speedlab/', theme: 'speedlab', badge: 'LAB' },
+      { label: '决策工具箱（6款）', href: '/tools/', theme: 'speedlab', badge: '工具' },
       { label: '避坑与风险预警', href: '/risk-alerts/', theme: 'risk' },
     ],
   },
@@ -234,10 +235,11 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
     icon: 'guide',
     defaultOpen: true,
     items: [
+      { label: '专题指南总库', href: '/guides/', theme: 'rankings' },
       { label: '客户端上手教程', href: '/tutorials/', theme: 'tutorials' },
       { label: '网络传输架构', href: '/tech/', theme: 'tech' },
       { label: '术语知识百科', href: '/wiki/', theme: 'wiki' },
-      { label: '高频问题解答', href: '/faq/', theme: 'faq' },
+      { label: '标签目录与 FAQ', href: '/tags/', theme: 'faq' },
     ],
   },
 ];
@@ -272,12 +274,12 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: '百科与支持',
+    title: '百科与工具支持',
     links: [
+      { label: '6 款交互决策工具', href: '/tools/' },
+      { label: '专题指南总库', href: '/guides/' },
       { label: '网络知识百科', href: '/wiki/' },
-      { label: '常见问题 FAQ', href: '/faq/' },
-      { label: 'Clash Verge 入门', href: '/tutorials/clash-verge-quickstart/' },
-      { label: 'IEPL vs IPLC 解析', href: '/tech/iepl-vs-iplc-routes/' },
+      { label: '全站标签与 FAQ', href: '/faq/' },
     ],
   },
 ];

@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const sectionMeta: Record<string, { href: string; label: string }> = {
+  rankings: { href: '/rankings/', label: '机场排行榜' },
+  free: { href: '/free/', label: '免费机场' },
+  oneyuan: { href: '/one-yuan/', label: '一元机场' },
+  budget: { href: '/budget/', label: '便宜机场' },
+  speedlab: { href: '/speedlab/', label: '测速实验室' },
+};
+const backInfo = sectionMeta[entry.data.section] || { href: '/guides/', label: '专题指南' };
+
+const allGuides = await getCollection('guides');
+const relatedItems = allGuides
+  .filter((g) => g.id !== entry.id && g.data.section === entry.data.section)
+  .slice(0, 3)
+  .map((g) => ({
+    title: g.data.title,
+    description: g.data.description,
+    href: `/guides/${g.id}/`,
+    theme: g.data.section,
+    badgeText: g.data.categoryLabel,
+    metaText: g.data.readingTime,
+    tags: g.data.tags,
+  }));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  theme={entry.data.section}
+  categoryLabel={entry.data.categoryLabel}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  readingTime={entry.data.readingTime}
+  tags={entry.data.tags}
+  headings={headings}
+  directAnswer={entry.data.directAnswer}
+  faqItems={entry.data.faq || []}
+  relatedItems={relatedItems}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: backInfo.label, href: backInfo.href },
+    { label: entry.data.title },
+  ]}
+  backHref={backInfo.href}
+  backLabel={backInfo.label}
+>
+  <Content />
+</ArticleLayout>

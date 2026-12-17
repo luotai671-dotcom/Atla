@@ -24,10 +24,12 @@ const { Content, headings } = await render(entry);
   readingTime={entry.data.readingTime}
   overallScore={entry.data.overallScore}
   verdict={entry.data.verdict}
+  directAnswer={entry.data.directAnswer}
   dimensions={entry.data.dimensions}
   pros={entry.data.pros}
   cons={entry.data.cons}
   headings={headings}
+  faqItems={entry.data.faq || []}
   slugPath={`/reviews/${entry.id}/`}
   breadcrumbs={[
     { label: '首页', href: '/' },

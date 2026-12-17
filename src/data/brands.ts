@@ -89,8 +89,6 @@ export function getFilterGroupByRank(rank: number): 'top2' | 'tier36' | 'fixed7'
   return 'tier823';
 }
 
-export function getReviewSlugForBrand(id: string): string | null {
-  if (id === 'shandianshu') return 'shandianshu-review';
-  if (id === 'dalaoyun') return 'dalaoyun-review';
-  return null;
+export function getReviewSlugForBrand(id: string): string {
+  return `${id}-review`;
 }

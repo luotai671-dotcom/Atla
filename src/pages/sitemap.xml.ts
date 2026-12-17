@@ -14,10 +14,22 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const reviews = await getCollection('reviews');
-  const tutorials = await getCollection('tutorials');
-  const tech = await getCollection('tech');
-  const wiki = await getCollection('wiki');
+  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+    getCollection('guides'),
+    getCollection('reviews'),
+    getCollection('tutorials'),
+    getCollection('tech'),
+    getCollection('wiki'),
+  ]);
+
+  const tagSet = new Set<string>();
+  for (const item of [...guides, ...reviews, ...tutorials, ...tech, ...wiki]) {
+    for (const tag of item.data.tags || []) {
+      if (tag && !/[\\/:*?"<>|]/.test(tag)) {
+        tagSet.add(tag);
+      }
+    }
+  }
 
   const today = '2026-12-17';
 
@@ -33,6 +45,9 @@ export const GET: APIRoute = async () => {
     { loc: buildCanonicalUrl('/tech/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: buildCanonicalUrl('/speedlab/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: buildCanonicalUrl('/wiki/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: buildCanonicalUrl('/guides/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: buildCanonicalUrl('/tools/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
+    { loc: buildCanonicalUrl('/tags/'), lastmod: today, changefreq: 'weekly', priority: '0.7' },
     { loc: buildCanonicalUrl('/compare/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: buildCanonicalUrl('/risk-alerts/'), lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { loc: buildCanonicalUrl('/faq/'), lastmod: today, changefreq: 'monthly', priority: '0.7' },
@@ -41,6 +56,12 @@ export const GET: APIRoute = async () => {
       lastmod: s.lastVerified || today,
       changefreq: 'weekly',
       priority: s.isFeatured ? '0.9' : '0.8',
+    })),
+    ...guides.map((g) => ({
+      loc: buildCanonicalUrl(`/guides/${g.id}/`),
+      lastmod: g.data.updatedDate || today,
+      changefreq: 'weekly',
+      priority: '0.8',
     })),
     ...reviews.map((r) => ({
       loc: buildCanonicalUrl(`/reviews/${r.id}/`),
@@ -65,6 +86,12 @@ export const GET: APIRoute = async () => {
       lastmod: w.data.updatedDate || today,
       changefreq: 'monthly',
       priority: '0.7',
+    })),
+    ...[...tagSet].map((tag) => ({
+      loc: buildCanonicalUrl(`/tags/${encodeURIComponent(tag)}/`),
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.6',
     })),
   ];
 

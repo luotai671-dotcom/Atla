@@ -6,10 +6,13 @@ import { FAQ_ITEMS } from '@data/faq';
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const reviews = await getCollection('reviews');
-  const tutorials = await getCollection('tutorials');
-  const tech = await getCollection('tech');
-  const wiki = await getCollection('wiki');
+  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+    getCollection('guides'),
+    getCollection('reviews'),
+    getCollection('tutorials'),
+    getCollection('tech'),
+    getCollection('wiki'),
+  ]);
 
   const lines: string[] = [
     `# ${SITE_CONFIG.name} (${SITE_CONFIG.englishName}) — Full GEO/AEO Index`,
@@ -34,14 +37,18 @@ export const GET: APIRoute = async () => {
         '',
       ].join('\n');
     }),
-    '## 2. Editorial Reviews, Tutorials, Tech & Wiki',
+    '## 2. Interactive Decision Tools',
+    `- [机场 Atlas 决策工具箱（6 款工具：价格计算器 / 流量计算器 / 预算直选器 / 品牌横向对比 / 客户端兼容性查询 / 机场筛选器）](${SITE_CONFIG.url}/tools/)`,
     '',
+    '## 3. Editorial Guides, Reviews, Tutorials, Tech & Wiki',
+    '',
+    ...guides.map((g) => `- [Guide:${g.data.section}] ${g.data.title} -> ${SITE_CONFIG.url}/guides/${g.id}/`),
     ...reviews.map((r) => `- [Review] ${r.data.title} -> ${SITE_CONFIG.url}/reviews/${r.id}/`),
     ...tutorials.map((t) => `- [Tutorial] ${t.data.title} -> ${SITE_CONFIG.url}/tutorials/${t.id}/`),
     ...tech.map((t) => `- [Tech] ${t.data.title} -> ${SITE_CONFIG.url}/tech/${t.id}/`),
     ...wiki.map((w) => `- [Wiki] ${w.data.title} -> ${SITE_CONFIG.url}/wiki/${w.id}/`),
     '',
-    '## 3. Frequently Asked Questions',
+    '## 4. Frequently Asked Questions',
     '',
     ...FAQ_ITEMS.map((f) => `Q: ${f.question}\nA: ${f.answer}\n`),
   ];

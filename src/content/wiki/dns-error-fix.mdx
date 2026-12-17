@@ -1,0 +1,43 @@
+---
+title: "代理软件 DNS 错误排查：Fake-IP 残留、DNS 泄露与安全 DNS 设置"
+description: "剖析引发网站打不开、关闭代理后依然解析出 198.18.x.x 保留 IP 的 DNS 污染与 Fake-IP 机制，提供一步到位的清理与优化方案。"
+categoryLabel: "故障排查"
+primaryKeyword: "代理DNS错误排查"
+directAnswer: "如果关闭代理软件后部分网站打不开，且 ping 域名返回 `198.18.x.x`，这是典型的 Fake-IP 缓存残留；若连着代理却打不开特定海外站点或频繁遭遇地区误判，则多为本地开启了浏览器安全 DNS（DoH）抢在代理之前发送了被污染的解析请求。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["DNS错误", "Fake-IP", "DNS泄露", "排错手册"]
+featured: false
+faq:
+  - question: "打开代理时，Chrome 或 Edge 浏览器里的“使用安全 DNS”应该开还是关？"
+    answer: "建议关闭浏览器内置的“使用安全 DNS（DoH）”。因为浏览器自身的 DoH 往往跳过系统代理规则抢先解析，容易触发国内加密解析失败或破坏代理软件的域名分流准确性。"
+  - question: "Fake-IP 模式和 Redir-Host 模式有什么区别，普通人用哪种好？"
+    answer: "Fake-IP 响应速度极快且能彻底规避跨境 DNS 污染，是 Clash/Mihomo 与 sing-box 的现代默认方案；只有在少数强绑定真实 IP 地址的旧版游戏联机或内网办公 VPN 环境下，才需要临时切回 Redir-Host 或真实解析。"
+---
+
+在代理排错领域有一句老话：“九成连上却打不开网页的玄学故障，最终都指向 DNS。”尤其是引入了 TUN 模式和 `Fake-IP` 机制之后，只要浏览器、操作系统与代理内核三方的域名解析节奏没有对齐，就会出现国内网站突然失联或海外服务频报解析错误。
+
+## 症状一：关掉代理后网断了，解析全是 `198.18.x.x`
+
+当你在使用 [Clash Verge Rev](/tutorials/clash-verge-quickstart/)、[Stash](/tutorials/stash-guide/) 或 [Mihomo](/tutorials/mihomo-core-guide/) 的 TUN + `Fake-IP` 模式时，为了加快浏览器的启动加载，客户端在收到 DNS 查询的瞬间并不等待远端真实 IP 返回，而是先从保留网段 `198.18.0.0/16` 里随手抓一个“假 IP”塞给浏览器，等到浏览器真正发包过来时再由客户端拿着原始域名送往境外节点解析。
+
+这种设计的缺点在于：**如果你没有正常关闭软件而是强制杀掉进程，操作系统和浏览器缓存里依然死记着那个 `198.18.x.x` 的假地址**，关闭代理后直连当然谁都连不通。
+
+- **修复方法**：
+  - Windows 用户打开终端运行 `ipconfig /flushdns` 刷新系统 DNS 缓存；
+  - 彻底清除 Chrome/Edge 内部 DNS 缓存：地址栏访问 `chrome://net-internals/#dns`（Edge 对应 `edge://net-internals/#dns`），点击 **Clear host cache** 按钮；
+  - 在客户端高级设置里开启退出自动清理 DNS 缓存功能。
+
+## 症状二：挂着代理却访问报错 `DNS_PROBE_FINISHED_NXDOMAIN`
+
+主要是由“浏览器抢先发起了直连 DoH（DNS over HTTPS）”或本地运营商路由器强劫持 53 端口所致：
+
+1. **关闭浏览器内部安全 DNS**：Chrome 和 Edge 的“设置 → 隐私和安全 → 安全 → 使用安全 DNS”若默认勾选了某些第三方国内公共 DNS 或“使用当前服务提供商”，它会绕开代理软件自带的分流逻辑，直接在本地解析出错误的污染地址。**在使用客户端规则分流期间，务必把浏览器这一开关关闭**。
+2. **避免国内与海外解析串台**：在客户端内置 DNS 配置中，国内域名（`cn` / `geosite:cn`）应交由本地纯净国内 DNS（如 `223.5.5.5` 或 `119.29.29.29`）就近解析，确保阿里、腾讯视频和网盘分配到离你最近的省内 CDN；而海外域名必须交给加密 DoH/DoT（如 `https://dns.google/dns-query` 或 `1.1.1.1`）穿过代理节点在境外远端完成解析，从而消除跨区 CDN 绕路（参考[流媒体与 AI 访问指南](/wiki/unlock-streaming-guide/)）。
+
+## 症状三：特殊企业域名无法解析
+
+某些公司内部管理系统（如 `.corp`、`.local` 结尾的内网域名）只能靠公司办公室路由器下发的内网私有 DNS 解析，一旦开启代理的公共 DNS 接管，内网系统立刻报错找不到域名。
+
+- **修复方法**：把公司内网域名规则加入代理配置中的 `nameserver-policy` 或 `fake-ip-filter` 跳过列表，或者查阅 [系统代理与 TUN 模式区别](/wiki/tun-mode-guide/) 在办公内网时段临时切回常规系统代理，避免虚拟网卡吞掉局域网广播解析。

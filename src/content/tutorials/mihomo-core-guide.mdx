@@ -1,0 +1,107 @@
+---
+title: "Mihomo 核心完全教程：无头服务器、命令行部署与高级配置详解"
+description: "面向进阶用户与 Linux 桌面/服务端工程师，讲解 Mihomo（原 Clash.Meta）官方核心的下载校验、config.yaml 编写、systemd 保活与面板对接。"
+categoryLabel: "内核与命令行"
+primaryKeyword: "Mihomo 教程"
+directAnswer: "Mihomo 是原 Clash.Meta 核心正式更名后的官方项目名称（github.com/MetaCubeX/mihomo），采用 Go 语言编写，支持作为后台守护进程独立运行在 Linux 服务器、Docker 容器、macOS 终端及 OpenWrt 网关上，并可配合 Metacubexd/Zashboard 等网页控制台管理。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "8 分钟"
+tags: ["Mihomo", "Linux", "Clash Meta", "高级配置"]
+faq:
+  - question: "Mihomo 和 Clash Verge Rev 是竞争关系吗？"
+    answer: "不是竞争而是上下游关系。Mihomo 是负责实际网络路由转发的底层核心引擎，而 Clash Verge Rev、FlClash 等软件则是套在 Mihomo 外面的桌面图形界面外壳。"
+  - question: "什么情况下需要直接部署纯 Mihomo 核心而不是装桌面 GUI 客户端？"
+    answer: "当你需要在无图形界面的 Linux 生产/测试服务器、NAS 宿主机、树莓派旁路由或 WSL2 环境中常驻后台加速拉取镜像与源码时，直接运行 Mihomo 二进制服务是最轻量稳定的方案。"
+  - question: "运行纯 Mihomo 核心如何切换节点与看延迟测速？"
+    answer: "可以在配置文件里开启 external-controller API 端口，然后通过浏览器打开开源的 Web 面板（如 Metacubexd 或 Yacd）可视化点击切换与测速。"
+---
+
+## 工具简介与官方核实地址
+
+**Mihomo** 是代理生态里最核心的引擎之一——它是著名开源项目 `Clash.Meta` 更名后的官方正统延续，以极高的协议兼容性、高性能并发调度与现代规则引擎著称。在日常桌面客户端的背后，真正默默承担 DNS 解析、TLS 握手机制与流媒体分流判断的正是这颗二进制内核。
+
+- **官方源码与二进制发布地址**：`https://github.com/MetaCubeX/mihomo`
+- **官方开发文档参考**：`https://wiki.metacubex.one/`
+- **授权模式**：GPL-3.0 开源免费
+- **适用系统**：Linux（amd64/arm64/armv7）、macOS、Windows、FreeBSD 及 OpenWrt 嵌入式设备
+- **协议覆盖**：全面支持 `VLESS`、`Reality`、`Trojan`、`Shadowsocks`、`Hysteria 2`、`TUIC` 等现代协议
+
+## 在 Linux 环境安装与部署 Mihomo 核心
+
+### 第一步：识别 CPU 架构并拉取官方编译包
+
+在 Linux 终端执行 `uname -m` 确认架构（常见为 `x86_64` 对应 `amd64`，树莓派或 ARM 服务器 `aarch64` 对应 `arm64`）。前往官方 GitHub Releases 下载对应压缩包（例如 `mihomo-linux-amd64-v1.x.x.gz`），解压并赋予执行权限后放置于系统目录：
+
+```bash
+gzip -d mihomo-linux-amd64-*.gz
+sudo install -m 755 mihomo-linux-amd64-* /usr/local/bin/mihomo
+sudo mkdir -p /etc/mihomo
+```
+
+对于不支持老旧 AVX2 指令集的超老旧虚拟主机，注意挑选官方发布的 `compatible` 兼容版本，避免启动报 `Illegal instruction` 退出。
+
+### 第二步：准备基础配置文件与外部订阅引入
+
+在 `/etc/mihomo/config.yaml` 中，建议采用 `proxy-providers` 机制动态拉取机场提供的标准 Clash 订阅 URL，而将分流逻辑与 DNS 参数掌握在自己手里：
+
+```yaml
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+secret: "your-strong-random-token"
+
+proxy-providers:
+  atlas-main:
+    type: http
+    url: "https://你的机场订阅地址"
+    interval: 86400
+    path: ./providers/main.yaml
+    health-check:
+      enable: true
+      interval: 600
+      url: https://cp.cloudflare.com/generate_204
+```
+
+请注意将 `secret` 字段替换为高强度随机密码，尤其当 `external-controller` 绑定到局域网可读地址时，绝不能留空密码暴露控制接口。
+
+## 配置后台守护进程（systemd）与 Web 面板管理
+
+为了保证服务器重启后核心自动拉起，建立标准 `/etc/systemd/system/mihomo.service` 单元文件：
+
+```ini
+[Unit]
+Description=Mihomo Proxy Core Service
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/mihomo -d /etc/mihomo
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+```
+
+执行 `sudo systemctl enable --now mihomo` 即可启动后台常驻运行。之后在同一局域网任意电脑浏览器访问部署好的开源 Web Dashboard，填写服务器 IP、`9090` 端口和配置中的 `secret`，便能获得与桌面图形端同样顺滑的可视化节点切换、实时流量监控与连接日志追踪体验。
+
+## 与常见机场协议的调优技巧
+
+针对机场 Atlas 数据库收录的 23 家均支持 **`VLESS`** 协议的品牌（例如榜首 [闪电鼠](/brands/shandianshu/) 或 [鲲鹏加速](/brands/kunpengjiasu/)），在纯 Mihomo 核心上可以重点开启两项优化：
+1. **统一开启 `unified-delay: true`**：去除底层握手干扰，让 Web 面板展示出的测试毫秒数更贴近真实页面响应速度。
+2. **使用 `.mrs` 二进制规则集**：替代庞大的文本域名列表，大幅压低低配 NAS 或 256MB 内存轻量路由器上的内存峰值占用。
+
+## 常见故障排查指引
+
+- **拉取 `proxy-providers` 报 TLS 或网络超时**：检查服务器系统时间及根证书库是否完整（Linux 需确保已安装 `ca-certificates`）；若订阅域名直连受阻，可在本地先用桌面端导出缓存 YAML 拷贝上传至 `./providers/` 目录。
+- **终端软件未自动走 `7890` 代理端口**：无界面的服务器不像桌面端会自动配置系统代理，需要在 shell 中导出 `export http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890`，或者在配置内显式开启 `tun: { enable: true, stack: system }` 实现三层全接管。
+- **外部控制台端口无法打开**：检查宿主机的 `ufw` 或 `firewalld` 是否放行了对应的 `9090` 管理端口。
+
+## 相关教程与站内链接
+
+- 桌面图形版封装：[Clash Verge Rev 使用指南](/tutorials/clash-verge-quickstart/)
+- 软路由网关场景：[OpenClash 部署教程](/tutorials/openclash-guide/)
+- 协议深度研究：[VLESS 与 Reality 原理详解](/tech/vless-reality-protocol/)

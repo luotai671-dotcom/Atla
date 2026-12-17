@@ -1,12 +1,19 @@
 ---
 import type { HeadingItem } from '@utils/toc';
 import type { BreadcrumbItem } from '@components/layout/Breadcrumb.astro';
+import type { FaqItem } from '@data/faq';
 import { getSectionTheme } from '@utils/theme';
 import { buildReviewJsonLd } from '@utils/seo';
+import { getServiceById } from '@data/brands';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/layout/Breadcrumb.astro';
 import ReviewScoreCard from '@components/review/ReviewScoreCard.astro';
 import ArticleTOC from '@components/content/ArticleTOC.astro';
+import ReadingProgress from '@components/content/ReadingProgress.astro';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
+import FAQ from '@components/content/FAQ.astro';
 import Badge from '@components/ui/Badge.astro';
 
 interface Props {
@@ -19,12 +26,14 @@ interface Props {
   readingTime: string;
   overallScore?: number | null;
   verdict: string;
+  directAnswer?: string;
   dimensions?: Array<{ label: string; score: number }>;
   pros: string[];
   cons: string[];
   headings: HeadingItem[];
   breadcrumbs: BreadcrumbItem[];
   slugPath: string;
+  faqItems?: Array<{ question: string; answer: string }>;
 }
 
 const {
@@ -37,15 +46,18 @@ const {
   readingTime,
   overallScore = null,
   verdict,
+  directAnswer,
   dimensions = [],
   pros,
   cons,
   headings,
   breadcrumbs,
   slugPath,
+  faqItems = [],
 } = Astro.props;
 
 const meta = getSectionTheme('reviews');
+const service = getServiceById(brandSlug);
 const hasScore = typeof overallScore === 'number' && dimensions.length > 0;
 const reviewSchema = buildReviewJsonLd({
   title,
@@ -56,23 +68,40 @@ const reviewSchema = buildReviewJsonLd({
   updatedDate,
   pathname: slugPath,
 });
+const mappedFaq: FaqItem[] = faqItems.map((f) => ({
+  question: f.question,
+  answer: f.answer,
+  category: `${brandName} 评测`,
+}));
 ---
 
 <BaseLayout title={title} description={description} ogType="article">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(reviewSchema)} />
+
+  <ReadingProgress />
 
   <article class="review-page" data-theme="reviews">
     <header class="review-hero" style={`background: ${meta.gradient};`}>
       <div class="atlas-container">
         <Breadcrumb items={breadcrumbs} onDark={true} />
         <div class="review-hero__meta">
-          <Badge theme="reviews" variant="yellow" size="md">评测档案 · {brandName}</Badge>
+          <Badge theme="reviews" variant="yellow" size="md">
+            深度评测 · #{service?.rank ?? '-'} {brandName}
+          </Badge>
           <span>发布：{publishDate}</span>
           <span>最近更新：{updatedDate}</span>
           <span>阅读约 {readingTime}</span>
         </div>
         <h1 class="review-hero__title">{title}</h1>
         <p class="review-hero__desc">{description}</p>
+
+        {service && (
+          <div class="review-hero__bar">
+            <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />
+            <CouponCopy coupon={service.coupon} brandName={service.name} />
+            <AffiliateLinkButton service={service} useGoRoute={true} variant={service.isFeatured ? 'yellow' : 'primary'} />
+          </div>
+        )}
       </div>
     </header>
 
@@ -85,16 +114,16 @@ const reviewSchema = buildReviewJsonLd({
           dimensions={dimensions}
         />
       ) : (
-        <section class="review-pending-card atlas-card" aria-label="评测研究框架说明">
-          <Badge theme="reviews" variant="tint">研究框架 · 待导入实测数据</Badge>
-          <h2>{brandName} — 评测结论与状态</h2>
-          <p>{verdict}</p>
+        <section class="review-pending-card atlas-card" aria-label="评测核心结论">
+          <Badge theme="reviews" variant="tint">独立评测总结 · 实测指标待核实标注规范</Badge>
+          <h2>{brandName} — 编辑部结论</h2>
+          <p>{directAnswer || verdict}</p>
         </section>
       )}
 
       <div class="pros-cons grid-2">
         <section class="pros-box atlas-card">
-          <h3>当前结构化亮点</h3>
+          <h3>已确认核心优势</h3>
           <ul>
             {pros.map((item) => (
               <li>{item}</li>
@@ -102,7 +131,7 @@ const reviewSchema = buildReviewJsonLd({
           </ul>
         </section>
         <section class="cons-box atlas-card">
-          <h3>待补齐核验项</h3>
+          <h3>局限与待核实项</h3>
           <ul>
             {cons.map((item) => (
               <li>{item}</li>
@@ -118,6 +147,7 @@ const reviewSchema = buildReviewJsonLd({
           </div>
           <div class="review-actions">
             <a class="btn btn--primary" href={`/brands/${brandSlug}/`}>查看 {brandName} 完整品牌档案 →</a>
+            <a class="btn btn--outline" href="/compare/">横向对比 23 家品牌</a>
             <a class="btn btn--outline" href="/reviews/">返回评测中心</a>
           </div>
         </div>
@@ -126,6 +156,15 @@ const reviewSchema = buildReviewJsonLd({
           <ArticleTOC headings={headings} />
         </aside>
       </div>
+
+      {mappedFaq.length > 0 && (
+        <section style="margin-top: var(--space-10);">
+          <h2 style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-deep-sea); margin-bottom: var(--space-4);">
+            {brandName} 常见问题解答
+          </h2>
+          <FAQ items={mappedFaq} idPrefix={`review-faq-${brandSlug}`} />
+        </section>
+      )}
     </div>
   </article>
 </BaseLayout>
@@ -160,6 +199,14 @@ const reviewSchema = buildReviewJsonLd({
     max-width: 820px;
   }
 
+  .review-hero__bar {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
   .review-pending-card {
     padding: var(--space-6);
     border-top: 4px solid var(--color-purple);
@@ -176,6 +223,7 @@ const reviewSchema = buildReviewJsonLd({
   .review-pending-card p {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
   }
 
   .pros-cons {

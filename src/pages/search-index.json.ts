@@ -4,10 +4,13 @@ import { getOrderedServices } from '@data/brands';
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const reviews = await getCollection('reviews');
-  const tutorials = await getCollection('tutorials');
-  const tech = await getCollection('tech');
-  const wiki = await getCollection('wiki');
+  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+    getCollection('guides'),
+    getCollection('reviews'),
+    getCollection('tutorials'),
+    getCollection('tech'),
+    getCollection('wiki'),
+  ]);
 
   const docs = [
     {
@@ -52,12 +55,40 @@ export const GET: APIRoute = async () => {
       category: '风险提醒',
       keywords: '风险 避坑 跑路 倍率',
     },
+    {
+      title: '机场决策工具箱 — 价格/流量/预算/对比/客户端/筛选器',
+      url: '/tools/',
+      description: '集成价格计算器、流量估算器、预算直选器、品牌横向对比、12款客户端兼容性与机场多维筛选器。',
+      category: '决策工具',
+      keywords: '价格计算器 流量计算器 预算筛选器 品牌对比 客户端兼容',
+    },
+    {
+      title: '全站专题指南总库（38 篇）',
+      url: '/guides/',
+      description: '汇总排行榜指南、免费机场、一元与一分机场、便宜机场与测速实验室全部专题。',
+      category: '专题指南',
+      keywords: '专题指南 机场推荐 免费 一元 便宜 测速',
+    },
+    {
+      title: '全站内容标签索引',
+      url: '/tags/',
+      description: '按协议、专线类型、预算档位、客户端及故障标签快速索引全站文章。',
+      category: '标签索引',
+      keywords: '标签 IEPL IPLC VLESS Reality 故障排查',
+    },
     ...services.map((s) => ({
       title: `#${s.rank} ${s.name}（${s.id}）品牌档案`,
       url: `/brands/${s.id}/`,
       description: s.description ?? `固定排名 #${s.rank} 机场品牌图鉴档案（${s.tags.join(' · ')}）。`,
       category: '品牌档案',
       keywords: `${s.name} ${s.id} ${s.tags.join(' ')} ${s.lineType ?? ''} ${s.protocol ?? ''}`,
+    })),
+    ...guides.map((g) => ({
+      title: g.data.title,
+      url: `/guides/${g.id}/`,
+      description: g.data.description,
+      category: g.data.categoryLabel,
+      keywords: `${g.data.primaryKeyword} ${g.data.tags.join(' ')}`,
     })),
     ...reviews.map((r) => ({
       title: r.data.title,

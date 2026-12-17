@@ -1,0 +1,73 @@
+---
+title: "v2rayN 完全教程：Windows 双内核调度、订阅导入与路由分流详解"
+description: "详解 Windows 生态老牌开源旗舰 v2rayN 的官方下载渠道、Xray 与 sing-box 双核心选择、订阅更新、TUN 启用与故障排除。"
+categoryLabel: "桌面端教程"
+primaryKeyword: "v2rayN 教程"
+directAnswer: "v2rayN 是 Windows（并拓展至 Linux 与 macOS）上历史最久、生态极稳定的开源代理图形客户端，现已支持同时调度 Xray-core 与 sing-box 双核心。唯一官方 GitHub 地址为 github.com/2dust/v2rayN。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "8 分钟"
+tags: ["v2rayN", "Windows", "Xray", "sing-box"]
+faq:
+  - question: "下载 v2rayN 时应该挑带 Core 的压缩包还是纯净版？"
+    answer: "初次使用强烈建议直接下载 Releases 里名为 v2rayN-windows-64-With-Core.zip（或 SelfContained 独立版）的完整压缩包，里面已预先配齐 Xray 与 sing-box 内核以及 .NET 运行环境，解压即用。"
+  - question: "机场给的是 Clash 订阅链接，v2rayN 能直接导入吗？"
+    answer: "v2rayN 原生最擅长解析标准 Base64 / VLESS / VMess / Trojan / sing-box 订阅链接；部分机场若只下发纯 Clash YAML 格式，可在机场后台直接复制通用订阅或 v2ray 专用链接导入。"
+  - question: "v2rayN 底部状态栏显示已连接，为什么浏览器还是无法访问目标网页？"
+    answer: "检查窗口底部系统代理状态是否为“自动配置系统代理”（绿色或高亮图标），如果是“清除系统代理”则仅仅是后台挂着监听端口，浏览器并没有把请求转发给 v2rayN。"
+---
+
+## 工具定位与官方核实地址
+
+在长达十余年的桌面端代理软件演变史上，**v2rayN** 始终占据着极具分量的地位。它由开发者 `2dust` 持续开源维护，早期凭借对 V2Ray / Xray 核心极度精准的原生参数控制，深受技术玩家和 Windows 老用户喜爱；而在近年来进化至 v6/v7 现代版本后，它更是实现了 **跨平台重构（支持 Windows / Linux / macOS）** 以及 **同时统筹调度 `Xray-core`、`sing-box`、`Mihomo` 多内核** 的惊人兼容性。
+
+- **官方开源发布仓库**：`https://github.com/2dust/v2rayN`
+- **授权模式**：GPL-3.0 开源免费
+- **主要适用平台**：Windows 10/11（核心主力）、Linux、macOS
+- **协议覆盖面**：100% 紧跟上游 `VLESS`、`Reality`、`Hysteria 2`、`Trojan`、`Shadowsocks`、`TUIC` 最新特性
+
+## 规范下载与安全解压安装步骤
+
+### 第一步：挑选正确的官方压缩包
+
+访问 `github.com/2dust/v2rayN/releases` 后，注意避免混淆仅含几兆体积的“无内核更新补丁包”与“含完整核心的首次安装版”。Windows 64 位常规电脑建议直接下载 `v2rayN-windows-64-SelfContained.zip` 或 `With-Core` 版本：
+1. 新建一个无中文空格路径的英文目录（例如 `D:\Tools\v2rayN`），不要直接解压在桌面或带权限限制的 `C:\Program Files`。
+2. 鼠标右键解压全部文件进去，找到图标为蓝色 V 字标的 `v2rayN.exe`，右键可固定到开始菜单或创建快捷方式。
+
+### 第二步：核心引擎与 GeoData 数据检查
+
+打开主界面后，点击顶部菜单 **检查更新**，确认内部的 `Xray`、`sing-box` 内核及国内分流地理数据库（`geoip.dat` / `geosite.dat`）处于较新版本。如果你的电脑尚未安装过 `.NET Desktop Runtime` 且下的是精简包导致闪退，补装微软官网对应运行时或重下 `SelfContained` 版即可解决。
+
+## 订阅导入、分流设置与日常使用
+
+### 1. 添加并更新机场订阅分组
+
+1. 在机场管理面板（支持通用 V2Ray / VLESS / sing-box 订阅的平台，参考 [品牌图鉴库](/brands/)）复制订阅 URL。
+2. 打开 v2rayN 顶部菜单 **订阅分组 → 订阅分组设置 → 添加**。
+3. 填入备注名称，在“可选地址（Url）”中粘贴复制的链接并点击确定。
+4. 回到主界面，点击顶部 **订阅分组 → 更新全部订阅（不通过代理）**；若首次拉取因为域名解析受阻而失败，再尝试“通过代理更新”或先检查本机 DNS。
+
+### 2. 配置路由分流规则（避开国内流量绕行）
+
+在主窗口顶部打开 **设置 → 路由设置**，确认启用了 **“绕过大陆（Bypass mainland）”** 或勾选高级自定义规则集。切勿使用空规则全部走代理，否则既慢又白白耗费付费流量。
+
+### 3. 开启系统代理或 TUN 虚拟网卡
+
+- **日常浏览器冲浪**：在软件最底部一行点击“系统代理”下拉选项，切换为 **自动配置系统代理**，此时任务栏托盘图标通常会变成红色或醒目的活跃颜色。
+- **命令行与系统全局接管**：当开发工具或桌面端应用不听系统 HTTP 代理指挥时，点击底部的 **启用 TUN** 开关（需事先以管理员身份运行一次软件完成虚拟网卡加载），即可实现无盲区接管。
+
+### 4. 多内核快速切换技巧
+
+如果某个品牌新近上线了 `Hysteria 2` 或复杂的 `sing-box` 专属路由参数，而在默认 Xray 核心下无法连接时，可以在 v2rayN **参数设置 → Core 类型设置** 里直接将对应协议的默认引擎切换为 `sing_box`，无需额外更换任何软件。
+
+## 常见故障排查与排错指南
+
+1. **双击启动没反应或直接报错退出**：绝大多数是下载了不带 `.NET 8` 运行时的基础包且系统缺失运行库；换成官方 `SelfContained` 完整打包即可解决，切勿去第三方下载来路不明的 DLL 修复包。
+2. **真连接测速全部显示 `-1` 或超时**：首先校准 Windows 系统时钟误差；其次查看节点参数里的加密或传输协议是否与当前 Core 内核版本兼容。
+3. **关闭软件后浏览器依然无法上国内网站**：这是因为强制关机或异常崩溃前未能把 Windows 系统代理开关复原；重新打开一次 v2rayN 把底部代理切回“清除系统代理”，或者进 Windows 设置 → 网络和 Internet → 代理手动关闭使用代理服务器开关。更多详细排障见 [客户端无法启动与系统代理修复](/wiki/client-launch-failed-fix/)。
+
+## 相关站内延伸
+
+- 配套手机端姊妹软件：[v2rayNG 安卓指南](/tutorials/v2rayng-guide/)
+- 查看 VLESS 协议原理：[VLESS 与 Reality 解析](/tech/vless-reality-protocol/)
+- 核对支持设备矩阵：[12 款客户端兼容性查询器](/tools/)

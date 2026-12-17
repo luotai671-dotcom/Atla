@@ -1,0 +1,55 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import TopicCard from '@components/content/TopicCard.astro';
+
+export interface RelatedItem {
+  title: string;
+  description: string;
+  href: string;
+  theme: SectionThemeKey;
+  badgeText: string;
+  metaText?: string;
+  tags?: string[];
+}
+
+interface Props {
+  heading?: string;
+  items: RelatedItem[];
+}
+
+const { heading = '相关深度延伸阅读', items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="related-block" aria-label={heading}>
+    <h2 class="related-block__title">{heading}</h2>
+    <div class="grid-3">
+      {items.slice(0, 3).map((item) => (
+        <TopicCard
+          title={item.title}
+          description={item.description}
+          href={item.href}
+          theme={item.theme}
+          badgeText={item.badgeText}
+          metaText={item.metaText}
+          tags={item.tags}
+        />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-block {
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .related-block__title {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-5);
+  }
+</style>

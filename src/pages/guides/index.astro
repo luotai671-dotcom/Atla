@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+import Pagination from '@components/ui/Pagination.astro';
+
+const guides = await getCollection('guides');
+---
+
+<CategoryLayout
+  title="专题指南总库 — 排行榜、免费、一元、便宜与测速研究"
+  description="机场 Atlas 全站深度专题汇总，覆盖综合推荐、免费机场、一元/便宜机场及测速实验室方法论文章。"
+  theme="rankings"
+  eyebrow="全站专题索引"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题指南' }]}
+  stats={[
+    { label: '已收录专题', value: `${guides.length} 篇` },
+    { label: '内容形态', value: '答案优先结构' },
+    { label: '涵盖方向', value: '选型 / 价格 / 测速' },
+    { label: '工具联动', value: '支持选型计算' },
+  ]}
+>
+  <div class="grid-3" id="guides-grid">
+    {guides.map((g) => (
+      <div data-guide-item>
+        <TopicCard
+          title={g.data.title}
+          description={g.data.description}
+          href={`/guides/${g.id}/`}
+          theme={g.data.section}
+          badgeText={g.data.categoryLabel}
+          metaText={g.data.readingTime}
+          tags={g.data.tags}
+        />
+      </div>
+    ))}
+  </div>
+
+  <Pagination totalItems={guides.length} pageSize={12} rootSelector="#guides-grid" itemSelector="[data-guide-item]" />
+</CategoryLayout>

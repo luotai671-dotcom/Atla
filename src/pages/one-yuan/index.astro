@@ -1,11 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
+import TopicCard from '@components/content/TopicCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
 import { getOrderedServices } from '@data/brands';
 
 const services = getOrderedServices();
 const oneYuanServices = services.filter((s) => s.priceStart !== null && s.priceStart > 0 && s.priceStart <= 2);
+const oneYuanGuides = (await getCollection('guides')).filter((g) => g.data.section === 'oneyuan');
 ---
 
 <CategoryLayout
@@ -36,9 +39,29 @@ const oneYuanServices = services.filter((s) => s.priceStart !== null && s.priceS
     </p>
     <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
       <a class="btn btn--primary" href="/brands/shandianshu/">查看固定榜首主推：闪电鼠 →</a>
+      <a class="btn btn--outline" href="/tools/">使用价格计算器与对比工具 →</a>
       <a class="btn btn--outline" href="/rankings/">查看 23 家完整榜单</a>
     </div>
   </article>
+
+  {oneYuanGuides.length > 0 && (
+    <section style="margin-bottom: var(--space-8);">
+      <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">一元与一分机场专题（{oneYuanGuides.length} 篇）</h2>
+      <div class="grid-3">
+        {oneYuanGuides.map((g) => (
+          <TopicCard
+            title={g.data.title}
+            description={g.data.description}
+            href={`/guides/${g.id}/`}
+            theme="oneyuan"
+            badgeText={g.data.categoryLabel}
+            metaText={g.data.readingTime}
+            tags={g.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+  )}
 
   <RiskCallout
     title="一元机场必须避开的四大坑"

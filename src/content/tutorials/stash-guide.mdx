@@ -1,0 +1,70 @@
+---
+title: "Stash 使用教程：兼容 Clash YAML 规则的 Apple 全生态高级客户端"
+description: "详述 iOS、iPadOS 与 macOS 高级代理软件 Stash 的官方背景、Clash 订阅无缝迁移、策略组定制与覆写脚本实践。"
+categoryLabel: "Apple 生态"
+primaryKeyword: "Stash 教程"
+directAnswer: "Stash 是一款高度兼容 Clash（含 Mihomo/Meta）YAML 规则体系的 Apple 全生态商业代理客户端，运行于 iOS、iPadOS、macOS 与 tvOS 之上，官方 wiki 与指引站点为 stash.wiki，支持 VLESS、Reality 与 Hysteria 2。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["Stash", "iOS", "macOS", "Clash规则"]
+faq:
+  - question: "我已经有了 Shadowrocket，还有必要买 Stash 吗？"
+    answer: "如果你平时电脑用 Clash Verge Rev、软路由用 OpenClash，习惯了一套通用的 Clash 策略组和覆写 YAML 语法，Stash 能让你在 iPhone 和 Mac 上无缝沿用完全相同的分流哲学而不用重学另一套规则语法；如果仅需简单连网，小火箭已经够用。"
+  - question: "Stash 支持哪些最新的协议标准？"
+    answer: "Stash 持续跟进现代核心生态，原生支持 VLESS、VLESS-Reality、Trojan、Shadowsocks、Hysteria 2 与 TUIC，完整适配机场 Atlas 收录的 23 家服务商。"
+  - question: "Stash 在 Apple TV 上也能安装吗？"
+    answer: "支持。Stash 提供了原生 tvOS 版本，可将 Apple TV 接入客厅网络分流环境观看 4K 授权内容。"
+---
+
+## 工具简介与官方核实地址
+
+在 Apple 硬件生态体系中，很多重度使用者面临一个跨端痛点：桌面端（Windows / Linux）早已写好了一套精密的 Clash YAML 分流策略和覆写脚本，可一旦切回 iPhone、iPad 或 Apple TV，却不得不换用完全不同规则格式的客户端重新折腾一遍。**Stash** 的诞生正是为了填平这条生态鸿沟——它把成熟的 Clash 规则语法完美移植进原生 Swift 打造的优雅界面中，在苹果设备上实现了规则统一。
+
+- **官方文档与发布指南站**：`https://stash.wiki/`
+- **获取渠道**：非中国大陆区 App Store 搜索 `Stash` 购买下载
+- **全面覆盖设备**：iOS、iPadOS、macOS（原生通用应用）、tvOS（Apple TV）、visionOS
+- **协议兼容矩阵**：`VLESS`、`Reality`、`Trojan`、`Shadowsocks`、`Hysteria 2`、`TUIC`、`WireGuard`
+
+## 安全下载与跨端购买须知
+
+同其他苹果生态高级代理工具一样，Stash 需通过美区、港区或其他海外区个人 Apple ID 登录 App Store 下载。同样严禁在系统设置 iCloud 处登录来路不明的网络共享账号。购入正版授权后，在同一个 Apple ID 旗下的 iPhone、iPad、Mac 甚至 Apple TV 上通常可共享同步配置与规则结构，大幅降低重复学习成本。
+
+## 导入机场订阅与配置标准步骤
+
+### 第一步：一键拉取标准 Clash 托管配置文件
+
+在机场 Atlas 数据库覆盖的 23 家服务商后台面板（例如 [闪电鼠](/brands/shandianshu/)、[大佬云](/brands/dalaoyun/)、[隐形人](/brands/yinxingren/) 等）复制 **`Clash` 专用订阅链接**。随后打开 Stash：
+1. 在顶部或首页点击 **当前配置文件** → 选择 **下载配置文件（Download Profile）**。
+2. 粘贴机场提供的 HTTPS 订阅链接并填写清晰备注。
+3. 稍等几秒完成规则和节点解析后，点选刚下载的配置文件设为激活状态。
+
+### 第二步：开启 Rule（规则分流）与策略组管理
+
+1. 切换到 Stash 的 **出站 / 策略组** 页签，确认出站模式选择为 **`Rule（规则模式）`**。
+2. 在机场下发的策略组中，你会看到和桌面端 Clash Verge Rev 完全相同的分组结构（如“自动选择”、“手动切换”、“流媒体组”、“AI 专用组”）。
+3. 点击延迟测速按钮查看各地区毫秒响应，选取适合当前网络环境的 `1x` 节点即可。
+
+### 第三步：开启连接与状态监测
+
+返回首页拨动开关启动本地连接。Stash 自带极为细腻的可视化仪表盘：支持实时查看过去一段时间的网络吞吐折线图、当前活跃 TCP/UDP 会话列表、每条域名命中的具体分流规则以及所用的实时 DNS 解析结果，排查问题十分高效。
+
+## 进阶特性：非侵入式覆写（Overrides）与网关协同
+
+如果你不满足于服务商下发默认配置的细微缺陷（比如想自己把某个开发文档域名强行分进日本组，或者屏蔽某些烦人的应用统计域名），千万不要直接去手动修改下载下来的整份 YAML 文件（因为下次点“更新订阅”就会把你的修改全冲掉）。Stash 专门提供了 **覆写（Overrides / Stash Script）** 功能：
+- 你只需编写一份短短十几行的独立覆写文件并勾选启用；
+- 每次上游更新节点 IP 时，Stash 都会在拉取完新列表后自动把你的自定义规则叠加合并上去。
+
+此外，在 macOS 桌面上，Stash 同样支持系统级 `TUN` 接管模式与 HTTP/SOCKS 端口共享，能让终端命令行工具及本地虚拟机无缝复用同一套出口规则。
+
+## 常见故障排查与排错清单
+
+1. **导入订阅时提示 YAML 语法解析异常**：检查是否误复制了 V2Ray/Base64 格式的链接；Stash 专吃标准 Clash YAML 格式，若服务商页面分列了多个链接，务必挑选带 `Clash` 字样的那一条。
+2. **连接已开启但部分网页图片加载极慢**：打开 Stash 首页的 **请求（Requests）** 实时监控面板，看看那些转圈的域名究竟命中了哪一条分流策略以及解析出来的目标 DNS 是否异常，按需做一行覆写修正即可。
+3. **升级版本或系统更新后网络偶发卡住**：在 Stash 设置内尝试切换一次 DNS 模式（如排查是否启用了 `Fake-IP` 与本地特定 VPN 软件产生路由表碰撞）。更多排查指引请参阅 [DNS 错误修复百科](/wiki/dns-error-fix/) 与 [连接异常排错指南](/wiki/connection-error-fix/)。
+
+## 相关站内延伸
+
+- 对比轻量化 iOS 选手：[Shadowrocket 小火箭指南](/tutorials/shadowrocket-guide/)
+- 同步桌面端配置体验：[Clash Verge Rev 教程](/tutorials/clash-verge-quickstart/)
+- 查阅客户端兼容表：[12 款客户端兼容性查询器](/tools/)

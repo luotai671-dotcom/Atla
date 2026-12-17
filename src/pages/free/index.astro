@@ -1,11 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
+import TopicCard from '@components/content/TopicCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
 import { getOrderedServices } from '@data/brands';
 
 const services = getOrderedServices();
 const freeServices = services.filter((s) => s.priceStart === 0);
+const freeGuides = (await getCollection('guides')).filter((g) => g.data.section === 'free');
 ---
 
 <CategoryLayout
@@ -29,9 +32,9 @@ const freeServices = services.filter((s) => s.priceStart === 0);
     </div>
   ) : (
     <article class="atlas-card" style="padding: var(--space-6); margin-bottom: var(--space-8); border-top: 4px solid var(--cat-free-accent);">
-      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">免费机场正确使用清单与数据状态</h2>
+      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">免费机场正确使用清单与收录状态</h2>
       <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
-        当前 23 家收录品牌的价格字段为待导入状态（<code>priceStart: null</code>），本站坚持不编造任何虚假免费套餐。待用户原始品牌数据表导入后，所有 `priceStart === 0` 的品牌将自动归入本专题展示。
+        当前全部 23 家已导入品牌均以月付商业专线方案为主（<code>0</code> 家 <code>priceStart === 0</code> 免费样本），本站坚持不编造任何虚假免费套餐或虚构公益机场。以下 9 篇专题系统拆解免费节点机制、限制与替代方案。
       </p>
       <ul style="display: grid; gap: 10px; padding-left: var(--space-4); list-style: disc; font-size: var(--text-sm); color: var(--color-text-secondary);">
         <li>仅用于测试 Clash Verge Rev、Sing-box 等客户端订阅解析是否正常。</li>
@@ -39,9 +42,29 @@ const freeServices = services.filter((s) => s.priceStart === 0);
       </ul>
       <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
         <a class="btn btn--primary" href="/brands/">浏览 23 家品牌数据库 →</a>
+        <a class="btn btn--outline" href="/tools/">预算与替代方案测算 →</a>
         <a class="btn btn--outline" href="/tutorials/clash-verge-quickstart/">学习客户端导入</a>
       </div>
     </article>
+  )}
+
+  {freeGuides.length > 0 && (
+    <section style="margin-bottom: var(--space-8);">
+      <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">免费机场专题研究（{freeGuides.length} 篇）</h2>
+      <div class="grid-3">
+        {freeGuides.map((g) => (
+          <TopicCard
+            title={g.data.title}
+            description={g.data.description}
+            href={`/guides/${g.id}/`}
+            theme="free"
+            badgeText={g.data.categoryLabel}
+            metaText={g.data.readingTime}
+            tags={g.data.tags}
+          />
+        ))}
+      </div>
+    </section>
   )}
 
   <RiskCallout

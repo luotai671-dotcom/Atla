@@ -1,0 +1,73 @@
+---
+title: "FlClash 使用教程：基于 Flutter 与 Mihomo 内核的全端轻量化客户端"
+description: "详解 FlClash 客户端的官方下载源、Windows/macOS/Linux/Android 跨端一致安装配置方法、订阅导入流程与常用故障排查。"
+categoryLabel: "跨平台教程"
+primaryKeyword: "FlClash 教程"
+directAnswer: "FlClash 是一款采用 Flutter 构建、底层集成 Mihomo 内核的开源跨平台代理客户端，支持 Windows、macOS、Linux 与 Android 四大系统并保持几乎完全一致的 Material 界面操作体验，官方仓库位于 github.com/chen08209/FlClash。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["FlClash", "Flutter", "Mihomo", "跨平台"]
+faq:
+  - question: "FlClash 和 Clash Verge Rev 都是基于 Mihomo 内核，普通人该选哪一个？"
+    answer: "两者核心能力几乎一致，均支持 VLESS 和现代分流规则。FlClash 的主要特点是桌面端与 Android 手机端界面逻辑高度统一、界面现代简洁且安装包结构轻快；而 Clash Verge Rev 在桌面端定制脚本覆写与老用户习惯上更丰富。"
+  - question: "FlClash 支持直接导入包含 VLESS 节点的机场订阅吗？"
+    answer: "完全支持。依托内置的最新 Mihomo 引擎，所有提供标准 Clash 或 VLESS 托管链接的机场（包括机场 Atlas 全库 23 家品牌）均可直接导入使用。"
+  - question: "Android 端使用 FlClash 需要 Root 权限吗？"
+    answer: "不需要。移动端基于 Android 系统原生 VpnService 接口创建本地虚拟通道接管流量，非 Root 正常手机即可直接开启。"
+---
+
+## 工具简介与官方核实地址
+
+如果你既在电脑上用 Windows 或 Mac 工作，又使用 Android 手机日常通勤，同时希望电脑与手机上的软件长相一致、设置项摆在同一位置不用来回适应，**FlClash** 就是近年来极受欢迎的一匹黑马。它采用 Google Flutter 框架打造跨端 UI，并将成熟的 `Mihomo` 内核内嵌其中，省去了用户在电脑装一套工具、手机又学一套完全不同界面软件的折腾成本。
+
+- **官方开源项目地址**：`https://github.com/chen08209/FlClash`
+- **开源许可协议**：GPL-3.0 开源免费
+- **全面覆盖平台**：Windows、macOS、Linux、Android
+- **协议兼容性**：完美兼容 `VLESS`、`VLESS-Reality`、`Trojan`、`Shadowsocks`、`Hysteria 2` 与 `TUIC`
+
+## 各端官方安全下载与安装方法
+
+### 1. 前往 GitHub Releases 匹配平台后缀
+
+切记只从 `chen08209/FlClash` 官方发布页获取安装包，不要从第三方网盘或搜索引擎广告站下载重打包文件：
+- **Windows**：下载 `-windows-amd64-setup.exe`（标准安装版）或便携压缩包；
+- **macOS**：Apple Silicon 芯片（M1–M4）选 `arm64.dmg`，Intel 处理器选 `amd64.dmg`；
+- **Android**：常规现代手机选择 `arm64-v8a.apk` 安装包即可，体积更小且性能最优；
+- **Linux**：提供 `.AppImage` 或 `.deb` 安装文件，适合主流 Ubuntu / Debian / Arch 发行版。
+
+### 2. 首次启动授权注意事项
+
+在 Android 手机首次点击右下角启动开关时，系统会弹出“网络连接请求”确认框，必须点击允许才能激活系统本地 VPN 接口；在 Windows 下如需接管终端或特定游戏流量开启虚拟网卡（TUN），同样需要授予管理员提权或安装内置服务组件。
+
+## 订阅导入与核心配置操作步骤
+
+### 第一步：导入机场托管订阅
+
+1. 打开你常用的服务商面板（例如 [闪电鼠](/brands/shandianshu/)、[大佬云](/brands/dalaoyun/) 或 [23 家机场数据库](/brands/) 中任意支持 Clash/VLESS 的品牌），复制 Clash 订阅 URL。
+2. 打开 FlClash 左侧（或底部）的 **配置（Profiles）** 页签，点击右下角 `+` 号，选择 **从 URL 添加**。
+3. 粘贴订阅链接并提交保存；待顶部状态刷新显示出流量余量后，选中该配置文件激活。
+
+### 第二步：调整分流模式与开启接管
+
+1. 进入 **代理（Proxies）** 界面，确认模式设为 **规则（Rule）**，不要误选“全局（Global）”。
+2. 点击页面顶部的延迟测速图标，等待返回绿色有效毫秒数字，挑选标明 `1x` 倍率且符合当前网络环境的香港、日本或新加坡节点。
+3. 返回 **仪表盘（Dashboard）** 主页，在 Windows/macOS 上按需开启 **系统代理**（普通网页与日常工具）或 **虚拟网卡 TUN**（全系统接管）；在 Android 上则直接点击中央圆环启动开关即可。
+
+## 日常实用进阶功能亮点
+
+- **直观仪表盘统计**：FlClash 主页以卡片形式清晰列出实时上传/下载速率、本次会话已用流量、当前接入地区与出站 IP 概况，新手一眼便知连接是否真的在工作。
+- **Android 应用分流访问控制**：在移动端设置页的“访问控制”中，强烈建议勾选“绕过模式”，把国内网银、支付宝、微信和高清国内视频软件勾出代理范围之外，既提速又省电。
+- **局域网共享开关**：当电脑和游戏主机（如 Switch / PS5）在同一路由器 Wi-Fi 下时，开启“允许局域网连接”即可让其他设备通过填入电脑内网 IP 和端口共享代理通道。
+
+## 常见故障排查与问答
+
+1. **订阅更新转圈半天失败**：确认复制网址前后没有多出空格或中文换行符；如果服务商下发域名直连受限，检查本地 DNS 能否正常解析该域名。
+2. **Android 端切换至后台很快断连**：打开手机系统设置里的应用省电策略，把 FlClash 设为“允许后台自启 / 不受电池优化限制”。
+3. **节点测速全红超时**：核对设备系统时间与北京时间是否精准同步，详情可对照 [节点超时故障排查百科](/wiki/node-timeout-fix/) 处理。
+
+## 相关站内延伸
+
+- 对比老牌桌面界面：[Clash Verge Rev 教程](/tutorials/clash-verge-quickstart/)
+- 查看苹果手机优选方案：[Shadowrocket 使用指南](/tutorials/shadowrocket-guide/)
+- 核对全平台客户端矩阵：[客户端兼容性查询器](/tools/)

@@ -1,6 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import RankingTable from '@components/brand/RankingTable.astro';
+import TopicCard from '@components/content/TopicCard.astro';
 import StatCard from '@components/ui/StatCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
 import { getOrderedServices, RANKING_MANIFEST } from '@data/brands';
@@ -8,6 +10,7 @@ import { FAQ_ITEMS } from '@data/faq';
 import { buildItemListJsonLd } from '@utils/seo';
 
 const services = getOrderedServices();
+const rankingGuides = (await getCollection('guides')).filter((g) => g.data.section === 'rankings');
 const itemListSchema = buildItemListJsonLd({
   name: '机场 Atlas 23 家固定综合排行榜',
   pathname: '/rankings/',
@@ -44,12 +47,37 @@ const itemListSchema = buildItemListJsonLd({
 
   <RankingTable services={services} idPrefix="rankings-hub" />
 
+  {rankingGuides.length > 0 && (
+    <section style="margin-top: var(--space-10);">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
+        <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea);">榜单选购与场景专题（{rankingGuides.length} 篇）</h2>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <a class="btn btn--outline" href="/tools/">预算与对比工具 →</a>
+          <a class="btn btn--outline" href="/guides/">全站专题汇总 →</a>
+        </div>
+      </div>
+      <div class="grid-3">
+        {rankingGuides.map((g) => (
+          <TopicCard
+            title={g.data.title}
+            description={g.data.description}
+            href={`/guides/${g.id}/`}
+            theme="rankings"
+            badgeText={g.data.categoryLabel}
+            metaText={g.data.readingTime}
+            tags={g.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
   <div style="margin-top: var(--space-8);">
     <RiskCallout
       title="固定排名与原始资料状态说明"
       points={[
         `排序由随机种子 ${RANKING_MANIFEST.seed} 一次性生成并锁定于 rankings.json，构建与刷新均不重新随机。`,
-        '所有品牌当前仅展示真实已导入字段；推广链接、邀请码与价格未导入前保留 null，绝不编造虚构数据。',
+        '23 家品牌的推广链接、邀请码、优惠码、起步价与线路参数已全部从原始资料真实导入；未完成三网连续实测的吞吐与流媒体解锁指标统一诚实标注为待核实。',
         '所有外部推广跳转均标注 rel="nofollow sponsored noopener noreferrer"，明确声明非品牌官方。',
       ]}
     />

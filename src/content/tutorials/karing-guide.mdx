@@ -1,0 +1,69 @@
+---
+title: "Karing 使用教程：通吃 Clash 与 sing-box 订阅的新兴全端客户端"
+description: "详述 Karing 客户端的官方发布渠道、核心特性、机场订阅导入与分流规则自定义，覆盖 Windows/macOS/iOS/Android 全端使用。"
+categoryLabel: "全平台教程"
+primaryKeyword: "Karing 教程"
+directAnswer: "Karing 是一款基于 Flutter 与 sing-box 内核构建的新兴开源全平台代理客户端，最大亮点在于完美兼容 Clash、sing-box 与多种常见机场订阅格式且配备直观新手向导，官方开源发布库位于 github.com/KaringX/karing。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "7 分钟"
+tags: ["Karing", "sing-box", "全平台", "VLESS"]
+faq:
+  - question: "Karing 和 Hiddify、FlClash 之间最大的差异化优势是什么？"
+    answer: "Karing 的设计理念非常注重“规则可自定义 + 订阅兼容性”，它底层使用 sing-box 保证高性能与省电，同时对新手把规则集、分流地区选择与多机场合并做成了极清晰的引导式菜单，甚至可以直接在界面里一键启用开源社区常见分流规则集。"
+  - question: "Karing 对苹果 iOS 和 Windows 电脑支持都好吗？"
+    answer: "是的。Karing 在海外区 App Store 免费上架了 iOS/macOS 版本，Windows/Android/Linux 版本则在 GitHub KaringX/karing 同步更新，全端操作逻辑一致。"
+  - question: "使用 Karing 导入机场 Atlas 榜单里的 VLESS 机场有没有限制？"
+    answer: "没有任何限制。无论品牌提供 Clash YAML、sing-box JSON 还是通用 VLESS 链接，Karing 都能顺畅识别解析。"
+---
+
+## 工具简介与官方核实地址
+
+如果你曾为了在不同操作系统之间寻找一款“既不用研究繁琐命令行配置文件、又能完整兼容各种机场订阅格式、同时底层足够轻量省电”的工具而犯难，开源全端软件 **Karing** 非常值得加入工具箱。它以 `sing-box` 作为底层转发引擎，不仅原汁原味吃进现代传输协议，还通过精致贴心的新手引导向导，把原本让入门者头疼的分流规则与 DNS 设定简化成了几次点选。
+
+- **官方源码与安装包发布库**：`https://github.com/KaringX/karing`
+- **开源许可协议**：GPL-3.0 开源免费
+- **兼容平台清单**：Windows、macOS、Linux、iOS（海外 App Store）、Android
+- **支持协议矩阵**：全面涵盖 `VLESS`、`Reality`、`Hysteria 2`、`TUIC`、`Trojan`、`Shadowsocks`
+
+## 下载安装与新手向导初始化
+
+### 第一步：选择正版官方渠道下载
+
+- **Windows / macOS / Linux / Android**：前往 `github.com/KaringX/karing/releases` 选择对应系统后缀安装包（如 Windows 下载 `.exe`、Android 下载 `arm64-v8a.apk`）；
+- **iPhone / iPad（iOS）**：通过个人海外区 Apple ID 登录 App Store 搜索 `Karing` 免费获取安装。
+
+### 第二步：利用“新手向导”一次性定好防泄漏基准
+
+首次启动 Karing 时，软件会弹出十分友好的初始配置引导：
+1. **选择国家或地区预设**：直接选定 **`中国大陆（CN）`**，系统自动为你匹配基础的本土域名与局域网 IP 直连策略。
+2. **确认路由接管模式**：默认使用 **规则（Rule）**，切勿在日常情景开启全局模式。
+3. **开启内置 DNS 防污染**：按照向导推荐勾选加密远程 DNS（DoH）与国内直连 DNS 组合即可。
+
+## 导入订阅与多机场聚合管理技巧
+
+### 1. 添加来自机场面板的订阅链接
+
+打开 Karing 主页，点击 **添加配置（Add Profile）** → 选择 **导入配置链接**：
+1. 从机场控制面板（如 [闪电鼠](/brands/shandianshu/)、[极连云](/brands/jilianyun/) 或 [23 家数据库](/brands/) 内任一品牌）复制你购买的 Clash 或通用 VLESS 订阅地址。
+2. 粘贴链接并命名备注，点击右上角保存后 Karing 会自动在后台同步并校验节点有效性。
+
+### 2. 多机场合并与自定义规则分组
+
+当你手里同时拥有“主力专线 + 一家低成本备用机场”时（参考 [备用机场策略](/guides/backup-airports/)），Karing 允许你一次性添加多条配置并启用节点列表混合显示。配合内置的 **分流规则组（Diversion Rules）**，你甚至可以图形化地指定“AI 服务全部走日本组、流媒体走新加坡组、平时开发查资料走香港延迟最低组”，全程不需要手敲一行复杂 YAML 代码。
+
+### 3. 连接测试与日用开关
+
+在主屏幕挑选好节点或保留自动测速选择后，滑动总开关开启连接。桌面版在状态栏菜单可随时切换是否仅仅开启“系统代理”，还是开启系统级的“TUN 虚拟网卡”以接管无代理设置选项的终端与独立工具。
+
+## 常见故障排查清单
+
+1. **订阅解析报错或节点列表空白**：检查服务商链接是否完整复制了后缀参数；如果机场同时提供了通用链接和 Clash 链接，优先尝试更换另一种格式重新导入。
+2. **开启后部分国内网站提示证书错或打不开**：检查“国家/地区”预设是否没有生效，或者打开 Karing 设置 → 分流设置，检查是否误把全部流量指向了全局代理。
+3. **手机端耗电突然变高**：进入延迟测速设定，把自动后台重测频率从几分钟拉长到几十分钟甚至仅在手动刷新时触发，并确保苹果/安卓系统的自启保活与分应用直连配置合理。更多排查思路可查看 [客户端启动与连接排查百科](/wiki/client-launch-failed-fix/)。
+
+## 相关站内延伸
+
+- 对比老牌桌面全能王：[Clash Verge Rev 教程](/tutorials/clash-verge-quickstart/)
+- 了解同源核心原理：[sing-box 全平台指南](/tutorials/sing-box-atlas-guide/)
+- 对比另一款开源跨端工具：[FlClash 使用指南](/tutorials/flclash-guide/)

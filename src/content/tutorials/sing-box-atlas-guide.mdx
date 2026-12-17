@@ -1,23 +1,82 @@
 ---
-title: "Sing-box 全平台配置指南：现代多协议内核与分流规则最佳实践"
-description: "了解为什么越来越多机场优先适配 Sing-box 内核，掌握其低内存占用、Reality 与 Hysteria2 兼容优势。"
-categoryLabel: "跨平台教程"
+title: "sing-box 全平台指南：新一代通用核心、SRS 规则集与多协议配置"
+description: "全面解析 sing-box 官方通用代理平台的技术优势、SRS 二进制规则集特点、全平台客户端下载以及 VLESS/Hysteria 2 配置方法。"
+categoryLabel: "全平台教程"
+primaryKeyword: "sing-box 教程"
+directAnswer: "sing-box 是由 SagerNet 团队打造的现代通用网络代理平台，原生整合 VLESS、Reality、Hysteria 2、TUIC 等前沿协议，以极低的内存占用和高性能二进制 SRS 规则集著称，覆盖 Windows、macOS、Linux、iOS、Android 与 OpenWrt，官方主页为 sing-box.sagernet.org。"
 publishDate: "2026-12-09"
-updatedDate: "2026-12-15"
-readingTime: "5 分钟"
-tags: ["Sing-box", "Hysteria2", "Reality", "跨平台"]
+updatedDate: "2026-12-17"
+readingTime: "8 分钟"
+tags: ["sing-box", "SRS规则", "Hysteria 2", "全平台"]
 featured: true
+faq:
+  - question: "为什么现在越来越多新机场和高端软件都在往 sing-box 生态迁移？"
+    answer: "相比早期碎片化的各协议独立核心，sing-box 将现代所有主流协议用统一高效率 Go 代码架构重写，支持极轻量的二进制规则集（SRS），在手机和低内存路由器上运行格外省电省内存。"
+  - question: "sing-box 苹果版和安卓版在哪里安全下载？"
+    answer: "官方主页 sing-box.sagernet.org 提供了全平台直链索引：iOS/macOS 用户可在海外区 App Store 搜索官方原版 sing-box 客户端（SFA/SFI）；Android 与桌面二进制则在 GitHub SagerNet/sing-box 发布页下载。"
+  - question: "普通用户不会手写 JSON 配置文件怎么办？"
+    answer: "目前绝大多数主流机场面板已经支持直接生成 sing-box 专用托管 JSON 订阅，或者你也可以使用封装了 sing-box 核心的 Hiddify、Karing 等傻瓜化图形客户端。"
 ---
 
-## 为什么推荐关注 Sing-box 生态
+## 工具简介与官方核实地址
 
-Sing-box 作为新一代通用网络代理平台，将多种传输协议整合在单一高效内核中，在移动端与软路由设备上具有显著的内存与功耗优势。
+如果说过去十年网络代理生态是多个协议核心各立山头的时代，那么 **sing-box** 则是近年来把整套现代传输协议拧成一股绳的“大一统核心”。它采用极其严谨的 Go 语言架构重新工程化实现了各种出站入站传输机制，消除了多引擎拼装带来的性能损耗和内存膨胀，是目前全平台客户端生态里增长最快的技术底座。
 
-## 核心配置要点
+- **官方项目主页与在线文档**：`https://sing-box.sagernet.org/`
+- **官方源码与二进制发布仓库**：`https://github.com/SagerNet/sing-box`
+- **开源协议**：GPL-3.0 开源免费（含官方商店客户端）
+- **支持平台全景**：Windows、macOS、Linux、iOS、iPadOS、tvOS、Android、OpenWrt 软路由
+- **协议覆盖率**：`VLESS`、`Reality`、`Hysteria 2`、`TUIC`、`Trojan`、`Shadowsocks`、`WireGuard`、`SSH`
 
-- **协议原生支持**：无需额外插件即可完整解析 VLESS-Reality、Hysteria2 与 TUIC。
-- **统一规则集（Rule-set）**：采用二进制 SRS 规则集，启动速度更快且占用极少内存。
+## 为什么推荐关注 sing-box 生态的三大工程优势
 
-## 多端协同建议
+### 1. 告别内存溢出的二进制规则集（SRS）
 
-如果服务商同时提供 Clash 与 Sing-box 托管链接，建议移动端优先导入 Sing-box 配置以降低后台电量消耗；桌面端可视日常习惯选择 Clash Verge Rev 或 Sing-box GUI 客户端。
+早期不少规则配置需要客户端在启动时把成千上万条纯文本正则表达式域名加载进内存建立匹配树，稍微低配一点的路由器或老手机立刻捉襟见肘。**sing-box** 原创推出了预编译二进制规则集（`.srs`），把庞大域名与 IP 列表压成极度紧凑的索引结构，加载耗时以毫秒计，后台常驻内存往往只有传统引擎的几分之一。
+
+### 2. 原生支持 Hysteria 2 与 VLESS 现代栈
+
+机场 Atlas 收录的 23 家服务商全部统一兼容 `VLESS` 协议（参见 [品牌数据库](/brands/)），而 sing-box 对 `VLESS` 及新一代弱网高抗丢包协议 `Hysteria 2` 均为原生第一公民级支持，连接握手干脆利落，不会出现因插件套娃造成的延迟抖动。
+
+### 3. 苹果官方商店免费自带原生客户端
+
+值得一提的是，sing-box 官方团队在海外区 App Store 免费上架了原汁原味的客户端（俗称 `SFI` / `SFM`），甚至直接在 Apple TV 端也能轻松部署配置，为不想付费或喜欢原生极简风的苹果用户提供了高质量替代方案。
+
+## 跨平台安装与订阅导入步骤
+
+### 方式一：直接导入服务商提供的 sing-box 托管链接
+
+1. **Android 端**：安装官方 `sing-box for Android` APK，点击底部 **Profiles → New Profile**，选择 `Remote`（远程订阅），粘贴机场面板复制的 sing-box 专用 URL 并勾选自动更新。
+2. **iOS / macOS 端**：从海外区 App Store 安装官方 `sing-box` 应用，在 Profiles 界面添加远程配置。如果服务商面板只提供常规 Clash 链接而非 sing-box JSON 格式，不要强行硬塞（语法结构不兼容），请改用内置自动转换前端如 [Hiddify](/tutorials/hiddify-guide/) 或 [Karing](/tutorials/karing-guide/)。
+
+### 方式二：Linux 服务端与 OpenWrt 高级玩家
+
+在 Linux 终端通过标准包管理器或安装脚本部署 `sing-box` 后，编写简洁明了的 `config.json`（包含 `dns`、`inbounds`、`outbounds` 与 `route` 四大区块）即可运行系统服务：
+
+```json
+{
+  "route": {
+    "auto_detect_interface": true,
+    "final": "proxy"
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090"
+    }
+  }
+}
+```
+
+开启 `clash_api` 接口后，你依然可以通过熟悉的浏览器 Web 控制台可视化挑选节点、测速并观测实时路由命中情况。
+
+## 常见故障排查与排错指南
+
+- **导入配置文件后报错 `unknown field` 或 `decode failed`**：这是由于上游机场生成的 JSON 模板沿用了旧版本 sing-box（如 1.7）已弃用的老字段，而你手机安装的是最新 1.10+ 核心。遇到此情况可通知机场管理员更新模板，或者临时换用兼容层更宽容的 [Karing](/tutorials/karing-guide/) 客户端导入转换。
+- **Android 端开启后国内部分网页无响应**：检查配置中是否忘记引入 `geosite-cn` / `geoip-cn` 的直连放行规则（或者确保官方托管订阅自带完整分流区块），同时确保系统本地时间校准无误。
+- **TUN 模式下游戏或终端无法直连内网**：检查路由配置中 `auto_detect_interface: true` 及局域网段 `ip_is_private: true -> direct` 规则是否正确处于高优先级。
+
+## 相关教程与站内链接
+
+- 傻瓜化套壳首选：[Hiddify 全平台教程](/tutorials/hiddify-guide/)
+- 兼容 Clash 与 sing-box：[Karing 使用指南](/tutorials/karing-guide/)
+- 理解抗丢包协议：[Hysteria 2 技术解析](/tech/hysteria2-protocol/)

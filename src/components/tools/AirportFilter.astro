@@ -1,0 +1,242 @@
+---
+import { getOrderedServices } from '@data/brands';
+
+const services = getOrderedServices();
+---
+
+<section class="tool-card atlas-card" id="tool-airport-filter" data-airport-filter>
+  <div class="tool-card__head">
+    <span class="tool-badge">工具 06</span>
+    <h3>23 品牌多条件高级筛选器</h3>
+    <p>组合排位梯队、价格区间、专线类型与关键词，快速定位符合需求的品牌详情与评测入口。</p>
+  </div>
+
+  <div class="af-controls">
+    <label class="tool-field">
+      <span>关键词搜索</span>
+      <input type="search" placeholder="输入品牌名称或拼音…" data-af-query />
+    </label>
+
+    <label class="tool-field">
+      <span>排序梯队</span>
+      <select data-af-tier>
+        <option value="all">全部席位 (#1–#23)</option>
+        <option value="top6">前 6 头部梯队 (#1–#6)</option>
+        <option value="fixed7">第 7 名固定席位 (#7)</option>
+        <option value="ext">第 8–23 名扩展图鉴</option>
+      </select>
+    </label>
+
+    <label class="tool-field">
+      <span>价格区间</span>
+      <select data-af-price>
+        <option value="all">全部价位</option>
+        <option value="low">8–15 元/月</option>
+        <option value="mid">16–24 元/月</option>
+        <option value="high">25–30 元/月</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="af-count">当前匹配：<strong data-af-count>{services.length}</strong> / {services.length} 家品牌</p>
+
+  <div class="grid-3">
+    {services.map((s) => (
+      <article
+        class="af-card"
+        data-af-item
+        data-name={s.name.toLowerCase()}
+        data-id={s.id}
+        data-rank={s.rank}
+        data-price={s.priceStart ?? 0}
+      >
+        <div class="af-card__top">
+          <span class="af-rank">#{s.rank}</span>
+          <a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a>
+          <span class="af-price">¥{s.priceStart}/月</span>
+        </div>
+        <div class="af-card__meta">
+          <span>{s.lineType || '待定'}</span>
+          <span>·</span>
+          <span>{s.protocol}</span>
+          {s.coupon && <code>{s.coupon}</code>}
+        </div>
+        <div class="af-card__links">
+          <a href={`/brands/${s.id}/`}>品牌档案</a>
+          <a href={`/reviews/${s.id}-review/`}>深度评测</a>
+          <a href={`/go/${s.id}/`} target="_blank" rel="nofollow sponsored noopener noreferrer">推广 ↗</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-airport-filter]').forEach((root) => {
+    const queryEl = root.querySelector<HTMLInputElement>('[data-af-query]');
+    const tierEl = root.querySelector<HTMLSelectElement>('[data-af-tier]');
+    const priceEl = root.querySelector<HTMLSelectElement>('[data-af-price]');
+    const countEl = root.querySelector<HTMLElement>('[data-af-count]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-af-item]'));
+
+    function runFilter() {
+      const q = (queryEl?.value || '').trim().toLowerCase();
+      const tier = tierEl?.value || 'all';
+      const priceBand = priceEl?.value || 'all';
+      let shown = 0;
+
+      items.forEach((el) => {
+        const name = el.dataset.name || '';
+        const id = el.dataset.id || '';
+        const rank = Number(el.dataset.rank || 99);
+        const price = Number(el.dataset.price || 0);
+
+        const okQ = !q || name.includes(q) || id.includes(q);
+        const okTier =
+          tier === 'all' ||
+          (tier === 'top6' && rank <= 6) ||
+          (tier === 'fixed7' && rank === 7) ||
+          (tier === 'ext' && rank >= 8);
+        const okPrice =
+          priceBand === 'all' ||
+          (priceBand === 'low' && price <= 15) ||
+          (priceBand === 'mid' && price >= 16 && price <= 24) ||
+          (priceBand === 'high' && price >= 25);
+
+        const visible = okQ && okTier && okPrice;
+        el.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (countEl) countEl.textContent = String(shown);
+    }
+
+    queryEl?.addEventListener('input', runFilter);
+    tierEl?.addEventListener('change', runFilter);
+    priceEl?.addEventListener('change', runFilter);
+  });
+</script>
+
+<style>
+  .tool-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-deep-sea);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .tool-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-blue);
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-card__head h3 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .tool-card__head p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .af-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .af-controls {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .tool-field {
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tool-field input,
+  .tool-field select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+  }
+
+  .af-count {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .af-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    display: grid;
+    gap: 8px;
+  }
+
+  .af-card__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .af-rank {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--color-deep-sea);
+    color: #FFFFFF;
+  }
+
+  .af-price {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: #944812;
+  }
+
+  .af-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .af-card__meta code {
+    font-family: var(--font-mono);
+    background: var(--color-tint-yellow);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--color-deep-sea);
+  }
+
+  .af-card__links {
+    display: flex;
+    gap: 10px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-brand-blue);
+  }
+</style>

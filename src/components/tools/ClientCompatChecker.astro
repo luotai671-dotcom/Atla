@@ -1,0 +1,195 @@
+---
+import { PROXY_CLIENTS } from '@data/clients';
+---
+
+<section class="tool-card atlas-card" id="tool-client-compat" data-client-compat>
+  <div class="tool-card__head">
+    <span class="tool-badge">工具 05</span>
+    <h3>12 款代理客户端兼容性查询器</h3>
+    <p>按操作系统与协议需求筛选 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 等全部 12 款客户端。</p>
+  </div>
+
+  <div class="compat-filters">
+    <label class="tool-field">
+      <span>目标操作系统 / 设备</span>
+      <select data-cc-os>
+        <option value="all">全部平台</option>
+        <option value="Windows">Windows</option>
+        <option value="macOS">macOS</option>
+        <option value="iOS">iOS</option>
+        <option value="Android">Android</option>
+        <option value="Linux">Linux</option>
+        <option value="OpenWrt">OpenWrt 软路由</option>
+      </select>
+    </label>
+
+    <label class="tool-field">
+      <span>目标协议要求</span>
+      <select data-cc-proto>
+        <option value="all">全部协议</option>
+        <option value="VLESS">VLESS</option>
+        <option value="Reality">Reality</option>
+        <option value="Hysteria 2">Hysteria 2</option>
+        <option value="Trojan">Trojan</option>
+        <option value="Shadowsocks">Shadowsocks</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="grid-3">
+    {PROXY_CLIENTS.map((c) => (
+      <article
+        class="compat-item"
+        data-cc-item
+        data-platforms={c.platforms.join(',')}
+        data-protocols={c.protocols.join(',')}
+      >
+        <div class="compat-item__top">
+          <strong>{c.name}</strong>
+          <span>{c.license}</span>
+        </div>
+        <p class="compat-item__desc">{c.summary}</p>
+        <div class="compat-item__meta">平台：{c.platforms.join(' / ')}</div>
+        <div class="compat-item__actions">
+          <a class="btn btn--primary" href={`/tutorials/${c.slug}/`}>配置教程</a>
+          <a class="btn btn--outline" href={c.officialUrl} target="_blank" rel="nofollow noopener noreferrer">
+            官方地址 ↗
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-client-compat]').forEach((root) => {
+    const osSel = root.querySelector<HTMLSelectElement>('[data-cc-os]');
+    const protoSel = root.querySelector<HTMLSelectElement>('[data-cc-proto]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-cc-item]'));
+
+    function filter() {
+      const os = osSel?.value || 'all';
+      const proto = protoSel?.value || 'all';
+      items.forEach((el) => {
+        const platforms = (el.dataset.platforms || '').split(',');
+        const protocols = (el.dataset.protocols || '').split(',');
+        const okOs = os === 'all' || platforms.includes(os);
+        const okProto = proto === 'all' || protocols.includes(proto);
+        el.hidden = !(okOs && okProto);
+      });
+    }
+
+    osSel?.addEventListener('change', filter);
+    protoSel?.addEventListener('change', filter);
+  });
+</script>
+
+<style>
+  .tool-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-teal);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .tool-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-green);
+    color: #0D5E4F;
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-card__head h3 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .tool-card__head p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .compat-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .compat-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tool-field {
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tool-field select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+  }
+
+  .compat-item {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .compat-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compat-item__top strong {
+    color: var(--color-deep-sea);
+    font-size: var(--text-base);
+  }
+
+  .compat-item__top span {
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .compat-item__desc {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  .compat-item__meta {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .compat-item__actions {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    display: flex;
+    gap: 8px;
+  }
+</style>

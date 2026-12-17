@@ -1,0 +1,71 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import PriceCalculator from '@components/tools/PriceCalculator.astro';
+import TrafficCalculator from '@components/tools/TrafficCalculator.astro';
+import BudgetSelector from '@components/tools/BudgetSelector.astro';
+import BrandCompareTool from '@components/tools/BrandCompareTool.astro';
+import ClientCompatChecker from '@components/tools/ClientCompatChecker.astro';
+import AirportFilter from '@components/tools/AirportFilter.astro';
+---
+
+<CategoryLayout
+  title="机场决策工具中心 — 价格计算、流量估算、预算筛选与客户端兼容查询"
+  description="集成 6 款实时交互工具：机场价格计算器、月度流量倍率计算器、套餐预算选择器、23 品牌对比工具、12 款客户端兼容性查询与高级筛选器。"
+  theme="speedlab"
+  eyebrow="决策工具箱 · 6 款交互工具"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '决策工具' }]}
+  stats={[
+    { label: '交互工具数量', value: '6 款实测可用' },
+    { label: '绑定品牌数据', value: '23 家实时读取' },
+    { label: '客户端覆盖', value: '12 款全平台' },
+    { label: '执行方式', value: '纯本地零上传' },
+  ]}
+>
+  <nav class="tools-jump" aria-label="工具快速跳转">
+    <a href="#tool-price-calc">01 价格计算器</a>
+    <a href="#tool-traffic-calc">02 流量计算器</a>
+    <a href="#tool-budget-selector">03 预算选择器</a>
+    <a href="#tool-brand-compare">04 品牌对比工具</a>
+    <a href="#tool-client-compat">05 客户端兼容查询</a>
+    <a href="#tool-airport-filter">06 高级筛选器</a>
+  </nav>
+
+  <div class="tools-stack">
+    <PriceCalculator />
+    <TrafficCalculator />
+    <BudgetSelector />
+    <BrandCompareTool />
+    <ClientCompatChecker />
+    <AirportFilter />
+  </div>
+</CategoryLayout>
+
+<style>
+  .tools-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  .tools-jump a {
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tools-jump a:hover {
+    background: var(--color-brand-blue);
+    border-color: var(--color-brand-blue);
+    color: #FFFFFF;
+  }
+
+  .tools-stack {
+    display: grid;
+    gap: var(--space-8);
+  }
+</style>

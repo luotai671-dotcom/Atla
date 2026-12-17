@@ -13,8 +13,8 @@ const wikiPosts = await getCollection('wiki');
   eyebrow="知识百科 · 青蓝系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '知识百科' }]}
   stats={[
-    { label: '首批词条文', value: `${wikiPosts.length} 篇` },
-    { label: '核心词条', value: 'BGP / 原生IP' },
+    { label: '已发布词条', value: `${wikiPosts.length} 篇` },
+    { label: '核心词条', value: '排障 / BGP / 风控' },
     { label: '阅读门槛', value: '零基础可读' },
     { label: '配套答疑', value: 'FAQ 中心' },
   ]}
@@ -31,5 +31,10 @@ const wikiPosts = await getCollection('wiki');
         tags={post.data.tags}
       />
     ))}
+  </div>
+
+  <div style="margin-top: var(--space-8); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+    <a class="btn btn--primary" href="/tools/">使用 6 款决策工具 →</a>
+    <a class="btn btn--outline" href="/tags/">按标签浏览全站内容 →</a>
   </div>
 </CategoryLayout>

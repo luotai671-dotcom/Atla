@@ -1,0 +1,234 @@
+---
+import { getOrderedServices } from '@data/brands';
+
+const services = getOrderedServices();
+---
+
+<section class="tool-card atlas-card" id="tool-budget-selector" data-budget-selector>
+  <div class="tool-card__head">
+    <span class="tool-badge">工具 03</span>
+    <h3>套餐预算与线路直选器</h3>
+    <p>根据每月预算上限、专线倾向与是否有优惠码，实时匹配 23 家真实品牌中的候选列表。</p>
+  </div>
+
+  <div class="budget-controls">
+    <label class="tool-field">
+      <span>月付预算上限</span>
+      <select data-bs-budget>
+        <option value="999">不限预算（全部 23 家）</option>
+        <option value="8" selected>8 元以内（¥8/月）</option>
+        <option value="15">15 元以内（¥8–¥15/月）</option>
+        <option value="20">20 元以内（¥8–¥20/月）</option>
+        <option value="25">25 元以内（¥8–¥25/月）</option>
+      </select>
+    </label>
+
+    <label class="tool-field">
+      <span>线路类型筛选</span>
+      <select data-bs-line>
+        <option value="all">全部线路类型</option>
+        <option value="IEPL">IEPL / 内网专线</option>
+        <option value="IPLC">IPLC 专线</option>
+      </select>
+    </label>
+
+    <label class="tool-check">
+      <input type="checkbox" data-bs-coupon />
+      <span>仅看含优惠码品牌</span>
+    </label>
+  </div>
+
+  <div class="budget-results" data-bs-results>
+    {services.map((s) => (
+      <div
+        class="budget-item"
+        data-bs-item
+        data-price={s.priceStart ?? 999}
+        data-line={s.lineType || ''}
+        data-has-coupon={s.coupon ? '1' : '0'}
+      >
+        <div class="budget-item__left">
+          <span class="budget-rank">#{s.rank}</span>
+          <div>
+            <a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a>
+            <small>{s.lineType || '未标注线路'} · {s.protocol || 'VLESS'}</small>
+          </div>
+        </div>
+        <div class="budget-item__right">
+          <span class="budget-price">¥{s.priceStart}/{s.billingUnit}</span>
+          {s.coupon && <code class="budget-coupon">{s.coupon}</code>}
+          <a
+            class="btn btn--outline"
+            href={`/go/${s.id}/`}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+          >
+            推广直达 ↗
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-budget-selector]').forEach((root) => {
+    const budgetSel = root.querySelector<HTMLSelectElement>('[data-bs-budget]');
+    const lineSel = root.querySelector<HTMLSelectElement>('[data-bs-line]');
+    const couponChk = root.querySelector<HTMLInputElement>('[data-bs-coupon]');
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-bs-item]'));
+
+    function filter() {
+      const maxPrice = Number(budgetSel?.value || 999);
+      const lineKey = lineSel?.value || 'all';
+      const needCoupon = Boolean(couponChk?.checked);
+
+      items.forEach((el) => {
+        const price = Number(el.dataset.price || 999);
+        const line = el.dataset.line || '';
+        const hasCoupon = el.dataset.hasCoupon === '1';
+
+        const okPrice = price <= maxPrice;
+        const okLine = lineKey === 'all' || line.includes(lineKey);
+        const okCoupon = !needCoupon || hasCoupon;
+        el.hidden = !(okPrice && okLine && okCoupon);
+      });
+    }
+
+    budgetSel?.addEventListener('change', filter);
+    lineSel?.addEventListener('change', filter);
+    couponChk?.addEventListener('change', filter);
+    filter();
+  });
+</script>
+
+<style>
+  .tool-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-orange);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .tool-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-orange);
+    color: #944812;
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-card__head h3 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .tool-card__head p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+  }
+
+  .budget-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+
+  .tool-field {
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .tool-field select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-sm);
+  }
+
+  .tool-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .budget-results {
+    display: grid;
+    gap: var(--space-2);
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .budget-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .budget-item__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .budget-item__left small {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .budget-rank {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: var(--text-xs);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--color-deep-sea);
+    color: var(--color-yellow);
+  }
+
+  .budget-item__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .budget-price {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: #944812;
+  }
+
+  .budget-coupon {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--color-tint-yellow);
+    border: 1px dashed var(--color-orange);
+  }
+</style>

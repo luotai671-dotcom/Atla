@@ -1,0 +1,133 @@
+export interface ProxyClientMeta {
+  id: string;
+  name: string;
+  slug: string;
+  platforms: string[];
+  protocols: string[];
+  officialUrl: string;
+  license: string;
+  summary: string;
+}
+
+export const PROXY_CLIENTS: ProxyClientMeta[] = [
+  {
+    id: 'clash-verge-rev',
+    name: 'Clash Verge Rev',
+    slug: 'clash-verge-quickstart',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/clash-verge-rev/clash-verge-rev',
+    license: 'GPL-3.0 开源',
+    summary: '基于 Tauri 2 与 Mihomo 内核的桌面端现代代理图形界面，支持 TUN 接管与规则覆写。',
+  },
+  {
+    id: 'clash-meta',
+    name: 'Clash Meta',
+    slug: 'clash-meta-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'Android'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/MetaCubeX/mihomo',
+    license: 'GPL-3.0 开源',
+    summary: '承接原 Clash 生态并扩展支持 VLESS-Reality 与 Hysteria 2 的主流开源内核分支。',
+  },
+  {
+    id: 'mihomo',
+    name: 'Mihomo',
+    slug: 'mihomo-core-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'OpenWrt'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/MetaCubeX/mihomo',
+    license: 'GPL-3.0 开源',
+    summary: 'Clash Meta 更名后的官方内核项目名称，适合无界面服务端、软路由与高级脚本部署。',
+  },
+  {
+    id: 'flclash',
+    name: 'FlClash',
+    slug: 'flclash-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'Android'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/chen08209/FlClash',
+    license: 'GPL-3.0 开源',
+    summary: '基于 Flutter 开发的跨平台客户端，界面轻量统一，底层集成 Mihomo 内核。',
+  },
+  {
+    id: 'v2rayn',
+    name: 'v2rayN',
+    slug: 'v2rayn-guide',
+    platforms: ['Windows', 'Linux', 'macOS'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/2dust/v2rayN',
+    license: 'GPL-3.0 开源',
+    summary: '老牌多内核调度桌面端工具，同时支持 Xray-core 与 sing-box 双核心切换。',
+  },
+  {
+    id: 'v2rayng',
+    name: 'v2rayNG',
+    slug: 'v2rayng-guide',
+    platforms: ['Android'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/2dust/v2rayNG',
+    license: 'GPL-3.0 开源',
+    summary: 'Android 端装机量极高的轻量客户端，原生紧跟 Xray 与 sing-box 协议更新。',
+  },
+  {
+    id: 'shadowrocket',
+    name: 'Shadowrocket',
+    slug: 'shadowrocket-guide',
+    platforms: ['iOS', 'macOS'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://apps.apple.com/app/shadowrocket/id932747118',
+    license: 'App Store 买断制',
+    summary: 'iOS 生态普及率最高的规则代理客户端，支持扫码导入、延迟测速与轻量分流。',
+  },
+  {
+    id: 'stash',
+    name: 'Stash',
+    slug: 'stash-guide',
+    platforms: ['iOS', 'macOS'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://stash.wiki/',
+    license: 'App Store 商业软件',
+    summary: '兼容 Clash YAML 规则体系的 Apple 全生态高级客户端，适合深度策略组调优。',
+  },
+  {
+    id: 'sing-box',
+    name: 'sing-box',
+    slug: 'sing-box-atlas-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android', 'OpenWrt'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://sing-box.sagernet.org/',
+    license: 'GPL-3.0 开源',
+    summary: '新一代通用高性能全平台网络代理平台，采用 SRS 二进制规则集且内存占用极低。',
+  },
+  {
+    id: 'hiddify',
+    name: 'Hiddify',
+    slug: 'hiddify-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/hiddify/hiddify-app',
+    license: 'GPL-3.0 开源',
+    summary: '基于 sing-box 的开源全平台客户端，开箱即用且内置便捷本地分流切换。',
+  },
+  {
+    id: 'karing',
+    name: 'Karing',
+    slug: 'karing-guide',
+    platforms: ['Windows', 'macOS', 'Linux', 'iOS', 'Android'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/KaringX/karing',
+    license: 'GPL-3.0 开源',
+    summary: '兼容 Clash 与 sing-box 订阅格式的新兴跨端工具，配置向导对新手较友好。',
+  },
+  {
+    id: 'openclash',
+    name: 'OpenClash',
+    slug: 'openclash-guide',
+    platforms: ['OpenWrt'],
+    protocols: ['VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2', 'Reality'],
+    officialUrl: 'https://github.com/vernesong/OpenClash',
+    license: 'GPL-3.0 开源',
+    summary: '运行在 OpenWrt 软路由上的网关级代理插件，用于局域网多设备透明分流。',
+  },
+];

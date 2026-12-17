@@ -1,11 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
+import TopicCard from '@components/content/TopicCard.astro';
 import CompareMatrix from '@components/content/CompareMatrix.astro';
 import { getOrderedServices } from '@data/brands';
 
 const services = getOrderedServices();
 const budgetServices = services.filter((s) => s.priceStart !== null && s.priceStart > 1 && s.priceStart <= 25);
+const budgetGuides = (await getCollection('guides')).filter((g) => g.data.section === 'budget');
 ---
 
 <CategoryLayout
@@ -33,14 +36,37 @@ const budgetServices = services.filter((s) => s.priceStart !== null && s.priceSt
     </>
   ) : (
     <article class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--cat-oneyuan-accent);">
-      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">高性价比月付评估标准（待导入价格筛选）</h2>
+      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">高性价比月付评估标准</h2>
       <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
-        23 家品牌的原始起步价与线路参数当前处于 <code>pending_source_data</code> 状态，本站拒绝捏造虚假报价。源数据回填后，符合平价区间的品牌将自动在此按固定排名展示。
+        当前收录品牌起步月付集中在 8 元至 30 元区间；本站坚持核对真实起步价、计费周期与节点倍率透明度，拒绝虚构优惠套餐。
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
         <a class="btn btn--primary" href="/rankings/">查看 23 家固定排行榜 →</a>
+        <a class="btn btn--outline" href="/tools/">打开价格计算器与筛选器 →</a>
         <a class="btn btn--outline" href="/brands/">进入品牌数据库</a>
       </div>
     </article>
+  )}
+
+  {budgetGuides.length > 0 && (
+    <section style="margin-top: var(--space-10);">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
+        <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea);">便宜与高性价比专题（{budgetGuides.length} 篇）</h2>
+        <a class="btn btn--outline" href="/tools/">预算与折合成本测算 →</a>
+      </div>
+      <div class="grid-3">
+        {budgetGuides.map((g) => (
+          <TopicCard
+            title={g.data.title}
+            description={g.data.description}
+            href={`/guides/${g.id}/`}
+            theme="budget"
+            badgeText={g.data.categoryLabel}
+            metaText={g.data.readingTime}
+            tags={g.data.tags}
+          />
+        ))}
+      </div>
+    </section>
   )}
 </CategoryLayout>

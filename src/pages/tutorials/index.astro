@@ -13,7 +13,7 @@ const tutorials = await getCollection('tutorials');
   eyebrow="使用教程 · 青绿色系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用教程' }]}
   stats={[
-    { label: '首批教程数', value: `${tutorials.length} 篇` },
+    { label: '已发布教程', value: `${tutorials.length} 篇` },
     { label: '覆盖内核', value: 'Mihomo / Sing-box' },
     { label: '安全规范', value: '仅官方仓库' },
     { label: '适用平台', value: '全端覆盖' },
@@ -31,5 +31,10 @@ const tutorials = await getCollection('tutorials');
         tags={post.data.tags}
       />
     ))}
+  </div>
+
+  <div style="margin-top: var(--space-8); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+    <a class="btn btn--primary" href="/tools/#tool-client-compat">打开客户端兼容性查询器 →</a>
+    <a class="btn btn--outline" href="/tags/">按标签浏览全站内容 →</a>
   </div>
 </CategoryLayout>

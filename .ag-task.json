@@ -3,9 +3,10 @@
   "englishName": "JICHANG ATLAS",
   "domain": "https://jichangatlas.shop",
   "stage": "STAGE_03",
-  "status": "STAGE_02_DATA_SEO_COMPLETE",
+  "status": "STAGE_03_COMPLETE",
   "startedAt": "2026-12-17T23:02:00+08:00",
   "stage2CompletedAt": "2026-12-17T23:49:00+08:00",
+  "stage3CompletedAt": "2026-12-18T00:25:00+08:00",
   "framework": {
     "ssg": "Astro 5",
     "language": "TypeScript (strict)",
@@ -31,24 +32,137 @@
     }
   },
   "stage3Batches": {
-    "batch1_rankings": [],
-    "batch2_free": [],
-    "batch3_budget_oneyuan": [],
-    "batch4_speedlab": [],
-    "batch5a_reviews": [],
-    "batch5b_reviews": [],
-    "batch5c_reviews": [],
-    "batch6a_tutorials": [],
-    "batch6b_tutorials": [],
-    "batch7a_tech": [],
-    "batch7b_tech": [],
-    "batch8_wiki": []
+    "batch1_rankings": [
+      "/guides/airport-recommend/",
+      "/guides/airport-ranking-guide/",
+      "/guides/high-value-airports/",
+      "/guides/stable-airports/",
+      "/guides/iepl-airports/",
+      "/guides/iplc-airports/",
+      "/guides/monthly-airports/",
+      "/guides/high-traffic-airports/",
+      "/guides/low-latency-airports/",
+      "/guides/backup-airports/"
+    ],
+    "batch2_free": [
+      "/guides/free-airport-recommend/",
+      "/guides/free-airport-directory/",
+      "/guides/what-is-free-airport/",
+      "/guides/free-vs-paid-airport/",
+      "/guides/free-airport-limits/",
+      "/guides/free-airport-risks/",
+      "/guides/free-airport-stability/",
+      "/guides/free-airport-alternatives/",
+      "/guides/free-airport-tutorial/"
+    ],
+    "batch3_budget_oneyuan": [
+      "/guides/one-yuan-airport-recommend/",
+      "/guides/one-fen-airport-recommend/",
+      "/guides/one-yuan-buying-notes/",
+      "/guides/low-price-airport-risks/",
+      "/guides/cheap-airport-recommend/",
+      "/guides/low-price-airport-ranking/",
+      "/guides/student-airports/",
+      "/guides/low-budget-airports/",
+      "/guides/high-traffic-cheap-airports/",
+      "/guides/cheap-airport-plan-compare/"
+    ],
+    "batch4_speedlab": [
+      "/guides/speed-test-report/",
+      "/guides/peak-hour-speed-test/",
+      "/guides/network-latency-data/",
+      "/guides/download-speed-guide/",
+      "/guides/upload-speed-guide/",
+      "/guides/packet-loss-analysis/",
+      "/guides/network-jitter-guide/",
+      "/guides/historical-test-records/",
+      "/guides/speedlab-methodology/"
+    ],
+    "batch5a_reviews": [
+      "/reviews/shandianshu-review/",
+      "/reviews/dalaoyun-review/",
+      "/reviews/shenxingjiasu-review/",
+      "/reviews/liulianyun-review/",
+      "/reviews/huanqiuti-review/",
+      "/reviews/yunjiexian-review/",
+      "/reviews/jilianyun-review/",
+      "/reviews/yinxingren-review/"
+    ],
+    "batch5b_reviews": [
+      "/reviews/xingdaomeng-review/",
+      "/reviews/kunpengjiasu-review/",
+      "/reviews/ermaoyun-review/",
+      "/reviews/shanyue-review/",
+      "/reviews/guangnianti-review/",
+      "/reviews/bianyuanjiedian-review/",
+      "/reviews/muguangjiasu-review/",
+      "/reviews/tiziyun-review/"
+    ],
+    "batch5c_reviews": [
+      "/reviews/shunyun-review/",
+      "/reviews/langwang-review/",
+      "/reviews/yuntu-review/",
+      "/reviews/lingdongyun-review/",
+      "/reviews/guangsuyun-review/",
+      "/reviews/sujie-review/",
+      "/reviews/feiv-review/"
+    ],
+    "batch6a_tutorials": [
+      "/tutorials/clash-verge-quickstart/",
+      "/tutorials/clash-meta-guide/",
+      "/tutorials/mihomo-core-guide/",
+      "/tutorials/flclash-guide/",
+      "/tutorials/v2rayn-guide/",
+      "/tutorials/v2rayng-guide/"
+    ],
+    "batch6b_tutorials": [
+      "/tutorials/shadowrocket-guide/",
+      "/tutorials/stash-guide/",
+      "/tutorials/sing-box-atlas-guide/",
+      "/tutorials/hiddify-guide/",
+      "/tutorials/karing-guide/",
+      "/tutorials/openclash-guide/"
+    ],
+    "batch7a_tech": [
+      "/tech/iepl-vs-iplc-routes/",
+      "/tech/vless-reality-protocol/",
+      "/tech/iepl-architecture/",
+      "/tech/iplc-architecture/",
+      "/tech/bgp-anycast-tech/",
+      "/tech/trojan-protocol/",
+      "/tech/shadowsocks-protocol/",
+      "/tech/hysteria2-protocol/"
+    ],
+    "batch7b_tech": [
+      "/tech/relay-line-guide/",
+      "/tech/direct-line-guide/",
+      "/tech/native-ip-tech/",
+      "/tech/traffic-multiplier-tech/",
+      "/tech/node-latency-tech/",
+      "/tech/network-jitter-tech/",
+      "/tech/packet-loss-tech/",
+      "/tech/bandwidth-and-route-diff/"
+    ],
+    "batch8_wiki": [
+      "/wiki/bgp-anycast-explained/",
+      "/wiki/unlock-streaming-guide/",
+      "/wiki/subscription-failed-fix/",
+      "/wiki/node-timeout-fix/",
+      "/wiki/connection-error-fix/",
+      "/wiki/dns-error-fix/",
+      "/wiki/tun-mode-guide/",
+      "/wiki/system-proxy-guide/",
+      "/wiki/client-launch-failed-fix/",
+      "/wiki/network-unstable-fix/",
+      "/wiki/plan-selection-guide/",
+      "/wiki/airport-risk-guide/"
+    ]
   },
   "milestones": {
     "stage01Foundation": "done",
     "stage02DataAndSeo": "done",
-    "stage03UxAndTools": "in_progress",
-    "stage03ContentBatches": "pending",
-    "stage03FinalVerification": "pending"
+    "stage03UxAndTools": "done",
+    "stage03ContentBatches": "done",
+    "stage03FinalVerification": "done"
   }
 }

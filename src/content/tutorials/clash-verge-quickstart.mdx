@@ -1,29 +1,84 @@
 ---
-title: "Clash Verge Rev 快速入门：订阅导入、分流规则与 TUN 模式标准配置"
-description: "手把手梳理 Windows 与 macOS 桌面端 Clash Verge Rev 的规范安装校验、订阅更新与 TUN 系统接管步骤。"
+title: "Clash Verge Rev 使用教程：安装校验、订阅导入与 TUN 分流完全指南"
+description: "手把手讲解 Windows、macOS 与 Linux 平台 Clash Verge Rev 的官方安全下载、订阅配置导入、Rule 分流与 TUN 虚拟网卡设置。"
 categoryLabel: "桌面端教程"
+primaryKeyword: "Clash Verge Rev 教程"
+directAnswer: "Clash Verge Rev 是目前桌面端（Windows/macOS/Linux）最主流的开源图形代理客户端，底层搭载高性能 Mihomo 内核，原生兼容 VLESS、Trojan、Shadowsocks 与 Hysteria 2，官方发布源为 GitHub clash-verge-rev/clash-verge-rev。"
 publishDate: "2026-12-08"
-updatedDate: "2026-12-15"
-readingTime: "5 分钟"
-tags: ["Clash Verge", "Windows", "macOS", "TUN 模式"]
+updatedDate: "2026-12-17"
+readingTime: "8 分钟"
+tags: ["Clash Verge Rev", "Windows", "macOS", "TUN 模式"]
 featured: true
+faq:
+  - question: "Clash Verge Rev 和已经停更的原版 Clash for Windows 有什么区别？"
+    answer: "原版 Clash for Windows 已于 2023 年底停止维护，老内核也不支持 VLESS 和 Reality 等新协议；Clash Verge Rev 基于 Tauri 2 框架重写并内置持续更新的 Mihomo 内核，资源占用更低且安全可控。"
+  - question: "什么时候必须开启 Clash Verge Rev 的 TUN 模式？"
+    answer: "仅靠系统代理时，Git 命令行、Docker、终端包管理器和部分桌面客户端往往不听系统 HTTP 端口调度；此时需要开启服务模式与 TUN 虚拟网卡实现系统级接管。"
+  - question: "导入机场订阅提示证书或网络请求失败怎么办？"
+    answer: "优先检查电脑本地系统时间是否与互联网标准时间同步，其次可尝试开启 Clash Verge Rev 订阅设置中的“使用系统代理拉取”或检查本地 DNS 是否受阻。"
 ---
 
-## 安装前的安全校验规范
+## 工具介绍与官方核实地址
 
-下载桌面端客户端时，务必确认来源于官方发布仓库，核对安装包校验值（SHA256），避免使用来路不明的第三方打包版本。
+**Clash Verge Rev** 是基于 Tauri 2 框架构建的跨平台开源代理前端，现阶段全面内置活跃演进的 `Mihomo（原 Clash.Meta）` 内核，已成为 Windows、macOS 与 Linux 桌面上承接原 Clash 生态的首选软件。由于市面上存在大量打着“官方中文网”旗号捆绑推广甚至植入广告的假冒安装包，使用前务必核实唯一官方开源发布地址：
 
-## 三步完成订阅配置
+- **官方仓库与 Release 下载页**：`https://github.com/clash-verge-rev/clash-verge-rev`
+- **开源协议**：GPL-3.0 开源免费
+- **支持平台**：Windows 10/11（x64/ARM64）、macOS（Apple Silicon M 系列与 Intel）、Linux（AppImage / `.deb` / `.rpm`）
+- **协议矩阵**：全面适配机场 Atlas 23 家品牌标配的 `VLESS`，并同步支持 `Trojan`、`Shadowsocks`、`Hysteria 2` 与 `VLESS-Reality`
 
-1. 复制机场后台提供的 **Clash 专用订阅链接**。
-2. 打开 Clash Verge Rev 左侧 **订阅（Profiles）** 面板，粘贴链接并点击导入。
-3. 在 **代理（Proxies）** 页面切换至规则模式（Rule），并运行一次延迟测试确认连通性。
+## 安装前核验与跨系统安装步骤
 
-### 何时开启 TUN 模式
+### 第一步：下载对应架构并核对校验值
 
-当遇到命令行工具（Git、Node、Docker）或桌面客户端不遵循系统 HTTP 代理时，开启 **TUN 虚拟网卡模式** 可接管全系统流量，避免终端请求直连超时。
+进入官方 GitHub Releases 页面后，根据设备处理器型号挑选正确安装包：
+- Windows 常规台式机或笔记本选择后缀为 `x64-setup.exe` 的安装程序；
+- 搭载 M1/M2/M3/M4 芯片的 MacBook 选择 `aarch64.dmg`，老款 Intel Mac 选择 `x64.dmg`；
+- 下载完成后建议核对 Release 说明中公布的 `SHA256` 哈希值，确保本地文件未经第三方中途篡改。
 
-## 常见异常快速排查
+### 第二步：各平台首次安装与权限授予
 
-- **系统时间偏差**：本地时钟误差超过 60 秒会导致 TLS/Trojan/VLESS 握手失败，建议开启系统自动校时。
-- **规则未生效**：检查浏览器是否开启了额外的代理扩展导致端口冲突。
+- **Windows 系统**：双击安装包按向导安装即可；若打算后续启用虚拟网卡（TUN 模式），在软件设置里点击安装内置 `Service Mode（服务模式）` 以获取系统级路由权限。
+- **macOS 系统**：将应用拖入 `Applications` 文件夹；首次启动若提示“无法验证开发者”，前往系统设置 -> 隐私与安全性点击“仍要打开”，或在终端执行合规解签。
+
+## 核心配置与订阅导入流程
+
+### 1. 复制标准托管订阅链接
+
+登录已购买的机场品牌面板（例如排名 #1 的 [闪电鼠](/brands/shandianshu/) 或其他支持 `VLESS` 的服务商，参考 [23 家数据库](/brands/)），点击“一键复制 Clash 订阅链接”。
+
+### 2. 在 Profiles（订阅）界面导入更新
+
+1. 打开 Clash Verge Rev 左侧导航栏的 **订阅（Profiles）**。
+2. 在顶部 URL 输入框粘贴刚才复制的 HTTPS 订阅地址，点击右侧 **导入（Import）**。
+3. 看到底部弹出成功卡片并显示剩余流量与到期日后，左键单击选中该配置文件卡片（卡片高亮即代表已激活）。
+
+### 3. 切换 Rule（规则分流）与节点挑选
+
+1. 点击左侧 **代理（Proxies）** 选项卡，确认顶部模式选项卡停留在 **`规则（Rule）`**，切忌日常长时间误挂 `全局（Global）`，以免国内网盘与软件更新耗光跨境配额。
+2. 展开策略组，点击右侧闪电或测速图标执行一次延迟探测，随后挑选延迟适中且标明 `1x` 倍率的常用地区节点即可。
+
+## 日常使用说明与高级调优
+
+### 开启 System Proxy 与 TUN 模式的分工
+
+| 接管方式 | 适用场景 | 开启建议 |
+| --- | --- | --- |
+| **系统代理（System Proxy）** | Chrome / Edge / Safari 浏览器网页浏览与常见支持系统代理的软件 | 日常轻量化使用默认开启此项即可，资源消耗最低 |
+| **虚拟网卡（TUN 模式）** | 命令行终端（Git / npm / Python pip）、桌面端跨国游戏、忽略系统代理的独立软件 | 需先在设置中激活 `Service Mode`；遇到校园网认证页面时建议先暂时关闭 TUN |
+
+### 善用 Script / Merge 规则覆写保护直连与自定义分流
+
+Clash Verge Rev 强大的特性在于支持在“订阅配置”右键点击 **编辑扩展脚本 / 覆写配置**。当你发现某家服务商下发的配置里缺少某个科研网站分流规则，或者想强行把公司内网地址固定直连时，只需写几行非侵入式覆写规则，下次点击“更新订阅”时自定义规则也不会被覆盖丢失。
+
+## 常见故障排查清单
+
+1. **导入订阅报错 `Connection Reset` 或超时**：先排查是否误开了其他冲突加速器；如果是国内域名拉取受阻，可勾选订阅设置里的“允许通过系统代理/当前节点更新”。
+2. **节点全部绿灯有数字，浏览器却完全打不开网页**：大概率是浏览器装了多个冲突的代理管理插件（如 SwitchyOmega 与客户端端口打架），尝试禁用浏览器扩展后切回“使用系统代理”。
+3. **节点延迟全部显示 `Timeout`**：90% 新手踩坑源于本地系统时钟误差超过 60 秒导致 TLS 握手拒接，打开系统时间设置点击“立即同步时间”往往瞬间恢复。更多排错细节参阅 [连接异常排查百科](/wiki/connection-error-fix/) 与 [TUN 模式详解](/wiki/tun-mode-guide/)。
+
+## 相关教程与站内工具
+
+- 查询内核底层逻辑：[Mihomo 核心使用指南](/tutorials/mihomo-core-guide/)
+- 确认兼容协议矩阵：[客户端兼容性查询器](/tools/)
+- 排查 DNS 异常：[DNS 错误修复手册](/wiki/dns-error-fix/)

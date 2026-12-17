@@ -1,0 +1,82 @@
+---
+title: "OpenClash 使用教程：OpenWrt 软路由透明网关、内核切换与防坑指南"
+description: "手把手讲解 OpenWrt 软路由插件 OpenClash 的官方安装源、Mihomo 内核配置、Fake-IP 与 Redir-Host 模式选择及 DNS 防冲突。"
+categoryLabel: "软路由教程"
+primaryKeyword: "OpenClash 教程"
+directAnswer: "OpenClash 是运行在 OpenWrt 路由器系统上的网关级代理插件，配合 Mihomo 内核能让客厅电视、游戏主机与全家手机无需安装任何客户端即可共享分流加速，官方开源地址为 github.com/vernesong/OpenClash。"
+publishDate: "2026-12-17"
+updatedDate: "2026-12-17"
+readingTime: "9 分钟"
+tags: ["OpenClash", "OpenWrt", "软路由", "Mihomo"]
+faq:
+  - question: "家里的普通硬路由器可以安装 OpenClash 吗？"
+    answer: "多数百元级闭源家用路由器内存与 Flash 闪存极小，无法直接安装；通常需要刷入了 OpenWrt 开源固件、且可用内存至少 256MB–512MB 以上、处理器性能充足的 x86 软路由或 ARM 高阶设备才能流畅运行。"
+  - question: "OpenClash 应该选 Fake-IP 模式还是 Redir-Host 模式？"
+    answer: "对绝大多数家庭日常看剧、游戏主机与普通网页浏览而言，Fake-IP 响应速度极快且兼容稳定；只有在局域网内搭建了特定内网穿透、NAS 反向代理或遇到某些软件严格校验真实海外 IP 时，才建议切换至 Redir-Host。"
+  - question: "为什么装好 OpenClash 导入机场订阅后，家里设备全都上不去网了？"
+    answer: "软路由最常见原因是本地 DNS 劫持或旁路由网关/DNS 指向填错、以及未正确安装 Mihomo（Clash.Meta）内核。请按本教程内核校验与 DNS 排错步骤逐项排查。"
+---
+
+## 工具简介与官方核实地址
+
+如果你厌倦了每次换新手机、新平板、甚至给客厅电视盒或游戏主机联网时，都要逐台设备去找安装包、输订阅、调规则，那么把代理能力直接部署在家庭路由器网关上的 **OpenClash** 就是一劳永逸的终极方案。作为 OpenWrt 生态下载量最高的代理插件之一，OpenClash 通过接管网关层流量，实现了“全屋设备无感接入”。
+
+- **官方源码与发行地址**：`https://github.com/vernesong/OpenClash`
+- **官方 Wiki 文档**：`https://github.com/vernesong/OpenClash/wiki`
+- **开源协议**：GPL-3.0 开源免费
+- **运行平台要求**：OpenWrt / ImmortalWrt 固件（x86_64 软路由或高配置 ARM64 路由器）
+- **核心引擎兼容性**：需在内核管理页面下载/绑定最新 **`Meta（Mihomo）` 内核** 以全面支持 `VLESS`、`Reality` 与 `Hysteria 2`
+
+## 安装前硬件检查与核心组件准备
+
+### 1. 确认路由器算力与空间是否达标
+
+由于所有终端的加密流量汇总到路由器集中处理，加解密压力会全部落在路由器 CPU 上：
+- **内存建议**：空闲运行内存至少保留 `256MB` 以上，避免加载大规则集时直接触发系统 OOM 杀进程；
+- **存储与依赖**：提前在 OpenWrt 软件包内检查是否已装齐 `luci-compat`、`iptables`/`nftables`、`dnsmasq-full`、`curl`、`ca-bundle` 等基础依赖库。
+
+### 2. 下载正确格式的插件包与 Meta 内核
+
+前往 `github.com/vernesong/OpenClash/releases` 下载对应版本 `luci-app-openclash_*.ipk` 上传到路由器系统 → 软件包中安装。随后进 **OpenClash → 全局设置 → 版本更新**（或手动上传至 `/etc/openclash/core/clash_meta` 并赋予 `0755` 权限），确保核心版本号指向活跃的 **Mihomo（Meta）** 核心——这是跑通机场 Atlas 收录的 23 家 `VLESS` 品牌订阅的先决条件。
+
+## 订阅导入、运行模式与 DNS 配置步骤
+
+### 第一步：在“配置文件订阅”中添加机场托管链接
+
+1. 打开路由器后台 `服务 → OpenClash → 配置文件订阅`。
+2. 点击 **添加**，粘贴来自机场后台（例如 [闪电鼠](/brands/shandianshu/) 或 [23 家数据库](/brands/) 中支持多设备并发的品牌）提供的标准 Clash 订阅 URL。
+3. 勾选“开启配置在线订阅转换”仅在格式不兼容时使用；正规服务商直接提供的标准 Clash 托管链接通常无需转换。
+4. 点击 **保存配置并更新订阅**，确认主页上方状态显示配置文件已成功加载。
+
+### 第二步：选定内核与运行模式
+
+前往 **OpenClash → 全局设置 → 模式设置**：
+- **运行模式**：新手与主流家庭推荐使用 **`Fake-IP（增强模式）`**，它能够省去跨国二次 DNS 等待并确保开关机瞬间接管；
+- **操作模式**：保持常规 **`Rule（规则模式）`**，确保国内高流量高清视频与游戏更新不穿过代理通道；
+- **切换内核**：确认顶部勾选正在使用的是 **`Meta 内核`**。
+
+### 第三步：核对本地 DNS 与防火墙防冲突设定
+
+软路由之所以比单机客户端容易断网，九成出在 DNS 环回冲突上：
+- 在 **DNS 设置** 中开启“本地 DNS 劫持（使用 Dnsmasq 转发）”以及“禁用本地 DNS 缓存”（避免陈旧错误记录污染判断）；
+- 若路由网口作为 **旁路由（单臂网关）** 运行，务必在主路由 DHCP 中把网关和 DNS 设为旁路由 IP，同时在旁路由 LAN 口关闭 DHCP 服务器，并确认关闭主路由冲突的硬件加速 NAT 卸载以防代理数据包丢失。
+
+### 第四步：开启面板控制台挑选节点
+
+启动 OpenClash 后，点击主页的 **打开控制面板（Yacd / Metacubexd）**，在浏览器新窗口内即可像操作桌面软件一样点击测速并挑选 `1x` 常用节点。
+
+## 软路由环境使用必须留心的商业条款
+
+把全屋十来台设备（手机、电脑、平板、电视、IoT 音箱）都挂在 OpenClash 后面时，后台并发连接数会比单台电脑高出许多。如果所选机场在后台设置了极为严格的“IP 限制或同时在线设备限制”，请先向商家工单确认是否支持路由器端使用，避免无意触碰风控条款。
+
+## 常见故障排查与排错指南
+
+1. **启动失败提示缺少 `clash_meta` 内核文件**：通过 SSH 连入 OpenWrt 手动上传对应 CPU 架构（`amd64` 或 `arm64`）的 Mihomo 二进制文件重命名为 `clash_meta` 放入 `/etc/openclash/core/` 目录，并执行 `chmod +x /etc/openclash/core/clash_meta`。
+2. **开启后家里微信能发文字但网页打不开**：大概率是路由器 `Fake-IP` 网段未正确与国内分流配合，或手机端自己又叠开了一层本地代理客户端导致套娃冲突；关掉手机端单机代理再试。
+3. **跑满百兆左右速度就卡在路由器 CPU 100%**：说明老旧路由器单核解密算力已达瓶颈，可在配置中关闭不必要的额外日志追踪，或者升级使用 x86 小主机充当软路由。更多常见网络排障见 [DNS 错误排查百科](/wiki/dns-error-fix/) 与 [网络不稳定排查](/wiki/network-unstable-fix/)。
+
+## 相关站内延伸
+
+- 了解核心引擎细节：[Mihomo 核心教程](/tutorials/mihomo-core-guide/)
+- 了解全系统接管差别：[TUN 模式原理与适用场景](/wiki/tun-mode-guide/)
+- 核对全平台工具矩阵：[12 款客户端兼容性查询器](/tools/)
