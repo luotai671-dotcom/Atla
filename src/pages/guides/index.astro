@@ -20,6 +20,7 @@ const guides = await getCollection('guides');
     { label: '工具联动', value: '支持选型计算' },
   ]}
 >
+  <h2 class="sr-only">全站专题指南列表</h2>
   <div class="grid-3" id="guides-grid">
     {guides.map((g) => (
       <div data-guide-item>

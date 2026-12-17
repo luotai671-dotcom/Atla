@@ -255,42 +255,78 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
   },
 ];
 
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterSubgroup {
+  title: string;
+  links: FooterLink[];
+}
+
+export interface FooterColumn {
+  id: string;
+  title: string;
+  links?: FooterLink[];
+  subgroups?: FooterSubgroup[];
+}
+
 // 注意：前台页脚与所有页面严格隐藏 XML sitemap 链接入口
-export const FOOTER_COLUMNS = [
+export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: '图鉴与榜单',
+    id: 'brands-buying',
+    title: '机场档案与选购',
     links: [
-      { label: '综合排行与对比', href: '/rankings/' },
-      { label: '品牌名录（23 家）', href: '/brands/' },
-      { label: '闪电鼠品牌档案', href: '/brands/shandianshu/' },
-      { label: '多维对比矩阵', href: '/compare/' },
+      { label: '机场推荐', href: '/guides/airport-recommend/' },
+      { label: '机场排行榜', href: '/rankings/' },
+      { label: '23家机场品牌档案', href: '/brands/' },
+      { label: '机场独立评测', href: '/reviews/' },
+      { label: '机场套餐价格对比', href: '/compare/' },
+      { label: '机场购买指南', href: '/wiki/plan-selection-guide/' },
+      { label: '免费机场与便宜机场专题', href: '/budget/' },
     ],
   },
   {
-    title: '价格与特惠观察',
+    id: 'tech-topics',
+    title: '网络技术与热门专题',
     links: [
-      { label: '套餐价格分析', href: '/budget/' },
-      { label: '免费与一元观察', href: '/free/' },
-      { label: '一元试错专题', href: '/one-yuan/' },
-      { label: '风险与合规警示', href: '/risk-alerts/' },
+      { label: 'IEPL 专线技术', href: '/tech/iepl-architecture/' },
+      { label: 'IPLC 专线技术', href: '/tech/iplc-architecture/' },
+      { label: 'VLESS 与 Reality', href: '/tech/vless-reality-protocol/' },
+      { label: '线路速度与稳定性', href: '/speedlab/' },
+      { label: '网络知识', href: '/wiki/' },
+      { label: '网络故障排查', href: '/tech/client-config-and-troubleshooting/' },
+      { label: 'AI 工具大全', href: '/ai-tools/' },
+      { label: '热门搜索专题', href: '/hot-search/' },
     ],
   },
   {
-    title: '情报、工具与技术',
-    links: [
-      { label: '近期热搜词', href: '/hot-search/' },
-      { label: '最新发布流', href: '/latest/' },
-      { label: 'AI 工具导航', href: '/ai-tools/' },
-      { label: '延迟与线路质量', href: '/speedlab/' },
-    ],
-  },
-  {
-    title: '六大系统手册',
-    links: [
-      { label: 'Windows & macOS', href: '/os/windows/' },
-      { label: 'Linux & 软路由', href: '/os/linux/' },
-      { label: 'iOS & iPadOS', href: '/os/ios/' },
-      { label: 'Android 使用手册', href: '/os/android/' },
+    id: 'tutorials-governance',
+    title: '软件教程与网站规范',
+    subgroups: [
+      {
+        title: '软件教程',
+        links: [
+          { label: 'Windows 教程', href: '/os/windows/' },
+          { label: 'macOS 教程', href: '/os/macos/' },
+          { label: 'Linux 教程', href: '/os/linux/' },
+          { label: 'iOS 教程', href: '/os/ios/' },
+          { label: 'Android 教程', href: '/os/android/' },
+          { label: 'iPadOS 教程', href: '/os/ipados/' },
+        ],
+      },
+      {
+        title: '网站规范',
+        links: [
+          { label: '关于本站', href: '/about/' },
+          { label: '评测标准', href: '/review-standards/' },
+          { label: '商业推广声明', href: '/affiliate-disclosure/' },
+          { label: '隐私政策', href: '/privacy/' },
+          { label: '免责声明', href: '/disclaimer/' },
+          { label: '联系方式', href: '/contact/' },
+        ],
+      },
     ],
   },
 ];

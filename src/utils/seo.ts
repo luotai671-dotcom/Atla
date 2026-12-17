@@ -8,9 +8,12 @@ export function buildCanonicalUrl(pathname: string): string {
 
 export function formatPageTitle(title?: string): string {
   if (!title || title === SITE_CONFIG.name) {
-    return `${SITE_CONFIG.name} — 全球机场图鉴、23 家品牌档案与专业评测媒体`;
+    return `${SITE_CONFIG.name}｜机场推荐、线路对比与客户端使用指南`;
   }
-  return `${title} | ${SITE_CONFIG.name}`;
+  if (title.endsWith(`｜${SITE_CONFIG.name}`)) {
+    return title;
+  }
+  return `${title}｜${SITE_CONFIG.name}`;
 }
 
 export function buildOrganizationJsonLd() {

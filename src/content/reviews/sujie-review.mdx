@@ -27,6 +27,8 @@ faq:
     answer: "完全支持。因为速界采用标准 VLESS 协议，两大主流生态及 sing-box、v2rayN、v2rayNG 均原生适配。"
   - question: "为什么不给速界直接标出推荐购买评分？"
     answer: "机场 Atlas 拒绝在未完成连续三网探针实测前主观打分，确保每一份报告都保持客观克制、不虚构任何未验证数据。"
+  - question: "速界在开启客户端后如果国内网页打不开，第一步应该检查什么？"
+    answer: "最常见原因是误把系统代理设成全局直连失效或 TUN 接管后 DNS 缓存污染；先尝试暂时关闭代理核对本土宽带是否恢复，再清空浏览器与客户端 DNS 缓存并切回 Rule 规则分流。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

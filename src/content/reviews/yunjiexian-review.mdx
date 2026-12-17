@@ -27,6 +27,8 @@ faq:
     answer: "因为支持 VLESS 协议，桌面端推荐 Clash Verge Rev、FlClash 或 v2rayN，移动端推荐 Shadowrocket（iOS）与 v2rayNG（Android）。"
   - question: "为什么页面上没有直接显示云界线的测试峰值曲线图？"
     answer: "机场 Atlas 坚持不伪造未采集测试图表；云界线尚未完成连续三网实验室探针采样，因此相关速率与解锁栏严格标注待核实。"
+  - question: "如果同时在电脑和手机上登录云界线订阅，怎么排查偶发断流或设备数超限？"
+    answer: "订阅节点全端偶发同时掉线往往意味着触发了多台设备同时并发限制或宽带光猫短时重拨；下单后先核对官网的在线终端限额，并在不需要后台常驻的设备上关闭自动测速与自动更新轮询。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

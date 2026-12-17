@@ -1,0 +1,83 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<CategoryLayout
+  title="关于本站 — 机场 Atlas 品牌定位、研究方法与内容原则"
+  description="了解机场 Atlas（AIRPORT ATLAS，https://jichangatlas.shop）的网站定位、23 家品牌结构化数据体系、技术指南编写原则与更新机制。"
+  theme="brands"
+  eyebrow="关于本站 · ABOUT ATLAS"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于本站' }]}
+  stats={[
+    { label: '官方域名', value: 'jichangatlas.shop' },
+    { label: '品牌数据库', value: '23 家收录品牌' },
+    { label: '技术与教程', value: '120 篇原创文档' },
+    { label: '展示准则', value: '客观参数对比' },
+  ]}
+>
+  <article class="atlas-card gov-doc">
+    <div class="prose">
+      <h2>一、机场 Atlas 是什么</h2>
+      <p>
+        {SITE_CONFIG.name}（{SITE_CONFIG.englishName}，官方域名 <code>https://jichangatlas.shop</code>）是一个围绕全球跨境网络线路观察、机场服务资料整理、套餐价格对比与跨平台客户端使用教程建设的独立信息研究平台。站内由单一结构化品牌数据源驱动，收录并持续维护 23 家机场品牌的基础资料、起步价格、优惠码、专线架构与传输协议支持情况。
+      </p>
+      <p>
+        我们希望解决用户在挑选与配置服务时最常见的三类信息不对称问题：一是不同服务商起步价格与实际计费周期口径混淆，二是 IEPL、IPLC、内网专线与普通公网中转等术语概念模糊，三是 Windows、macOS、Linux、iOS、Android 与 iPadOS 六端开源客户端配置缺少规范故障排查参考。
+      </p>
+
+      <h2>二、内容体系与三大核心模块</h2>
+      <ul>
+        <li>
+          <strong>结构化品牌与套餐资料库：</strong>围绕 23 家品牌建立统一参数字段（品牌名称、起步月付参考价、优惠码、线路架构、支持协议与适用场景），在品牌详情页结合独立分析文章、5 条专属问答及同类品牌横向对比辅助决策。
+        </li>
+        <li>
+          <strong>网络线路与协议技术专栏：</strong>深入拆解 IEPL、IPLC、VLESS、XTLS-Reality、Trojan、Hysteria 2 与 BGP Anycast 等底层机制，同时提供延迟测试、抖动与丢包率排错百科。
+        </li>
+        <li>
+          <strong>六大系统开源客户端指南：</strong>针对 Clash Verge Rev、FlClash、Mihomo、v2rayN、v2rayNG、Shadowrocket、Stash、sing-box、Hiddify、Karing 与 OpenClash 整理官方安装校验与规则分流操作指引。
+        </li>
+      </ul>
+
+      <h2>三、实事求是的信息披露边界</h2>
+      <p>
+        机场 Atlas 对所有未通过连续周期探针实测的数据严守真实边界：凡尚未完成三网晚高峰连续采样的吞吐速率、节点总数、运营年限及流媒体解锁清单，在全站一律显式标注「待核实」，绝不为了迎合宣传而编造测试结论或虚假排名。
+      </p>
+      <p>
+        对于所有品牌卡片与榜单表格，全站坚持统一视觉规范，不以夸大徽章或误导性标签干扰用户自主筛选，并坚持在推广入口附近保留清晰的商业关系说明。
+      </p>
+
+      <h2>四、维护更新与联系反馈</h2>
+      <p>
+        网站采用纯静态生成架构与本地搜索索引运行，无需注册登录即可访问全站全部指南与决策计算工具。若您发现品牌起步价、优惠码失效或技术文档细节需要补充纠错，欢迎随时前往联系方式页面或致信编辑部邮箱：<code>{SITE_CONFIG.editorialEmail}</code>。
+      </p>
+    </div>
+
+    <div class="gov-doc__actions">
+      <a class="btn btn--primary" href="/review-standards/">查看评测标准 →</a>
+      <a class="btn btn--outline" href="/brands/">浏览 23 家品牌档案</a>
+      <a class="btn btn--outline" href="/contact/">联系编辑部</a>
+    </div>
+  </article>
+</CategoryLayout>
+
+<style>
+  .gov-doc {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .gov-doc {
+      padding: var(--space-8);
+    }
+  }
+
+  .gov-doc__actions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

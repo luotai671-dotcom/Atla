@@ -34,7 +34,7 @@ const knowledgeEntries = [
 
 <BaseLayout
   title={SITE_CONFIG.name}
-  description="机场 Atlas（AIRPORT ATLAS）— 全球地图图鉴、23 家机场信息研究、综合对比榜单与独立评测媒体，覆盖闪电鼠品牌档案、测速实验室、六端软件手册与 AI 工具导航。"
+  description="机场 Atlas（AIRPORT ATLAS）— 全球机场线路观察与选购指南，汇总 23 家品牌真实起步参考价、IEPL/IPLC 线路架构、优惠码、官网入口与多平台客户端教程。"
 >
   <!-- 1. 品牌 Hero -->
   <section class="hero-band">
@@ -42,18 +42,20 @@ const knowledgeEntries = [
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-pills">
-            <Badge theme="rankings" variant="yellow" size="md">AIRPORT ATLAS · 全球线路图鉴</Badge>
+            <Badge theme="rankings" variant="yellow" size="md">{SITE_CONFIG.englishSubtitle}</Badge>
             <span class="hero-pill-live">● 23 家品牌真实参数档案库</span>
           </div>
           <h1 class="hero-title">
-            以全球图鉴视角，研究每一条跨境网络专线
+            {SITE_CONFIG.brandMainTitle}
           </h1>
           <p class="hero-desc">
-            {SITE_CONFIG.tagline}。全站由单一结构化品牌库驱动，完整呈现 23 家品牌真实起步价、线路架构、优惠码、官网直达入口、六端教程与避坑规则。
+            全站由单一结构化品牌库驱动，客观呈现 23 家品牌真实起步参考价、IEPL/IPLC 线路架构、优惠码、官网直达入口、六端软件教程与避坑指南。
           </p>
 
           <div class="hero-actions">
             <a class="btn btn--yellow" href="/brands/">浏览 23 家品牌资料 →</a>
+            <a class="btn btn--ghost-light" href="/guides/2027-airport-ranking/">2027 机场排行分析</a>
+            <a class="btn btn--ghost-light" href="/guides/2027-airport-plan-compare/">2027 套餐对比指南</a>
             <a class="btn btn--ghost-light" href="/brands/shandianshu/">闪电鼠品牌档案</a>
             <button type="button" class="btn btn--ghost-light" data-open-search>全站搜索 (Ctrl+K)</button>
           </div>

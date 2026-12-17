@@ -1,0 +1,82 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<CategoryLayout
+  title="评测标准 — 资料核验口径、待核实标注与客观对比规范"
+  description="公开机场 Atlas 的评测与资料收录准则，涵盖价格与优惠码核验、线路协议识别、客户端兼容性验证、不虚构跑分原则与商业推广分离规范。"
+  theme="reviews"
+  eyebrow="评测标准 · REVIEW STANDARDS"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '评测标准' }]}
+  stats={[
+    { label: '数据口径', value: '原始表统一同步' },
+    { label: '未测项原则', value: '一律标待核实' },
+    { label: '评分限制', value: '不虚构打分' },
+    { label: '展示规则', value: '卡片视觉均等' },
+  ]}
+>
+  <article class="atlas-card gov-doc">
+    <div class="prose">
+      <h2>一、基础资料核验口径（价格、优惠码与路由）</h2>
+      <p>
+        {SITE_CONFIG.name} 收录的全部 23 家机场品牌均建立在统一结构化记录之上，以下 5 项基础资料需逐一核对后方可在档案页展示：
+      </p>
+      <ul>
+        <li><strong>起步价格与周期：</strong>如实登记入门档月付起步基准价，同时在前台标注「价格仅供参考，以品牌实际页面为准」，区分首月折扣与正常续费价格。</li>
+        <li><strong>优惠码核验：</strong>收录核验确认的有效优惠码（部分未设公开优惠码的品牌如实标为「无」），提醒用户在结算页确认一次性折扣还是循环折扣。</li>
+        <li><strong>线路架构标注：</strong>仅记录明确标注的 IEPL、IPLC 或内网专线信息；原始资料缺失线路说明的品牌（如边缘节点）统一保留为「待核实」，不靠猜测补全。</li>
+        <li><strong>协议支持核查：</strong>确认订阅体系所支持的传输协议（如 VLESS 等标准协议），以评估多端开源客户端适配度。</li>
+        <li><strong>官网跳转完整性：</strong>保留全部原始官网入口与参数映射，通过站内 HTTP 302 跳转接口安全导向品牌官网，正文不泄露原始长网址。</li>
+      </ul>
+
+      <h2>二、独立评测与「待核实」红线</h2>
+      <p>
+        在评测栏目与测速实验室栏目中，我们实行严格的真实性隔离机制，禁止出现以下四类未经证实的内容：
+      </p>
+      <ol>
+        <li>禁止编造未经过连续多日三网探针采样的下载速度、延迟曲线或丢包率跑分图。</li>
+        <li>禁止虚构各服务商未公开的落地国家数量、节点总数或运营年限背书。</li>
+        <li>禁止在缺乏动态监测样本的前提下给出 Netflix、Disney+ 或 AI 工具解锁保证。</li>
+        <li>禁止使用无依据的百分比好评率、虚假用户评分（如 `ratingValue`）或固定宣传排位替代客观事实展示。</li>
+      </ol>
+
+      <h2>三、客户端兼容性与实用文档核查</h2>
+      <p>
+        所有站内软件教程（涵盖 Windows、macOS、Linux、iOS、Android 与 iPadOS）只推荐具备明确维护来源或正规应用商店发行渠道的客户端工具（如 Clash Verge Rev、FlClash、v2rayN、v2rayNG、Shadowrocket、Stash、sing-box、Hiddify、Karing 与 OpenClash），不鼓励运行来源不明或已停止长期维护的闭源工具，并逐篇搭配订阅导入与分流故障排查清单。
+      </p>
+
+      <h2>四、客观展示与持续勘误机制</h2>
+      <p>
+        无论品牌是否存在商业推广合作关系，站内 23 家品牌卡片一律采用统一视觉尺寸与中性色带结构，不通过差异化卡片体积或伪权威徽章误导读者。如发现任何参数过期、套餐调整或文案疏漏，请通过 <a href="/contact/">联系方式页面</a> 提交核对依据，编辑部核实后将在最近一次站点构建中同步修正。
+      </p>
+    </div>
+
+    <div class="gov-doc__actions">
+      <a class="btn btn--primary" href="/affiliate-disclosure/">查看商业推广声明 →</a>
+      <a class="btn btn--outline" href="/reviews/">浏览 23 篇独立评测</a>
+      <a class="btn btn--outline" href="/speedlab/">前往测速实验室</a>
+    </div>
+  </article>
+</CategoryLayout>
+
+<style>
+  .gov-doc {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .gov-doc {
+      padding: var(--space-8);
+    }
+  }
+
+  .gov-doc__actions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

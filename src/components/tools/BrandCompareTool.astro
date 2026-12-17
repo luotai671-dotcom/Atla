@@ -11,7 +11,7 @@ const serialized = JSON.stringify(
     coupon: s.coupon,
     lineType: s.lineType,
     protocol: s.protocol,
-    homepage: s.homepage,
+    hasHomepage: Boolean(s.homepage),
   }))
 );
 ---
@@ -54,7 +54,7 @@ const serialized = JSON.stringify(
       coupon: string | null;
       lineType: string | null;
       protocol: string | null;
-      homepage: string | null;
+      hasHomepage: boolean;
     }>;
     const byId = new Map(services.map((s) => [s.id, s]));
 
@@ -93,8 +93,8 @@ const serialized = JSON.stringify(
               <th>官网直达</th>
               ${chosen
                 .map((c) =>
-                  c.homepage
-                    ? `<td><a href="${c.homepage}" target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id="${c.id}">立即访问官网</a></td>`
+                  c.hasHomepage
+                    ? `<td><a href="/go/${c.id}/" target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id="${c.id}">查看套餐</a></td>`
                     : '<td>待补充</td>'
                 )
                 .join('')}

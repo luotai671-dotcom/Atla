@@ -19,6 +19,7 @@ const tutorials = await getCollection('tutorials');
     { label: '适用平台', value: '全端覆盖' },
   ]}
 >
+  <h2 class="sr-only">12 款多平台客户端安装与配置教程列表</h2>
   <div class="grid-2">
     {tutorials.map((post) => (
       <TopicCard

@@ -26,6 +26,7 @@ const budgetGuides = (await getCollection('guides')).filter((g) => g.data.sectio
 >
   {budgetServices.length > 0 ? (
     <>
+      <h2 class="sr-only">平价月付机场品牌档案卡片</h2>
       <div class="grid-3" style="margin-bottom: var(--space-8);">
         {budgetServices.map((service) => (
           <BrandCard service={service} />

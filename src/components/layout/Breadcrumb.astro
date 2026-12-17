@@ -12,9 +12,10 @@ interface Props {
 }
 
 const { items, onDark = false } = Astro.props;
-const jsonLdItems = items.map((item) => ({
+const currentPath = Astro.url.pathname || '/';
+const jsonLdItems = items.map((item, idx) => ({
   label: item.label,
-  href: item.href || '/',
+  href: item.href || (idx === items.length - 1 ? currentPath : '/'),
 }));
 const schema = buildBreadcrumbJsonLd(jsonLdItems);
 ---

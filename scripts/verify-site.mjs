@@ -46,6 +46,10 @@ const REQUIRED_ROUTES = [
   '/compare/',
   '/risk-alerts/',
   '/faq/',
+  '/about/',
+  '/review-standards/',
+  '/affiliate-disclosure/',
+  '/contact/',
   '/privacy/',
   '/disclaimer/',
 ];
@@ -58,6 +62,8 @@ const REQUIRED_ASSETS = [
   'apple-touch-icon.png',
   'logo.svg',
   'robots.txt',
+  '_redirects',
+  '.htaccess',
   'sitemap.xml',
   'rss.xml',
   'llms.txt',
@@ -66,6 +72,8 @@ const REQUIRED_ASSETS = [
   'pagefind/pagefind.js',
   '404.html',
 ];
+
+const SERVICE_ID_SET = new Set(services.map((s) => s.id));
 
 function routeToFile(route) {
   if (route === '/') return path.join(DIST, 'index.html');
@@ -111,6 +119,43 @@ for (const route of REQUIRED_ROUTES) {
   const file = routeToFile(route);
   if (!fs.existsSync(file)) {
     errors.push(`Missing built HTML for route: ${route} (${file})`);
+  }
+}
+
+for (const s of services) {
+  const brandFile = routeToFile(`/brands/${s.id}/`);
+  if (!fs.existsSync(brandFile)) continue;
+  const brandHtml = fs.readFileSync(brandFile, 'utf8');
+  const brandMain = brandHtml.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const brandTextLen = brandMain
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<[^>]+>/g, '')
+    .trim().length;
+  const h2Count = (brandMain.match(/<h2[\s>]/gi) || []).length;
+  const faqCount = (brandHtml.match(/class="faq-item\b/g) || []).length;
+  const relatedSection = brandHtml.match(/id="brand-related-articles"[\s\S]*?<\/section>/i)?.[0] || '';
+  const relatedLinkCount = (relatedSection.match(/<a\b/gi) || []).length;
+  if (brandTextLen < 2000) {
+    errors.push(`Brand page /brands/${s.id}/ main content too thin (${brandTextLen} chars < 2000)`);
+  }
+  if (!brandHtml.includes('class="prose"')) {
+    errors.push(`Brand page /brands/${s.id}/ missing rendered article .prose container`);
+  }
+  if (!brandHtml.includes('article-toc')) {
+    errors.push(`Brand page /brands/${s.id}/ missing ArticleTOC`);
+  }
+  if (!brandHtml.includes('faq-list') || faqCount < 5) {
+    errors.push(`Brand page /brands/${s.id}/ expected >= 5 FAQs, got ${faqCount}`);
+  }
+  if (relatedLinkCount < 3 || !brandHtml.includes('id="brand-purchase"')) {
+    errors.push(`Brand page /brands/${s.id}/ missing related articles (${relatedLinkCount}) or purchase card`);
+  }
+  if (h2Count < 6) {
+    errors.push(`Brand page /brands/${s.id}/ expected >= 6 H2 headings, got ${h2Count}`);
+  }
+  if (!brandHtml.includes('data-atlas-file-root="../../"')) {
+    errors.push(`Brand page /brands/${s.id}/ missing data-atlas-file-root="../../"`);
   }
 }
 
@@ -164,7 +209,12 @@ for (const file of htmlFiles) {
     }
     if (href.startsWith('/') && !href.startsWith('//')) {
       const cleanPath = href.split('#')[0].split('?')[0];
-      if (cleanPath === '/' || cleanPath.endsWith('/')) {
+      const goMatch = cleanPath.match(/^\/go\/([a-z0-9-]+)\/?$/i);
+      if (goMatch) {
+        if (!SERVICE_ID_SET.has(goMatch[1])) {
+          brokenLinks.push(`${rel} -> ${href}`);
+        }
+      } else if (cleanPath === '/' || cleanPath.endsWith('/')) {
         const target = routeToFile(cleanPath);
         if (!fs.existsSync(target)) {
           brokenLinks.push(`${rel} -> ${href}`);

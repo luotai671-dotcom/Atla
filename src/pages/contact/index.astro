@@ -1,0 +1,142 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<CategoryLayout
+  title="联系方式 — 编辑部邮箱、参数勘误与合作沟通渠道"
+  description="获取机场 Atlas 官方编辑部联系邮箱（editorial@jichangatlas.shop），提交品牌起步价格更新、优惠码失效反馈、技术文档纠错或版权权利通知。"
+  theme="faq"
+  eyebrow="联系方式 · CONTACT EDITORIAL"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '联系方式' }]}
+  stats={[
+    { label: '编辑部邮箱', value: SITE_CONFIG.editorialEmail },
+    { label: '官方网站', value: 'https://jichangatlas.shop' },
+    { label: '受理事项', value: '勘误 / 合规 / 合作' },
+    { label: '隐私边界', value: '无第三方追踪表单' },
+  ]}
+>
+  <article class="atlas-card gov-doc">
+    <div class="contact-card">
+      <div>
+        <span class="contact-card__label">OFFICIAL EDITORIAL EMAIL</span>
+        <h2>官方编辑部联系渠道</h2>
+        <p>为保障访客隐私且维持纯静态站安全边界，本站不设立收集个人信息的前端后台表单，全部事务统一通过官方电子邮箱受理沟通。</p>
+      </div>
+      <div class="contact-card__mail">
+        <a class="btn btn--primary" href={`mailto:${SITE_CONFIG.editorialEmail}`}>
+          致信 {SITE_CONFIG.editorialEmail}
+        </a>
+        <span>官方域名：<code>{SITE_CONFIG.url}</code></span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <h2>一、建议来信受理范围</h2>
+      <ul>
+        <li>
+          <strong>品牌参数与价格勘误：</strong>若您发现已收录 23 家机场品牌中的起步价格调整、优惠码过期失效、传输协议更新或官网域名变化，请在邮件中附带可核验的官网变更说明。
+        </li>
+        <li>
+          <strong>客户端教程与技术文档纠错：</strong>若 Clash Verge Rev、v2rayN、Shadowrocket、sing-box 或 OpenClash 等开源工具发布了不兼容新特性或配置参数变化，欢迎指正具体章节与版本号。
+        </li>
+        <li>
+          <strong>死链与跳转异常反馈：</strong>若您访问站内任意文章、对比工具或购买跳转链接时遇到异常状态码或排版显示问题，请告知具体页面 URL 与设备分辨率以便复现修复。
+        </li>
+        <li>
+          <strong>权利声明与合规通知：</strong>针对内容引用、商标标注或合规条款有任何核查要求，编辑部将在查验权属证明后按标准流程处理更新。
+        </li>
+      </ul>
+
+      <h2>二、提交反馈时的参考格式</h2>
+      <p>
+        为加快核对速度，来信标题可采用<code>【勘误反馈】目标品牌/页面标题</code>，正文简明附上待修正页面的完整站内 URL（如 <code>https://jichangatlas.shop/brands/shandianshu/</code>）、待核对字段与参考依据说明即可。
+      </p>
+
+      <h2>三、不受理事项提醒</h2>
+      <p>
+        机场 Atlas 编辑部不提供任何特定服务商的个人账号找回、订单退款仲裁或第三方充值代购服务。若涉及已购套餐的账单、余额或订阅使用问题，请通过官网按钮前往对应服务商用户后台提交工单。
+      </p>
+    </div>
+
+    <div class="gov-doc__actions">
+      <a class="btn btn--primary" href="/about/">关于机场 Atlas →</a>
+      <a class="btn btn--outline" href="/privacy/">阅读隐私政策</a>
+      <a class="btn btn--outline" href="/disclaimer/">查看免责声明</a>
+    </div>
+  </article>
+</CategoryLayout>
+
+<style>
+  .gov-doc {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .gov-doc {
+      padding: var(--space-8);
+    }
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-brand-blue);
+  }
+
+  @media (min-width: 820px) {
+    .contact-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .contact-card__label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--color-brand-blue);
+  }
+
+  .contact-card h2 {
+    margin-top: 4px;
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .contact-card p {
+    margin-top: 6px;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: 560px;
+  }
+
+  .contact-card__mail {
+    display: grid;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .contact-card__mail span {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .gov-doc__actions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

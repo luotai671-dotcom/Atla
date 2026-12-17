@@ -25,6 +25,7 @@ const reviews = (await getCollection('reviews')).sort(
     { label: '核验口径', value: '待核实标注规范' },
   ]}
 >
+  <h2 class="sr-only">23 家机场品牌独立深度评测列表</h2>
   <div class="grid-2" id="reviews-grid">
     {reviews.map((review) => (
       <div data-review-item>

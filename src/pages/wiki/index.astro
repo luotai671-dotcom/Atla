@@ -19,6 +19,7 @@ const wikiPosts = await getCollection('wiki');
     { label: '配套答疑', value: 'FAQ 中心' },
   ]}
 >
+  <h2 class="sr-only">网络百科词典与故障排查词条列表</h2>
   <div class="grid-2">
     {wikiPosts.map((post) => (
       <TopicCard

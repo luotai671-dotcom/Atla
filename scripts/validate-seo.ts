@@ -58,20 +58,85 @@ for (const file of htmlFiles) {
   } else if (!isNoindex) {
     if (titles.has(title)) errors.push(`Duplicate <title> "${title}" in ${rel} and ${titles.get(title)}`);
     titles.set(title, rel);
+
+    if (/机场\s*(Lens|Pilot|Scope)|JICHANG ATLAS|\b(SEO|GEO|AEO)\b/i.test(title)) {
+      errors.push(`Forbidden legacy/marketing term in <title> (${rel}): ${title}`);
+    }
+    if (/Windows/i.test(title) && rel !== 'os/windows/index.html' && rel !== 'tags/Windows/index.html') {
+      errors.push(`Unexpected "Windows" in non-Windows <title> (${rel}): ${title}`);
+    }
+    if (rel === 'index.html') {
+      if (title !== '机场 Atlas｜机场推荐、线路对比与客户端使用指南') {
+        errors.push(`Homepage <title> mismatch: got "${title}"`);
+      }
+    } else if (rel === 'rankings/index.html') {
+      if (title !== '机场推荐与套餐对比｜机场 Atlas') {
+        errors.push(`Rankings <title> mismatch: got "${title}"`);
+      }
+    } else {
+      if (!title.endsWith('｜机场 Atlas')) {
+        errors.push(`Subpage <title> missing "｜机场 Atlas" suffix (${rel}): ${title}`);
+      }
+      if (/^brands\/[^/]+\/index\.html$/.test(rel) && !title.endsWith('线路特点与套餐分析｜机场 Atlas')) {
+        errors.push(`Brand detail <title> rule mismatch (${rel}): ${title}`);
+      }
+      if (/^tech\/[^/]+\/index\.html$/.test(rel) && !title.endsWith('实用指南｜机场 Atlas')) {
+        errors.push(`Tech article <title> rule mismatch (${rel}): ${title}`);
+      }
+      if (/^tutorials\/[^/]+\/index\.html$/.test(rel) && !title.endsWith('安装配置与故障解决指南｜机场 Atlas')) {
+        errors.push(`Tutorial <title> rule mismatch (${rel}): ${title}`);
+      }
+      if (/^os\/[^/]+\/index\.html$/.test(rel) && !title.endsWith('客户端安装配置与故障解决指南｜机场 Atlas')) {
+        errors.push(`OS handbook <title> rule mismatch (${rel}): ${title}`);
+      }
+    }
   }
 
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
   const desc = descMatch?.[1].trim() || '';
   if (!desc) {
     errors.push(`Missing meta description in ${rel}`);
-  } else if (!isNoindex) {
-    if (descriptions.has(desc)) {
-      errors.push(`Duplicate meta description in ${rel} and ${descriptions.get(desc)}`);
+  } else {
+    if (desc.length < 30) {
+      errors.push(`Meta description too short (${desc.length} < 30) in ${rel}`);
     }
-    descriptions.set(desc, rel);
+    if (!isNoindex) {
+      if (descriptions.has(desc)) {
+        errors.push(`Duplicate meta description in ${rel} and ${descriptions.get(desc)}`);
+      }
+      descriptions.set(desc, rel);
+    }
   }
 
-  if (!/<link\s+rel="canonical"\s+href="https:\/\/jichangatlas\.shop\//i.test(html)) {
+  const canonicalHref = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] || '';
+  if (!/<link\s+rel="alternate"\s+hreflang="zh-CN"\s+href="[^"]+"/i.test(html)) {
+    errors.push(`Missing hreflang="zh-CN" in ${rel}`);
+  }
+  if (!/<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]+"/i.test(html)) {
+    errors.push(`Missing hreflang="x-default" in ${rel}`);
+  }
+
+  const legacyMatch = html.match(/机场\s*(Lens|Pilot|Scope)|jichang(lens|pilot|scope)|JICHANG ATLAS/i);
+  if (legacyMatch) {
+    errors.push(`Legacy brand or domain text "${legacyMatch[0]}" found in ${rel}`);
+  }
+
+  const mainRaw = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const mainClean = mainRaw.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+  const headingMatches = [...mainClean.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+  const h1Count = headingMatches.filter((lv) => lv === 1).length;
+  if (h1Count !== 1) {
+    errors.push(`Expected exactly 1 <h1> in <main> for ${rel}, got ${h1Count}`);
+  }
+  let prevHeading = 0;
+  for (const lv of headingMatches) {
+    if (prevHeading > 0 && lv > prevHeading + 1) {
+      errors.push(`Heading level skip (h${prevHeading} -> h${lv}) in <main> of ${rel}`);
+      break;
+    }
+    prevHeading = lv;
+  }
+  if (!canonicalHref.startsWith('https://jichangatlas.shop/')) {
     errors.push(`Invalid or missing canonical link in ${rel}`);
   }
 
@@ -104,8 +169,38 @@ for (const file of htmlFiles) {
       if (/"ratingValue"|"AggregateRating"|"reviewRating"/i.test(serialized)) {
         errors.push(`Forbidden fabricated rating schema found in ${rel}`);
       }
+      if (
+        parsed['@type'] === 'BreadcrumbList' &&
+        !isNoindex &&
+        rel !== 'index.html' &&
+        Array.isArray(parsed.itemListElement) &&
+        parsed.itemListElement.length > 0 &&
+        canonicalHref
+      ) {
+        const lastItemUrl = String(parsed.itemListElement[parsed.itemListElement.length - 1]?.item || '');
+        let normLast = lastItemUrl;
+        let normCan = canonicalHref;
+        try {
+          normLast = decodeURI(lastItemUrl);
+          normCan = decodeURI(canonicalHref);
+        } catch {}
+        if (normLast !== normCan) {
+          errors.push(`BreadcrumbList last item "${lastItemUrl}" != canonical "${canonicalHref}" in ${rel}`);
+        }
+      }
     } catch (e) {
       errors.push(`Invalid JSON-LD in ${rel}: ${(e as Error).message}`);
+    }
+  }
+}
+
+const techDir = path.resolve('src/content/tech');
+if (fs.existsSync(techDir)) {
+  for (const file of fs.readdirSync(techDir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'))) {
+    const raw = fs.readFileSync(path.join(techDir, file), 'utf8');
+    const faqCount = (raw.match(/^\s*-\s*question:/gm) || []).length;
+    if (faqCount < 3) {
+      errors.push(`Tech article ${file} has fewer than 3 FAQs (${faqCount})`);
     }
   }
 }
@@ -113,6 +208,14 @@ for (const file of htmlFiles) {
 for (const expectedType of ['Organization', 'WebSite', 'BreadcrumbList', 'Article', 'TechArticle', 'Review', 'ItemList', 'FAQPage']) {
   if (!schemaTypesSeen.has(expectedType)) {
     errors.push(`Missing expected Schema.org @type across site: ${expectedType}`);
+  }
+}
+
+const rootIndexPath = path.resolve('index.html');
+if (fs.existsSync(rootIndexPath)) {
+  const rootTitle = fs.readFileSync(rootIndexPath, 'utf8').match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || '';
+  if (rootTitle !== '机场 Atlas｜机场推荐、线路对比与客户端使用指南') {
+    errors.push(`Root index.html <title> mismatch: got "${rootTitle}"`);
   }
 }
 

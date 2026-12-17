@@ -90,6 +90,10 @@ if (!fs.existsSync(sitemapPath)) {
     '/compare/',
     '/risk-alerts/',
     '/faq/',
+    '/about/',
+    '/review-standards/',
+    '/affiliate-disclosure/',
+    '/contact/',
     '/privacy/',
     '/disclaimer/',
   ];

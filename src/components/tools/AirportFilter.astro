@@ -65,7 +65,7 @@ const services = getOrderedServices();
           <a href={`/brands/${s.id}/`}>品牌档案</a>
           <a href={`/reviews/${s.id}-review/`}>深度评测</a>
           {s.homepage && (
-            <a href={s.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={s.id}>立即访问官网</a>
+            <a href={`/go/${s.id}/`} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={s.id}>查看套餐</a>
           )}
         </div>
       </article>

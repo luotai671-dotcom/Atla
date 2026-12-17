@@ -73,18 +73,18 @@ const featuresText = getBrandFeaturesText(service);
     </div>
   </div>
 
-  <!-- 6. 查看品牌详情 -->
+  <!-- 6. 查看品牌详情 & 购买入口 -->
   <footer class="brand-card__actions">
     <a class="btn btn--primary brand-card__btn" href={`/brands/${service.id}/`}>查看品牌详情</a>
     {service.homepage && (
       <a
         class="btn btn--outline brand-card__btn"
-        href={service.homepage}
+        href={`/go/${service.id}/`}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
         data-affiliate-id={service.id}
       >
-        访问官网
+        查看套餐
       </a>
     )}
   </footer>

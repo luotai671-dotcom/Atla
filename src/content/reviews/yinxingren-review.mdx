@@ -22,11 +22,13 @@ faq:
   - question: "隐形人定价 24 元/月的 IPLC 专线，一定比 8 元起步的 IEPL 更好吗？"
     answer: "价格 24 元源于其标注 IPLC 点对点专线属性及自身起步流量定位。实际体验是否比 8 元 IEPL 更契合你的本地宽带，必须分别按月付实测后才能定论，不能仅凭标价高低直接推导。"
   - question: "隐形人的优惠码 yxr888 怎么使用？"
-    answer: "可在隐形人品牌详情页复制 yxr888，于官网下单结算页填写并核对折后实际月付金额及后续续费价格。"
+    answer: "可在隐形人品牌详情页或参数栏一键复制 yxr888，于官网下单结算页填写并核对折后实际月付金额、优惠生效周期以及次月正常续费价格。"
   - question: "IPLC 专线机场和 IEPL 机场在实际客户端设置上一样吗？"
     answer: "客户端导入和日常使用方法完全一致，因为底层协议同样标准化为 VLESS，只需使用 Clash Verge Rev、sing-box 或 Shadowrocket 正常更新订阅即可。"
   - question: "隐形人目前有流媒体或 AI 解锁实测清单吗？"
     answer: "没有。机场 Atlas 严禁编造未经验证的解锁列表，相关动态项目在未部署连续探针采样前均标为待核实。"
+  - question: "隐形人在 Windows、macOS、Android 和 iOS 设备上分别建议配哪款客户端？"
+    answer: "Windows 与 macOS 桌面端推荐使用基于 Mihomo 内核的 Clash Verge Rev 或 FlClash，iOS 移动端建议在海外区 App Store 获取 Shadowrocket 或 Stash，Android 端可选 v2rayNG 或 Hiddify；遇节点超时请先核对系统时间并在 Rule 模式下排查 DNS。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -48,7 +50,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 | 公开优惠码 | `yxr888` | 可用于结账页减免校验 |
 | 线路架构类型 | `IPLC 专线` | 国际私用点对点出租电路标识 |
 | 支持传输协议 | `VLESS` | 主流现代加密传输协议 |
-| 官网直达入口 | <BrandDirectLink id="yinxingren" /> | 通过官方按钮直接访问官网并保留完整参数 |
+| 官网直达入口 | <BrandDirectLink id="yinxingren" /> | 通过站内 HTTP 302 跳转直达品牌官网，页面不泄露原始长链接与参数 |
 | 实测曲线与流媒体表现 | 待核实 | 拒绝虚假跑分，以实测采样为准 |
 
 面对 **¥24/月** 的门槛，消费者自然会比买 8 元产品时更加挑剔。因此下单前，除了利用优惠码 `yxr888` 看看实际能打几折外，建议重点核实官方商店页内的三项指标：其一，24 元起步包到底包含多少 GB 的常规月流量；其二，高频率使用的香港、日本或新加坡节点是否保持 `1x` 计费；其三，单账号允许同时挂起多少台终端设备。如果你的工作不需要太高并发，不妨顺带使用 [价格计算器](/tools/) 算一算半年和季度总账再作对比。
@@ -62,9 +64,10 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 ### VLESS 协议下的开源客户端全支持
 
 和本榜单其他优秀选手一样，隐形人也选择了现代化的 **`VLESS`** 协议，这使得任何注重安全与隐私的极客都能在熟悉的开源生态里安心运行：
-- 桌面端推荐使用 [Clash Verge Rev](/tutorials/clash-verge-quickstart/)、[Mihomo](/tutorials/mihomo-core-guide/) 或跨平台一致的 [FlClash](/tutorials/flclash-guide/)；
-- 移动 iOS 端搭配 [Shadowrocket](/tutorials/shadowrocket-guide/) 或规则玩法丰富的 [Stash](/tutorials/stash-guide/)；
-- 安卓与全端兼容需求还可选择 [sing-box](/tutorials/sing-box-atlas-guide/) 或 [Hiddify](/tutorials/hiddify-guide/)。
+- **Windows 与 macOS 桌面端**：推荐使用 [Clash Verge Rev](/tutorials/clash-verge-quickstart/)、[Mihomo](/tutorials/mihomo-core-guide/) 或跨平台一致的 [FlClash](/tutorials/flclash-guide/)；
+- **iOS 与 iPadOS 移动生态**：搭配 [Shadowrocket](/tutorials/shadowrocket-guide/) 或规则玩法丰富的 [Stash](/tutorials/stash-guide/)；
+- **Android 安卓与全端兼容**：可选 [v2rayNG](/tutorials/v2rayng-guide/)、[sing-box](/tutorials/sing-box-atlas-guide/) 或 [Hiddify](/tutorials/hiddify-guide/)；
+- **常见配置问题排查**：首次导入若遇到节点全超时或订阅同步失败，请优先核对系统时钟是否偏差、确认启用 `Rule` 分流模式，并排查是否存在系统代理与 TUN 模式重复开启的冲突（参考[节点超时与 DNS 错误排查](/wiki/dns-error-fix/)）。
 
 ## 透明声明与待核实边界
 

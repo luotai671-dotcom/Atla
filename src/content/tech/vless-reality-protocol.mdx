@@ -14,6 +14,8 @@ faq:
     answer: "对普通自建用户而言不需要购买域名，服务端可指定合规目标站点作为 SNI 伪装来源；但大型商业机场出于架构规范，仍会配合中转端口与专线入口统一调度。"
   - question: "哪些客户端完整支持 VLESS + Reality？"
     answer: "目前基于 Mihomo 内核的 Clash Verge Rev、FlClash、Stash，以及 v2rayN、v2rayNG、Shadowrocket、sing-box 与 Hiddify 均已提供原生支持。"
+  - question: "使用 VLESS + Reality 节点出现握手超时时最常卡在哪个参数？"
+    answer: "最常见原因是客户端内核版本过老无法识别 Reality 指纹或短 ID（shortId）参数，其次是系统时钟误差超过标准范围；确认升级到最新版开源内核即可解决绝大部分导入报错。"
 ---
 
 在当前主流代理生态中，23 家收录品牌（见[品牌数据库](/brands/)）几乎全面将 VLESS 列为核心支持协议之一。理解 VLESS 与 Reality 的组合机理，有助于用户区分“传输层加密方式”与“客户端内核兼容性”。

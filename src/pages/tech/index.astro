@@ -20,6 +20,7 @@ const techPosts = await getCollection('tech');
     { label: '联动栏目', value: '测速实验室' },
   ]}
 >
+  <h2 class="sr-only">专线与网络协议技术研究列表</h2>
   <div class="grid-2" id="tech-grid">
     {techPosts.map((post) => (
       <div data-tech-item>

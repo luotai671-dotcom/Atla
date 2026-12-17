@@ -22,11 +22,13 @@ faq:
   - question: "闪电鼠 8 元/月套餐能直接作为主力吗？"
     answer: "¥8/月为入门起步门槛，具体包含的月流量额度与并发连接上限需以官网在售面板为准（当前标待核实）。轻度科研与网页查询通常够用，重度 4K 用户可关注中阶档位。"
   - question: "使用优惠码 sd88 时需要注意什么？"
-    answer: "下单结账前请留意该优惠码属于首单一次性折扣还是循环折扣，并确认次月续费时的标准原价。"
+    answer: "下单结账前请留意优惠码 sd88 属于首单一次性折扣还是循环折扣，并看清次月续费时的标准原价及起步套餐包含的月流量额度。"
   - question: "为什么闪电鼠评测页面中也对测速与节点总数标注了待核实？"
     answer: "机场 Atlas 对所有 23 家收录品牌执行同一套客观资料披露规范，公开已知的起步价（¥8/月）、优惠码（sd88）与线路协议标识如实展示，在未完成多周期实测前绝不编造任何测速跑分、节点数量或解锁结论。"
   - question: "闪电鼠适配 iPhone 和 Windows 电脑吗？"
-    answer: "闪电鼠采用标准化 VLESS 协议，可在 Windows 端 Clash Verge Rev / v2rayN 以及 iOS 端 Shadowrocket / Stash 中正常配置使用。"
+    answer: "完全适配。闪电鼠采用标准化 VLESS 协议，可在 Windows / macOS 端 Clash Verge Rev / v2rayN、Android 端 v2rayNG 以及 iOS 端 Shadowrocket / Stash 中直接导入配置。"
+  - question: "在客户端导入闪电鼠后，出现部分节点延迟超时该如何排查？"
+    answer: "先核对本地系统时间同步是否准确，再把节点订阅手动更新至最新列表并保持在 Rule 规则模式；若个别地区受本地运营商 QoS 波动影响，可切换到同价位备用专线或参阅站内节点超时排查文档。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -48,7 +50,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 | 起步价格与周期 | **¥8 / 月** | 公开入门档基准价，非虚构永久价 |
 | 专属优惠码 | `sd88` | 可于档案页或排行榜一键复制 |
 | 高阶流量包明细 | 待核实 | 含总流量 GB、倍率与年付折率，以下单页为准 |
-| 商业推广跳转入口 | <BrandDirectLink id="shandianshu" /> | 完整保留原始推广参数与披露声明 |
+| 商业推广跳转入口 | <BrandDirectLink id="shandianshu" /> | 通过站内 HTTP 302 跳转直达品牌官网，正文中不暴露长链接与邀请参数 |
 
 特别提醒准备下单的朋友：虽然 ¥8/月 是非常友好的入场券，但在结账页面输入 `sd88` 后，请务必截图看清两条账单细节——该优惠码究竟只减免第一个月的首次付款，还是在后续每月续费周期中持续生效；同时核对最低月付包对应的是多少 GB 月流量以及是否包含“按购买日顺延重置”规则。若计划长期规划半年或一年开销，不妨先打开 [机场价格计算器](/tools/) 把折后首月与常规续费成本代入核算一遍。
 

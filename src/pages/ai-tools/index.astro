@@ -20,6 +20,7 @@ const detailSlugs = new Set(['chatgpt', 'claude', 'gemini', 'cursor', 'github-co
     { label: '桌面联动', value: '建议 TUN 分流' },
   ]}
 >
+  <h2 class="sr-only">按类别筛选 AI 工具与网络地区指南</h2>
   <div class="ai-filters atlas-card" data-ai-toolbar>
     {categories.map((cat, idx) => (
       <button type="button" class={`ai-tab ${idx === 0 ? 'is-active' : ''}`} data-ai-cat={cat}>

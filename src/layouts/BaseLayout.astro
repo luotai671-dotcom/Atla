@@ -57,6 +57,8 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION || SITE_C
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS 订阅`} href={`${SITE_CONFIG.url}/rss.xml`} />
     <!-- Search engine verification hooks: configure PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION or SITE_CONFIG.verification -->
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
@@ -79,6 +81,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION || SITE_C
 
         function toFileUrl(raw) {
           if (!raw || raw.charAt(0) !== '/' || raw.slice(0, 2) === '//') return raw;
+          if (raw.slice(0, 4) === '/go/') return raw;
           var hashIdx = raw.indexOf('#');
           var withoutHash = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
           var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);

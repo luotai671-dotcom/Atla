@@ -27,6 +27,8 @@ faq:
     answer: "协议上 VLESS 在 Windows（Clash Verge Rev / v2rayN）与 Android（v2rayNG / FlClash）均高度稳定，但具体允许几台设备同时在线需前往灵动云面板确认。"
   - question: "为什么评测不展示灵动云的流媒体解锁绿标表？"
     answer: "因为节点出口 IP 纯净度会随上游机房调整而动态变化，机场 Atlas 未实测前绝不伪造静态解锁承诺表，统一诚实标为待核实。"
+  - question: "在 Mac 或 Windows 使用灵动云时遇到网页无法打开怎么办？"
+    answer: "先切换节点测试是单节点波动还是全局规则问题，再进入客户端日志检查是否存在 DNS 劫持或本地端口 `7890` 被占用冲突，必要时重启客户端内核并刷新订阅即可恢复。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

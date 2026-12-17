@@ -15,6 +15,7 @@ import Badge from '@components/ui/Badge.astro';
 
 interface Props {
   title: string;
+  browserTitle?: string;
   description: string;
   theme: SectionThemeKey;
   categoryLabel: string;
@@ -34,6 +35,7 @@ interface Props {
 
 const {
   title,
+  browserTitle,
   description,
   theme,
   categoryLabel,
@@ -68,7 +70,7 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} ogType="article" hideRightRail={true}>
+<BaseLayout title={browserTitle || title} description={description} ogType="article" hideRightRail={true}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <ReadingProgress />

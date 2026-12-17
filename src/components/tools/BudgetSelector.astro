@@ -59,12 +59,12 @@ const services = getOrderedServices();
           {s.homepage && (
             <a
               class="btn btn--outline"
-              href={s.homepage}
+              href={`/go/${s.id}/`}
               target="_blank"
               rel="nofollow sponsored noopener noreferrer"
               data-affiliate-id={s.id}
             >
-              立即访问官网
+              查看套餐
             </a>
           )}
         </div>

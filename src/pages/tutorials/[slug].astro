@@ -10,12 +10,32 @@ export async function getStaticPaths() {
   }));
 }
 
+const TUTORIAL_BROWSER_TITLES: Record<string, string> = {
+  'clash-meta-guide': 'Clash Meta 安装配置与故障解决指南',
+  'clash-verge-quickstart': 'Clash Verge Rev 安装配置与故障解决指南',
+  'flclash-guide': 'FlClash 安装配置与故障解决指南',
+  'hiddify-guide': 'Hiddify 安装配置与故障解决指南',
+  'karing-guide': 'Karing 安装配置与故障解决指南',
+  'mihomo-core-guide': 'Mihomo 核心安装配置与故障解决指南',
+  'openclash-guide': 'OpenClash 安装配置与故障解决指南',
+  'shadowrocket-guide': 'Shadowrocket 小火箭安装配置与故障解决指南',
+  'sing-box-atlas-guide': 'sing-box 安装配置与故障解决指南',
+  'stash-guide': 'Stash 安装配置与故障解决指南',
+  'v2rayn-guide': 'v2rayN 安装配置与故障解决指南',
+  'v2rayng-guide': 'v2rayNG 安装配置与故障解决指南',
+};
+
 const { entry } = Astro.props;
+const browserTitle = TUTORIAL_BROWSER_TITLES[entry.id] || `${entry.data.title}安装配置与故障解决指南`;
 const { Content, headings } = await render(entry);
-const allPosts = await getCollection('tutorials');
-const relatedItems = allPosts
+const [allPosts, allTech, allWiki] = await Promise.all([
+  getCollection('tutorials'),
+  getCollection('tech'),
+  getCollection('wiki'),
+]);
+const peerTutorials = allPosts
   .filter((p) => p.id !== entry.id)
-  .slice(0, 3)
+  .slice(0, 2)
   .map((p) => ({
     title: p.data.title,
     description: p.data.description,
@@ -25,10 +45,45 @@ const relatedItems = allPosts
     metaText: p.data.readingTime,
     tags: p.data.tags,
   }));
+const pairedTechId = /clash|stash|mihomo|flclash|openclash/i.test(entry.id)
+  ? 'clash-compatibility-guide'
+  : 'vless-protocol-deep-dive';
+const pairedTech = allTech.find((t) => t.id === pairedTechId) || allTech[0];
+const pairedWiki = allWiki.find((w) => w.id === 'subscription-failed-fix') || allWiki[0];
+const relatedItems = [
+  ...peerTutorials,
+  ...(pairedTech
+    ? [
+        {
+          title: pairedTech.data.title,
+          description: pairedTech.data.description,
+          href: `/tech/${pairedTech.id}/`,
+          theme: 'tech' as const,
+          badgeText: pairedTech.data.categoryLabel,
+          metaText: pairedTech.data.readingTime,
+          tags: pairedTech.data.tags,
+        },
+      ]
+    : []),
+  ...(pairedWiki
+    ? [
+        {
+          title: pairedWiki.data.title,
+          description: pairedWiki.data.description,
+          href: `/wiki/${pairedWiki.id}/`,
+          theme: 'wiki' as const,
+          badgeText: pairedWiki.data.categoryLabel,
+          metaText: pairedWiki.data.readingTime,
+          tags: pairedWiki.data.tags,
+        },
+      ]
+    : []),
+];
 ---
 
 <ArticleLayout
   title={entry.data.title}
+  browserTitle={browserTitle}
   description={entry.data.description}
   theme="tutorials"
   categoryLabel={entry.data.categoryLabel}

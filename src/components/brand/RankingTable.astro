@@ -160,12 +160,12 @@ const protocols = [...new Set(displayList.map((s) => s.protocol).filter((p): p i
                   {service.homepage ? (
                     <a
                       class="rank-link rank-link--neutral"
-                      href={service.homepage}
+                      href={`/go/${service.id}/`}
                       target="_blank"
                       rel="nofollow sponsored noopener noreferrer"
                       data-affiliate-id={service.id}
                     >
-                      访问官网
+                      查看套餐
                     </a>
                   ) : null}
                 </div>

@@ -61,6 +61,10 @@ export const GET: APIRoute = async () => {
     { loc: buildCanonicalUrl('/compare/'), lastmod: today, changefreq: 'weekly', priority: '0.8' },
     { loc: buildCanonicalUrl('/risk-alerts/'), lastmod: today, changefreq: 'monthly', priority: '0.7' },
     { loc: buildCanonicalUrl('/faq/'), lastmod: today, changefreq: 'monthly', priority: '0.7' },
+    { loc: buildCanonicalUrl('/about/'), lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: buildCanonicalUrl('/review-standards/'), lastmod: today, changefreq: 'monthly', priority: '0.6' },
+    { loc: buildCanonicalUrl('/affiliate-disclosure/'), lastmod: today, changefreq: 'monthly', priority: '0.5' },
+    { loc: buildCanonicalUrl('/contact/'), lastmod: today, changefreq: 'monthly', priority: '0.5' },
     { loc: buildCanonicalUrl('/privacy/'), lastmod: today, changefreq: 'yearly', priority: '0.4' },
     { loc: buildCanonicalUrl('/disclaimer/'), lastmod: today, changefreq: 'yearly', priority: '0.4' },
     ...services.map((s) => ({

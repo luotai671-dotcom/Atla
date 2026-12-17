@@ -26,7 +26,9 @@ faq:
   - question: "同样卖 15 元的 IPLC 专线，光速云和鲲鹏加速、速界怎么选？"
     answer: "这三家构成了全库最核心的“15元 IPLC 三剑客”。速界额外配有优惠码 sujie80，鲲鹏加速采用 #/register 独立注册格式，光速云则以无券直售形式运行；三者建议放进对比表对照官网套餐详情后择优月付。"
   - question: "光速云可以用 Clash Verge Rev 和 Shadowrocket 吗？"
-    answer: "可以。基于标准化 VLESS 协议，主流桌面及移动端客户端均直接兼容。"
+    answer: "可以。基于标准化 VLESS 协议，桌面端 Windows / macOS 的 Clash Verge Rev、v2rayN，以及移动端 iOS（Shadowrocket / Stash）与 Android（v2rayNG / FlClash）均可直接导入使用。"
+  - question: "光速云 15 元档 IPLC 专线如何判断晚高峰是否存在动态限速或倍率扣费？"
+    answer: "购买单月套餐导入订阅后，先核对节点名称后方是否标注 x1.5 或 x2 倍率，随后在晚 20:30–22:30 连续三天用同一地区节点测试 4K 加载与大文件连续传输，即可准确判断本地适配表现。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -46,7 +48,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 | 公开优惠码 | 无（`null`） | 直售定价，无首单后溢价跳涨隐忧 |
 | 传输线路类型 | `IPLC 专线` | 国际私用点对点专线电路标识 |
 | 支持传输协议 | `VLESS` | 现代轻量化加密传输标准 |
-| 官网直达通道 | <BrandDirectLink id="guangsuyun" /> | 按钮点击直达官网并自动携带完整官方参数 |
+| 官网直达通道 | <BrandDirectLink id="guangsuyun" /> | 通过站内 HTTP 302 跳转直达品牌官网，页面不暴露原始推广长链接 |
 | 实测速率 / 节点清单 | 待核实 | 待探针多周期采样或个人首月核验 |
 
 由于光速云在 15 元档位上没有设优惠码，衡量其 ¥15 基础包划不划算的核心方式非常直观：点击安全跳转进商店后，重点查看三项实质内容——**15 元基础档包含的每月可用 GB 数**、**香港/日本/新加坡等高频地区节点是否按 `1x` 标准扣费**，以及**基础档对最高速率和同时在线设备数是否有严苛限制**。结合 [流量与倍率计算器](/tools/) 核算好自身刚需，便能一眼看出它是否合拍。
@@ -61,8 +63,8 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
 得益于标准化的 **`VLESS`** 协议，光速云在各种设备上的导入体验完全透明安全：
 - **桌面电脑端（Windows / macOS / Linux）**：推荐使用开源社区活跃维护的 [Clash Verge Rev](/tutorials/clash-verge-quickstart/) 或基于 Flutter 界面的 [FlClash](/tutorials/flclash-guide/)；习惯使用 Xray 内核的朋友也可选择 [v2rayN](/tutorials/v2rayn-guide/)。
-- **苹果移动生态（iPhone / iPad）**：通过正规海外区 App Store 获取 [Shadowrocket](/tutorials/shadowrocket-guide/) 或 [Stash](/tutorials/stash-guide/)，配置规则分流模式后即可流畅运行。
-- **安卓手机端**：安装 [v2rayNG](/tutorials/v2rayng-guide/) 或跨平台一致的 [Hiddify](/tutorials/hiddify-guide/)，把国内常规支付、社交应用列入直连绕过列表。
+- **iOS 苹果移动生态（iPhone / iPadOS）**：通过正规海外区 App Store 获取 [Shadowrocket](/tutorials/shadowrocket-guide/) 或 [Stash](/tutorials/stash-guide/)，配置规则分流模式后即可流畅运行。
+- **Android 安卓手机端**：安装 [v2rayNG](/tutorials/v2rayng-guide/) 或跨平台一致的 [Hiddify](/tutorials/hiddify-guide/)，把国内常规支付、社交应用列入直连绕过列表。
 
 ## 透明声明与待核实边界
 

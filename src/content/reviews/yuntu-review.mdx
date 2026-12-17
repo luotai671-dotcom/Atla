@@ -22,11 +22,13 @@ faq:
   - question: "云图的官网访问入口为什么对应 #/register 前端路由？"
     answer: "该前端路由源自云图官方控制面板的真实入口格式，通过本站按钮访问时会自动保留原始域名结构与站内绑定的官方邀请参数，正文中仅提供合规直达按钮而不直接展示长网址。"
   - question: "云图有公开优惠码可以用吗？"
-    answer: "没有。根据原始提交资料，云图的 coupon 字段为 null，属于固定原价直售方式。"
+    answer: "没有。根据原始提交资料，云图的优惠码字段为空白（null），属于固定原价直售方式，下单结算时不会出现隐藏折上折或先涨后折套路。"
   - question: "云图 20 元起步价和 15 元的鲲鹏加速同样走 IPLC，怎么对比选择？"
     answer: "两者同样走 IPLC 专线 + VLESS 路线且均采用 #/register 注册路由与无优惠码直售模式，鲲鹏加速入场门槛低 5 元，而云图起步 20 元是否对应更大初始流量包需要进商店页核对。"
   - question: "云图兼容苹果 Shadowrocket 和 Windows v2rayN 吗？"
     answer: "兼容。标准 VLESS 协议可以在 Shadowrocket、Stash、Clash Verge Rev、v2rayN 与 sing-box 等主流工具上流畅解析。"
+  - question: "在 Linux 服务器或 Docker 环境跑云图节点时，用哪款轻量客户端比较稳？"
+    answer: "无桌面界面的 Linux 主机推荐参照站内教程使用 Mihomo 或 sing-box 核心进程加载规则集，既能原生解析 VLESS 协议，又可将内存占用控制在极低水平并方便地配合命令行环境变量代理。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

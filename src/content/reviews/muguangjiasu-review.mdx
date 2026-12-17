@@ -27,6 +27,8 @@ faq:
     answer: "可以。VLESS 协议受到 v2rayN、Clash Verge Rev、Stash、Shadowrocket 与 sing-box 等主流软件的全方位支持。"
   - question: "暮光加速适合用来看 4K Netflix 吗？"
     answer: "是否解锁 Netflix 与 Disney+ 取决于服务商落地节点的实时 IP 纯净度与 DNS 解锁配置；由于尚未部署多周期探针采集，该指标目前严守规范标为待核实。"
+  - question: "暮光加速导入订阅后怎么在安卓或 iPhone 端避免微信/淘宝变慢？"
+    answer: "务必把客户端代理模式从 Global 切回 Rule（规则分流），iOS 端 Shadowrocket 选择配置模式，Android 端在 v2rayNG 开启分应用代理并勾选绕过本土常用应用。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

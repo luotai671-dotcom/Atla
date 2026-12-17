@@ -26,7 +26,9 @@ faq:
   - question: "环球梯适合用来跑家庭 OpenWrt 软路由吗？"
     answer: "协议上 VLESS 可顺畅跑在 OpenClash 或 sing-box 上，但软路由常承载全屋多台设备，购买前请先到官网确认环球梯单账号并发设备限额（目前待核实）。"
   - question: "如果同时对比环球梯、榴莲云和闪电鼠，谁更适合备用？"
-    answer: "三家同为 ¥8/月起且协议统一，建议把闪电鼠作为首选主力观察对象，把环球梯或榴莲云作为跨品牌异构备用。"
+    answer: "三家同为 ¥8/月起且协议统一，建议根据各自官网月付配额与你本地晚高峰连续三天的实测表现选择主备搭配，跨品牌组合更利于提升抗单点波动冗余。"
+  - question: "环球梯在 Android 或 iOS 手机后台挂代理时需要注意什么？"
+    answer: "Android 端建议把 v2rayNG 或 FlClash 加入电池优化白名单防止后台休眠断连，iOS 端在 Shadowrocket 开启按需连接并在户外切换 Wi-Fi 与蜂窝数据时观察重连耗时。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -48,7 +50,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 | 公开优惠码 | `hq66` | 下单前核实生效范围及续费口径 |
 | 传输线路类型 | `内网专线+IEPL` | 强调跨境内网专线通道特性 |
 | 支持传输协议 | `VLESS` | 现代轻量加密协议，开源生态原生支持 |
-| 官网直达入口 | <BrandDirectLink id="huanqiuti" /> | 直接开启对应品牌官网，保留原始邀请参数不截断 |
+| 官网直达入口 | <BrandDirectLink id="huanqiuti" /> | 通过站内 HTTP 302 跳转直达品牌官网，正文中不暴露长链接与邀请参数 |
 | 节点地区数 / 测速表现 | 待核实 | 拒绝伪造虚高数字，以实际月付检验为准 |
 
 在价格透明度方面，**¥8/月** 明确以“月”为单位计费，说明服务商并不靠强制捆绑年付来制造“月均廉价”的视觉错觉。但在支付第一笔月费之前，仍建议自己点开套餐商店看清两处细则：第一，最低 8 元档位提供了多少 GB 流量以及常用节点是否为 `1x` 标准倍率；第二，是否存在更高流量的进阶档位以便日后看 4K 视频时平滑升级。如果尚未确定每月流量需求，先用 [月度流量估算器](/tools/) 算一下更稳妥。
@@ -63,8 +65,8 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
 环球梯原生支持 **`VLESS`**，这意味着无论你手头使用的是桌面电脑还是手机平板，都可以完全绕开风险不明的第三方专有软件，直接在下列经过开源或商店验证的成熟客户端上导入使用：
 - **桌面电脑（Windows / macOS / Linux）**：推荐使用 [Clash Verge Rev](/tutorials/clash-verge-quickstart/) 或基于 Flutter 的 [FlClash](/tutorials/flclash-guide/)；喜欢多内核精细切换的极客也可选择 [v2rayN](/tutorials/v2rayn-guide/)。
-- **苹果移动生态（iPhone / iPad）**：推荐 [Shadowrocket](/tutorials/shadowrocket-guide/) 与 [Stash](/tutorials/stash-guide/)，能够流畅解析 VLESS 配置并执行精细的域名分流。
-- **安卓手机生态**：优先使用官方仓发布的 [v2rayNG](/tutorials/v2rayng-guide/) 或全端新星 [Karing](/tutorials/karing-guide/)。
+- **iOS 苹果移动生态（iPhone / iPadOS）**：推荐 [Shadowrocket](/tutorials/shadowrocket-guide/) 与 [Stash](/tutorials/stash-guide/)，能够流畅解析 VLESS 配置并执行精细的域名分流。
+- **Android 安卓手机生态**：优先使用官方仓发布的 [v2rayNG](/tutorials/v2rayng-guide/) 或全端新星 [Karing](/tutorials/karing-guide/)。
 
 ## 消费风险、适用人群与日常注意事项
 

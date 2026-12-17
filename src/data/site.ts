@@ -4,10 +4,12 @@ export const AFFILIATE_DISCLOSURE =
 export const SITE_CONFIG = {
   name: '机场 Atlas',
   englishName: 'AIRPORT ATLAS',
+  brandMainTitle: '机场 Atlas｜全球机场线路观察与选购指南',
+  englishSubtitle: 'AIRPORT ATLAS · Network Route Intelligence & Client Guides',
   url: 'https://jichangatlas.shop',
-  tagline: '全球地图图鉴、机场信息研究、网络线路数据、专业评测媒体',
+  tagline: '全球机场线路观察与选购指南',
   description:
-    '机场 Atlas（AIRPORT ATLAS）致力于构建客观可复核的全球机场线路图鉴与专业评测媒体，覆盖全天候测速实验室、榜单排行、价格套餐分析与六端使用手册。',
+    '机场 Atlas（AIRPORT ATLAS）致力于提供全球机场线路观察、套餐价格对比与多平台客户端实用指南，覆盖 23 家品牌客观档案与技术文档。',
   editorialEmail: 'editorial@jichangatlas.shop',
   verification: {
     google: '',

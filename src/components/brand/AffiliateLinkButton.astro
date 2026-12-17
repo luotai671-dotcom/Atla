@@ -17,9 +17,9 @@ const {
 } = Astro.props;
 
 const hasDirectUrl = Boolean(service.homepage);
-const targetHref = hasDirectUrl ? service.homepage! : `/brands/${service.id}/`;
+const targetHref = hasDirectUrl ? `/go/${service.id}/` : `/brands/${service.id}/`;
 const buttonText =
-  label || (hasDirectUrl ? '立即访问官网' : `查看 ${service.name} 档案`);
+  label || (hasDirectUrl ? '查看套餐' : `查看 ${service.name} 档案`);
 ---
 
 <div class="aff-wrap">

@@ -147,6 +147,7 @@ const { tag, items } = Astro.props;
     { label: '关联页面数', value: `${items.length} 篇` },
   ]}
 >
+  <h2 class="sr-only">标注 #{tag} 的全站关联文章清单</h2>
   <div class="grid-3">
     {items.map((item) => (
       <TopicCard

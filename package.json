@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && pagefind --site dist && node scripts/sync-root-entry.mjs",
-    "preview": "astro preview",
+    "build": "node scripts/generate-redirects.mjs && astro build && pagefind --site dist && node scripts/sync-root-entry.mjs",
+    "preview": "node scripts/preview-server.mjs",
     "verify": "node scripts/verify-site.mjs",
     "verify:runtime": "node scripts/runtime-verify.mjs",
     "validate:brands": "node scripts/validate-brands.ts",

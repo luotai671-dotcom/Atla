@@ -27,6 +27,8 @@ faq:
     answer: "两者同为 ¥15/月起步的 IEPL+VLESS 品牌，优惠码分别为 sx0077 与 yjx888；具体当地宽带契合度建议分别月付对比。"
   - question: "神行加速支持流媒体与 AI 工具吗？"
     answer: "受限于服务商动态出口 IP 维护状态且尚未经实验室周期采样，流媒体与 AI 解锁状况当前标注为待核实。"
+  - question: "如果在多个客户端（如 v2rayN 和 Clash Verge Rev）之间切换神行加速订阅要注意什么？"
+    answer: "部分面板提供一键订阅会自动根据 User-Agent 下发对应格式，而手动转换客户端时需确认内核支持 VLESS（建议 Mihomo 或 Xray 内核），且避免两款代理软件同时在后台抢占本地端口。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

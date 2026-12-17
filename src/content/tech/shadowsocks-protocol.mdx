@@ -14,6 +14,8 @@ faq:
     answer: "早期 RC4-MD5 或 CFB 等无认证流加密方式已被淘汰并存在严重安全隐患；但现代 AEAD（AES-GCM / ChaCha20-Poly1305）及 SS2022 在配合合规入口与专线时依然具备足够安全性与极佳性能。"
   - question: "为什么有些专线机场不优先宣传 Shadowsocks 而主推 VLESS？"
     answer: "目前新客户端（如 Clash Verge Rev、FlClash、v2rayN）全面围绕 VLESS/Mihomo 生态迭代，VLESS 在多路复用、流控与精细路由参数扩展上更具品牌展示与工程优势。"
+  - question: "老旧路由器或小内存嵌入式设备跑 Shadowsocks AEAD 与 VLESS 哪个更省性能？"
+    answer: "在硬件算力极受限且已通过专用内网专线（IEPL/IPLC）保障跨境传输的背景下，AEAD 套件如 ChaCha20-Poly1305 在无 AES 指令集的 ARM 设备上 CPU 开销很低；但若设备性能充裕，选现代 Mihomo / sing-box 运行 VLESS 通用性更强。"
 ---
 
 自 2012 年诞生以来，**Shadowsocks（简称 SS）** 以简洁的架构设计深刻影响了整个跨境代理生态。尽管如今在公开宣传层面风头多被 [VLESS 与 Reality](/tech/vless-reality-protocol/) 覆盖，但 Shadowsocks（尤其是经过彻底重构的 **AEAD** 与 **Shadowsocks 2022** 规范）至今仍是软路由、低功耗 IoT 设备及内网专线中不可或缺的高效主力。

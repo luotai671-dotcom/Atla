@@ -6,13 +6,13 @@ interface Props {
   label?: string;
 }
 
-const { id, label = '立即访问官网' } = Astro.props;
+const { id, label = '访问品牌官网' } = Astro.props;
 const service = getServiceById(id);
 ---
 
 {service?.homepage ? (
   <a
-    href={service.homepage}
+    href={`/go/${service.id}/`}
     target="_blank"
     rel="nofollow sponsored noopener noreferrer"
     data-affiliate-id={service.id}

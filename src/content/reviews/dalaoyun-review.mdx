@@ -27,6 +27,8 @@ faq:
     answer: "可以。基于 VLESS 协议特征，Android 端推荐使用 v2rayNG 或 Hiddify，iOS 端可使用 Shadowrocket 或 Stash。"
   - question: "为什么大佬云评测页不直接打 9.0 或 8.8 这样的总分？"
     answer: "机场 Atlas 禁止在缺乏连续实测探针周期数据的前提下人为杜撰评分，待真实测速采样补全后再同步公开评分模型。"
+  - question: "使用大佬云导入 Clash Verge Rev 或 v2rayN 后节点超时怎么排查？"
+    answer: "先校准本机系统时间（VLESS 与 TLS 对时间误差敏感），再确认客户端开启 Rule 规则模式、关闭多代理软件或系统代理与 TUN 的双重接管，并对照站内节点超时排查百科逐项检测。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -48,7 +50,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 | 核验可用优惠码 | `dly88` | 结账页面填入，注意区分首单或循环生效 |
 | 跨境线路标注 | `IEPL` | 国际以太网专线传输架构 |
 | 支持传输协议 | `VLESS` | 现代轻量化协议，兼容活跃开源内核 |
-| 官网直达通道 | <BrandDirectLink id="dalaoyun" /> | 点击后直接打开官方站点，完整携带原始邀请参数 |
+| 官网直达通道 | <BrandDirectLink id="dalaoyun" /> | 通过站内 HTTP 302 跳转直达品牌官网，正文中不暴露原始推广参数 |
 | 历史测速与设备并发 | 待核实 | 需用户在首月试跑期间对照自身宽带确认 |
 
 站在财务风控角度来看，¥8/月加上优惠码 `dly88` 的组合，把用户踩错线的最大试错损失压缩到了极低水平。不过即便单月成本低廉，下单时仍要注意分辨三件事：**当前付出去的优惠价是否为仅限首月的促销价**、**标准续费月价是否依然维持亲民**，以及**入门包内含的 GB 流量是否匹配你的视频观看习惯**。建议先用 [流量需求估算器](/tools/) 算好每月大约消耗多少 GB，再对照商店里的套餐梯度下单。

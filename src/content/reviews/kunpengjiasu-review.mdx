@@ -27,6 +27,8 @@ faq:
     answer: "协议采用标准的 VLESS，只要搭配 Clash Verge Rev、v2rayNG 或 Shadowrocket 导入订阅链接即可正常使用，操作难度与其他主流品牌完全相同。"
   - question: "鲲鹏加速能看流媒体或访问 AI 吗？"
     answer: "流媒体解锁与 AI 纯净度高度依赖动态更换的落地 IP 质量，当前本站尚无多周期实测记录，严格标为待核实。"
+  - question: "鲲鹏加速导入订阅后如果遇到连接超时或报错该怎么排查？"
+    answer: "请按四步逐一检查：1）确认本机系统时间与标准北京时间的误差不超过 60 秒；2）检查是否同时开启了冲突的系统代理与 TUN 模式；3）核对当前所选规则是否为 Rule 分流模式；4）若 DNS 解析异常可参阅站内 DNS 错误与连接异常处理百科。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
@@ -66,6 +68,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 - **Apple 移动设备（iOS / iPadOS）**：搭配 [Shadowrocket](/tutorials/shadowrocket-guide/) 扫码或复制链接一键导入；
 - **Android 手机端**：可选开源经典的 [v2rayNG](/tutorials/v2rayng-guide/) 或基于新核的 [Hiddify](/tutorials/hiddify-guide/)；
 - **Linux 与开源路由网关**：可参照 [sing-box 全平台指南](/tutorials/sing-box-atlas-guide/) 挂载二进制规则集以压低后台内存消耗。
+- **常见配置问题排查**：若初次导入出现订阅拉取失败或节点超时，请先校准系统时钟误差、切换客户端分流模式为 `Rule`，并确认本地电脑未同时运行多个冲突的代理或虚拟网卡工具（详见[节点超时与配置排查](/wiki/node-timeout-fix/)）。
 
 ## 透明声明与待核实清单
 

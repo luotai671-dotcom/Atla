@@ -1,0 +1,86 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { AFFILIATE_DISCLOSURE, SITE_CONFIG } from '@data/site';
+---
+
+<CategoryLayout
+  title="商业推广声明 — 推广关系披露、跳转机制与编辑独立性"
+  description="说明机场 Atlas 的商业推广披露原则、站内 HTTP 302 跳转入口的属性标记（nofollow sponsored）以及编辑独立评估规范。"
+  theme="compare"
+  eyebrow="商业推广声明 · AFFILIATE DISCLOSURE"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '商业推广声明' }]}
+  stats={[
+    { label: '关系披露', value: '全站显式标注' },
+    { label: '外链属性', value: 'nofollow sponsored' },
+    { label: '跳转方式', value: '站内 HTTP 302' },
+    { label: '编辑立场', value: '独立客观评测' },
+  ]}
+>
+  <article class="atlas-card gov-doc">
+    <div class="disclosure-callout">
+      <strong>全站推广披露原文：</strong>
+      <span>{AFFILIATE_DISCLOSURE}</span>
+    </div>
+
+    <div class="prose">
+      <h2>一、为什么发布商业推广声明</h2>
+      <p>
+        维护 {SITE_CONFIG.name}（<code>https://jichangatlas.shop</code>）的域名续费、静态构建基础设施与 120 余篇技术文档整理需要持续投入运营成本。因此，当您通过本站提供的品牌「查看套餐」或「访问品牌官网」按钮前往对应服务商网站完成注册订阅时，站方可能会依据商业合作协议获得相应比例的推荐佣金，这不会额外增加您在品牌官网购买套餐的费用。
+      </p>
+
+      <h2>二、站内跳转机制与链接规范</h2>
+      <ul>
+        <li><strong>站内 HTTP 302 接口管理：</strong>所有品牌购买入口统一经过站内服务端 <code>/go/[品牌ID]/</code> 接口直接以 HTTP 302 状态码跳转至对应服务商网站，不设置阻断浏览的中间确认弹窗页，也不在文章正文中堆砌原始长网址。</li>
+        <li><strong>搜索引擎属性标记：</strong>全站推广外链统一配置 <code>target="_blank"</code> 与 <code>rel="nofollow sponsored noopener noreferrer"</code> 属性，明确告知搜索引擎该链接属于商业推荐关系，避免误导抓取权重判断。</li>
+        <li><strong>品牌方真实区分：</strong>机场 Atlas 仅作为独立第三方资料整理与研究媒体存在，从不冒充任何一家收录品牌的官方网站或直接售前客服。</li>
+      </ul>
+
+      <h2>三、编辑独立性与风险披露承诺</h2>
+      <p>
+        推广佣金与内容团队的编辑评估彼此严格隔离。本站从不因为商业合作关系而在文章中夸大某一家服务的性能，从不通过不合理的卡片大小、特权徽章或虚构固定第一名制造误导印象；对于高价试错成本、缺乏连续实测数据、年付跑路风险与高倍率计费陷阱，一律在品牌档案与风险预警模块如实呈现。
+      </p>
+      <p>
+        同时，仅在确认属于品牌官方购买渠道的入口处使用严谨说明，建议用户在任何服务商官网下单前始终坚持先月付、核实套餐规则后长期使用的稳妥习惯。
+      </p>
+    </div>
+
+    <div class="gov-doc__actions">
+      <a class="btn btn--primary" href="/disclaimer/">阅读完整免责声明 →</a>
+      <a class="btn btn--outline" href="/review-standards/">了解评测核验标准</a>
+      <a class="btn btn--outline" href="/privacy/">查看隐私政策</a>
+    </div>
+  </article>
+</CategoryLayout>
+
+<style>
+  .gov-doc {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .gov-doc {
+      padding: var(--space-8);
+    }
+  }
+
+  .disclosure-callout {
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-md);
+    background: var(--color-tint-blue);
+    border: 1px solid color-mix(in srgb, var(--color-brand-blue) 35%, var(--color-border));
+    border-left: 4px solid var(--color-brand-blue);
+    font-size: var(--text-sm);
+    color: var(--color-deep-sea);
+    line-height: var(--leading-relaxed);
+  }
+
+  .gov-doc__actions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

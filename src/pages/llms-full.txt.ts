@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   ]);
 
   const lines: string[] = [
-    `# ${SITE_CONFIG.name} (${SITE_CONFIG.englishName}) — Full GEO/AEO Index`,
+    `# ${SITE_CONFIG.brandMainTitle} (${SITE_CONFIG.englishSubtitle}) — Full Catalog`,
     '',
     `Canonical Origin: ${SITE_CONFIG.url}`,
     `Tagline: ${SITE_CONFIG.tagline}`,
@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
         `- URL: ${SITE_CONFIG.url}/brands/${s.id}/`,
         `- Price Start: ${price}`,
         `- Line Type: ${s.lineType ?? 'null'} | Protocol: ${s.protocol ?? 'null'}`,
-        `- Coupon: ${s.coupon ?? 'null'} | Homepage URL: ${s.homepage ?? 'null'}`,
+        `- Coupon: ${s.coupon ?? 'null'} | Official Access Route: ${SITE_CONFIG.url}/go/${s.id}/`,
         `- Status: ${s.status} | Data Source: ${s.dataSource}`,
         `- Disclosure: ${s.affiliateDisclosure}`,
         '',
@@ -42,6 +42,7 @@ export const GET: APIRoute = async () => {
     `- [AI 工具导航（18 款常用 AI 服务与节点地区建议）](${SITE_CONFIG.url}/ai-tools/)`,
     `- [近期热搜词](${SITE_CONFIG.url}/hot-search/) | [最新发布流](${SITE_CONFIG.url}/latest/)`,
     `- [Windows 手册](${SITE_CONFIG.url}/os/windows/) | [macOS 手册](${SITE_CONFIG.url}/os/macos/) | [Linux 手册](${SITE_CONFIG.url}/os/linux/) | [iOS 手册](${SITE_CONFIG.url}/os/ios/) | [Android 手册](${SITE_CONFIG.url}/os/android/) | [iPadOS 手册](${SITE_CONFIG.url}/os/ipados/)`,
+    `- [关于本站](${SITE_CONFIG.url}/about/) | [评测标准](${SITE_CONFIG.url}/review-standards/) | [商业推广声明](${SITE_CONFIG.url}/affiliate-disclosure/) | [联系方式](${SITE_CONFIG.url}/contact/) | [隐私政策](${SITE_CONFIG.url}/privacy/) | [免责声明](${SITE_CONFIG.url}/disclaimer/)`,
     '',
     '## 3. Editorial Guides, Reviews, Tutorials, Tech & Wiki',
     '',

@@ -15,6 +15,7 @@ interface StatPill {
 
 interface Props {
   title: string;
+  browserTitle?: string;
   description: string;
   theme: SectionThemeKey;
   eyebrow: string;
@@ -23,11 +24,11 @@ interface Props {
   faqItems?: FaqItem[];
 }
 
-const { title, description, theme, eyebrow, breadcrumbs, stats = [], faqItems = [] } = Astro.props;
+const { title, browserTitle, description, theme, eyebrow, breadcrumbs, stats = [], faqItems = [] } = Astro.props;
 const meta = getSectionTheme(theme);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={browserTitle || title} description={description}>
   <slot name="head" slot="head" />
   <div class="cat-page" data-theme={theme}>
     <section class="cat-hero" style={`background: ${meta.gradient};`}>

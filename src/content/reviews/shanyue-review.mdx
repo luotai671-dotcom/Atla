@@ -27,6 +27,8 @@ faq:
     answer: "均支持。因为采用标准化 VLESS 协议，桌面端的 Clash Verge Rev / v2rayN 与 iOS 端的 Shadowrocket / Stash 均可直接导入托管链接。"
   - question: "为什么评测里没有给出闪跃具体有多少个香港、日本节点？"
     answer: "服务商动态上下线节点属于高频变动信息，在未取得本实验室核验清单前，本站严禁编造虚构节点个数，所有未测定字段统一诚实标为待核实。"
+  - question: "使用闪跃时若遇 Mac 终端或 Docker 拉取失败怎么办？"
+    answer: "检查桌面端 Clash Verge Rev 是否仅开启系统代理而未开启 TUN 模式（命令行默认不读取系统 HTTP 代理）；可按需开启 TUN 或在终端中导出当前客户端监听端口环境变量。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';

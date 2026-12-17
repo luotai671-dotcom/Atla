@@ -10,12 +10,41 @@ export async function getStaticPaths() {
   }));
 }
 
+const TECH_BROWSER_TITLES: Record<string, string> = {
+  'bandwidth-and-route-diff': '带宽速率与多段线路区别实用指南',
+  'bgp-anycast-tech': 'BGP 多线接入与 Anycast 任播实用指南',
+  'clash-compatibility-guide': 'Clash 兼容性与内核迁移实用指南',
+  'client-config-and-troubleshooting': '代理客户端标准配置与排错实用指南',
+  'direct-line-guide': '直连线路（CN2 GIA / AS9929 / CMI）实用指南',
+  'hysteria2-protocol': 'Hysteria 2 协议与弱网提速实用指南',
+  'iepl-architecture': 'IEPL 专线技术架构实用指南',
+  'iepl-vs-iplc-routes': 'IEPL 与 IPLC 专线差异选型实用指南',
+  'iplc-architecture': 'IPLC 国际私用出租线路实用指南',
+  'native-ip-tech': '原生 IP 与双 ISP 住宅 IP 实用指南',
+  'network-jitter-tech': '网络抖动（Jitter）与抗波动实用指南',
+  'node-distribution-architecture': '节点分布与全球落地网络架构实用指南',
+  'node-latency-tech': '节点延迟（Latency / Ping）测速实用指南',
+  'packet-loss-tech': '代理网络丢包率分析与排查实用指南',
+  'reality-xtls-tech': 'XTLS-Reality 协议与抗探测实用指南',
+  'relay-line-guide': '中转线路工作原理与选型实用指南',
+  'shadowsocks-protocol': 'Shadowsocks 与 SS2022 协议实用指南',
+  'traffic-multiplier-tech': '机场流量倍率与套餐成本换算实用指南',
+  'trojan-protocol': 'Trojan 协议原理与多端兼容实用指南',
+  'vless-protocol-deep-dive': 'VLESS 协议架构与流控演进实用指南',
+  'vless-reality-protocol': 'VLESS 与 Reality 组合部署实用指南',
+};
+
 const { entry } = Astro.props;
+const browserTitle = TECH_BROWSER_TITLES[entry.id] || `${entry.data.title}实用指南`;
 const { Content, headings } = await render(entry);
-const allPosts = await getCollection('tech');
-const relatedItems = allPosts
+const [allPosts, allTutorials, allGuides] = await Promise.all([
+  getCollection('tech'),
+  getCollection('tutorials'),
+  getCollection('guides'),
+]);
+const peerTech = allPosts
   .filter((p) => p.id !== entry.id)
-  .slice(0, 3)
+  .slice(0, 2)
   .map((p) => ({
     title: p.data.title,
     description: p.data.description,
@@ -25,10 +54,44 @@ const relatedItems = allPosts
     metaText: p.data.readingTime,
     tags: p.data.tags,
   }));
+const pairedTutorialId = /clash|reality|vless|trojan/i.test(entry.id) ? 'clash-verge-quickstart' : 'sing-box-atlas-guide';
+const pairedTutorial = allTutorials.find((t) => t.id === pairedTutorialId) || allTutorials[0];
+const pairedGuideId = /iplc/i.test(entry.id) ? 'iplc-airports' : /iepl/i.test(entry.id) ? 'iepl-airports' : '2027-airport-ranking';
+const pairedGuide = allGuides.find((g) => g.id === pairedGuideId) || allGuides[0];
+const relatedItems = [
+  ...peerTech,
+  ...(pairedTutorial
+    ? [
+        {
+          title: pairedTutorial.data.title,
+          description: pairedTutorial.data.description,
+          href: `/tutorials/${pairedTutorial.id}/`,
+          theme: 'tutorials' as const,
+          badgeText: pairedTutorial.data.categoryLabel,
+          metaText: pairedTutorial.data.readingTime,
+          tags: pairedTutorial.data.tags,
+        },
+      ]
+    : []),
+  ...(pairedGuide
+    ? [
+        {
+          title: pairedGuide.data.title,
+          description: pairedGuide.data.description,
+          href: `/guides/${pairedGuide.id}/`,
+          theme: pairedGuide.data.section,
+          badgeText: pairedGuide.data.categoryLabel,
+          metaText: pairedGuide.data.readingTime,
+          tags: pairedGuide.data.tags,
+        },
+      ]
+    : []),
+];
 ---
 
 <ArticleLayout
   title={entry.data.title}
+  browserTitle={browserTitle}
   description={entry.data.description}
   theme="tech"
   schemaType="TechArticle"

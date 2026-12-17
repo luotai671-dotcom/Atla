@@ -42,8 +42,8 @@ const pendingLabel = '待原始资料导入（null）';
         <th>官方访问入口</th>
         <td>
           {service.homepage ? (
-            <a href={service.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={service.id}>
-              立即访问官网（已绑定官方邀请码）
+            <a href={`/go/${service.id}/`} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={service.id}>
+              访问品牌官网（查看套餐）
             </a>
           ) : (
             <span class="specs-muted">{pendingLabel}</span>
