@@ -225,5 +225,20 @@
     "runtimeIeplFilterRows": 11,
     "urlsAndBrandDataPreserved": true,
     "gitPushed": false
+  },
+  "objectiveBrandDirectory": {
+    "status": "OBJECTIVE_BRAND_DISPLAY_COMPLETE",
+    "completedAt": "2026-12-18T01:50:00+08:00",
+    "sectionTitle": "机场品牌与线路资料",
+    "totalHtmlPages": 519,
+    "sitemapUrls": 518,
+    "totalMdxArticles": 120,
+    "maxPairwiseSimilarity": "7.96%",
+    "affiliateAnchorsValidated": 317,
+    "uniformCardVerified": true,
+    "fourDimFilters": ["priceBand", "lineType", "protocol", "scenario"],
+    "featuredVisualPrivilegeRemoved": true,
+    "shandianshuLinkPreserved": true,
+    "gitPushed": false
   }
 }

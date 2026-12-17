@@ -1,13 +1,9 @@
 ---
-import { getFeaturedService, getOrderedServices } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 import { AFFILIATE_DISCLOSURE } from '@data/site';
-import PriceTag from '@components/brand/PriceTag.astro';
-import CouponCopy from '@components/brand/CouponCopy.astro';
-import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
 
 const services = getOrderedServices();
-const featured = getFeaturedService();
-const topFive = services.slice(0, 5);
+const sampleFive = services.slice(0, 5);
 
 const hotTags = [
   { label: 'IEPL 专线', href: '/tech/iepl-vs-iplc-routes/' },
@@ -32,35 +28,30 @@ const osShortcuts = [
 
 <aside class="atlas-right-rail" aria-label="机场 Atlas 右侧信息栏">
   <div class="right-rail__inner">
-    <section class="rail-card rail-card--featured">
-      <div class="rail-card__head">
-        <span class="rail-pill">编辑精选</span>
-        <strong>{featured.name}</strong>
+    <section class="rail-card">
+      <div class="rail-card__title-row">
+        <h3>资料与筛选入口</h3>
+        <a href="/brands/">23 家全库 →</a>
       </div>
-      <p class="rail-card__meta">
-        {featured.lineType ?? 'IEPL+内网专线'} · {featured.protocol ?? 'VLESS'}
-      </p>
-      <div class="rail-card__pricing">
-        <PriceTag priceStart={featured.priceStart} billingUnit={featured.billingUnit} size="sm" />
-        <CouponCopy coupon={featured.coupon} brandName={featured.name} />
-      </div>
-      <div class="rail-card__cta">
-        <AffiliateLinkButton service={featured} variant="primary" label="立即访问官网" showDisclosure={false} />
-        <a class="rail-sub-link" href={`/brands/${featured.id}/`}>查看品牌详情与评测档案 →</a>
+      <div class="rail-tool-links" style="border-top: 0; padding-top: 0;">
+        <a href="/brands/">按价格/线路/协议/场景筛选品牌 →</a>
+        <a href="/rankings/">查看表格多维对比视图 →</a>
+        <a href="/compare/">品牌横向参数矩阵 →</a>
+        <a href="/tools/">价格计算器与兼容性工具 →</a>
       </div>
     </section>
 
     <section class="rail-card">
       <div class="rail-card__title-row">
-        <h3>热门品牌速览</h3>
-        <a href="/rankings/">全部 23 →</a>
+        <h3>品牌资料速览</h3>
+        <a href="/brands/">全部 23 →</a>
       </div>
       <ul class="rail-rank-list">
-        {topFive.map((s) => (
+        {sampleFive.map((s) => (
           <li>
             <a href={`/brands/${s.id}/`}>
               <span class="rail-name">{s.name}</span>
-              <span class="rail-line">{s.lineType ?? '专线'}</span>
+              <span class="rail-line">{s.lineType ?? '待核实'}</span>
               <span class="rail-price">¥{s.priceStart ?? '-'}/月</span>
             </a>
           </li>
@@ -97,8 +88,8 @@ const osShortcuts = [
     </section>
 
     <section class="rail-card rail-card--disclosure">
-      <strong>编辑与推广说明</strong>
-      <p>{AFFILIATE_DISCLOSURE}</p>
+      <strong>资料口径与推广说明</strong>
+      <p>价格仅供参考，以品牌实际页面为准；未经实测的速率与节点数标为待核实。{AFFILIATE_DISCLOSURE}</p>
     </section>
   </div>
 </aside>
@@ -135,60 +126,6 @@ const osShortcuts = [
     box-shadow: var(--shadow-xs);
     display: grid;
     gap: 10px;
-  }
-
-  .rail-card--featured {
-    background: linear-gradient(160deg, #1C1D22 0%, #2D2938 100%);
-    border-color: rgba(229, 176, 67, 0.42);
-    color: #F5F1EA;
-  }
-
-  .rail-card__head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .rail-card__head strong {
-    font-size: var(--text-lg);
-    font-weight: 800;
-    color: #F5F1EA;
-  }
-
-  .rail-pill {
-    font-size: 0.68rem;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: var(--radius-pill);
-    background: #E5B043;
-    color: #1C1D22;
-  }
-
-  .rail-card__meta {
-    font-size: var(--text-xs);
-    color: #D2CBD9;
-  }
-
-  .rail-card__pricing {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .rail-card__cta {
-    display: grid;
-    gap: 8px;
-  }
-
-  .rail-sub-link {
-    font-size: var(--text-xs);
-    color: #E5B043;
-    font-weight: 700;
-  }
-
-  .rail-sub-link:hover {
-    text-decoration: underline;
   }
 
   .rail-card__title-row {

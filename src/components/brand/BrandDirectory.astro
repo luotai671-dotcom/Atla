@@ -1,0 +1,275 @@
+---
+import type { ServiceBrand } from '@data/brands';
+import { AFFILIATE_DISCLOSURE } from '@data/site';
+import BrandCard from '@components/brand/BrandCard.astro';
+
+interface Props {
+  services: ServiceBrand[];
+  idPrefix?: string;
+  gridId?: string;
+}
+
+const { services, idPrefix = 'directory', gridId } = Astro.props;
+const searchInputId = idPrefix === 'brands-hub' ? 'brands-hub-search' : `${idPrefix}-search`;
+const protocols = [...new Set(services.map((s) => s.protocol).filter((p): p is string => Boolean(p)))];
+---
+
+<div class="brand-directory" data-brand-directory={idPrefix}>
+  <div class="bd-toolbar atlas-card">
+    <div class="bd-controls">
+      <label class="bd-field">
+        <span>关键词搜索</span>
+        <input
+          id={searchInputId}
+          type="search"
+          placeholder="品牌名称或拼音 ID…"
+          data-bd-query
+        />
+      </label>
+
+      <label class="bd-field">
+        <span>价格区间</span>
+        <select data-bd-price>
+          <option value="all">全部价格</option>
+          <option value="low">¥8–¥10 / 月</option>
+          <option value="mid">¥15–¥20 / 月</option>
+          <option value="high">¥22–¥30 / 月</option>
+        </select>
+      </label>
+
+      <label class="bd-field">
+        <span>线路类型</span>
+        <select data-bd-line>
+          <option value="all">全部线路</option>
+          <option value="iepl">IEPL / 内网专线</option>
+          <option value="iplc">IPLC 专线</option>
+          <option value="pending">待核实</option>
+        </select>
+      </label>
+
+      <label class="bd-field">
+        <span>协议支持</span>
+        <select data-bd-protocol>
+          <option value="all">全部协议</option>
+          {protocols.map((proto) => (
+            <option value={proto.toLowerCase()}>{proto}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="bd-field">
+        <span>适用场景</span>
+        <select data-bd-scenario>
+          <option value="all">全部场景</option>
+          <option value="entry">低预算试错（¥8–¥10）</option>
+          <option value="mid">常规月付对照（¥15–¥20）</option>
+          <option value="high">较高预算核验（¥22–¥30）</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="bd-status-row">
+      <div class="bd-status-left">
+        <label class="bd-check">
+          <input type="checkbox" data-bd-coupon />
+          <span>仅看含公开优惠码（16 家）</span>
+        </label>
+        <button type="button" class="bd-reset-btn" data-bd-reset>重置筛选</button>
+      </div>
+      <p class="bd-count">
+        当前显示：<strong data-bd-count>{services.length}</strong> / {services.length} 家品牌
+      </p>
+    </div>
+  </div>
+
+  <div class="grid-3" id={gridId} data-bd-grid>
+    {services.map((service) => (
+      <BrandCard service={service} />
+    ))}
+  </div>
+
+  <p class="bd-empty-tip" data-bd-empty hidden>
+    未找到符合当前筛选条件的品牌，请点击“重置筛选”恢复全部 23 家客观资料。
+  </p>
+
+  <p class="bd-disclosure">
+    价格仅供参考，以品牌实际页面为准。{AFFILIATE_DISCLOSURE}
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-brand-directory]').forEach((root) => {
+    const queryEl = root.querySelector<HTMLInputElement>('[data-bd-query]');
+    const priceEl = root.querySelector<HTMLSelectElement>('[data-bd-price]');
+    const lineEl = root.querySelector<HTMLSelectElement>('[data-bd-line]');
+    const protocolEl = root.querySelector<HTMLSelectElement>('[data-bd-protocol]');
+    const scenarioEl = root.querySelector<HTMLSelectElement>('[data-bd-scenario]');
+    const couponEl = root.querySelector<HTMLInputElement>('[data-bd-coupon]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-bd-reset]');
+    const countEl = root.querySelector<HTMLElement>('[data-bd-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-bd-empty]');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-brand-card]'));
+
+    function applyFilters() {
+      const q = (queryEl?.value || '').trim().toLowerCase();
+      const priceBand = priceEl?.value || 'all';
+      const lineKey = lineEl?.value || 'all';
+      const proto = protocolEl?.value || 'all';
+      const scenario = scenarioEl?.value || 'all';
+      const needCoupon = Boolean(couponEl?.checked);
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const name = (card.dataset.brandName || '').toLowerCase();
+        const id = (card.dataset.brandId || '').toLowerCase();
+        const cPrice = card.dataset.brandPriceBand || '';
+        const cLine = card.dataset.brandLine || '';
+        const cProto = card.dataset.brandProtocol || '';
+        const cScenario = card.dataset.brandScenario || '';
+        const cCoupon = card.dataset.brandCoupon === '1';
+
+        const okQ = !q || name.includes(q) || id.includes(q);
+        const okPrice = priceBand === 'all' || cPrice === priceBand;
+        const okLine = lineKey === 'all' || cLine === lineKey;
+        const okProto = proto === 'all' || cProto === proto;
+        const okScenario = scenario === 'all' || cScenario === scenario;
+        const okCoupon = !needCoupon || cCoupon;
+
+        const visible = okQ && okPrice && okLine && okProto && okScenario && okCoupon;
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (countEl) countEl.textContent = String(shown);
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    }
+
+    queryEl?.addEventListener('input', applyFilters);
+    priceEl?.addEventListener('change', applyFilters);
+    lineEl?.addEventListener('change', applyFilters);
+    protocolEl?.addEventListener('change', applyFilters);
+    scenarioEl?.addEventListener('change', applyFilters);
+    couponEl?.addEventListener('change', applyFilters);
+
+    resetBtn?.addEventListener('click', () => {
+      if (queryEl) queryEl.value = '';
+      if (priceEl) priceEl.value = 'all';
+      if (lineEl) lineEl.value = 'all';
+      if (protocolEl) protocolEl.value = 'all';
+      if (scenarioEl) scenarioEl.value = 'all';
+      if (couponEl) couponEl.checked = false;
+      applyFilters();
+    });
+  });
+</script>
+
+<style>
+  .brand-directory {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .bd-toolbar {
+    padding: var(--space-4) var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+    background: var(--color-surface);
+  }
+
+  .bd-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .bd-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .bd-controls {
+      grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .bd-field {
+    display: grid;
+    gap: 5px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .bd-field input,
+  .bd-field select {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-xs);
+    color: var(--color-text-primary);
+  }
+
+  .bd-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bd-status-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .bd-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+    cursor: pointer;
+  }
+
+  .bd-reset-btn {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-brand-blue);
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface-muted);
+    cursor: pointer;
+  }
+
+  .bd-reset-btn:hover {
+    border-color: var(--color-brand-blue);
+  }
+
+  .bd-count {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .bd-empty-tip {
+    text-align: center;
+    padding: var(--space-8);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .bd-disclosure {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+</style>

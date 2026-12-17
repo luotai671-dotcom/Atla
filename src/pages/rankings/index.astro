@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import CategoryLayout from '@layouts/CategoryLayout.astro';
+import BrandCategoryOverview from '@components/brand/BrandCategoryOverview.astro';
 import RankingTable from '@components/brand/RankingTable.astro';
 import TopicCard from '@components/content/TopicCard.astro';
-import StatCard from '@components/ui/StatCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
 import { getOrderedServices } from '@data/brands';
 import { FAQ_ITEMS } from '@data/faq';
@@ -11,11 +11,8 @@ import { buildItemListJsonLd } from '@utils/seo';
 
 const services = getOrderedServices();
 const rankingGuides = (await getCollection('guides')).filter((g) => g.data.section === 'rankings');
-const ieplCount = services.filter((s) => (s.lineType || '').toLowerCase().includes('iepl') || (s.lineType || '').includes('内网')).length;
-const iplcCount = services.filter((s) => (s.lineType || '').toLowerCase().includes('iplc')).length;
-const couponCount = services.filter((s) => Boolean(s.coupon)).length;
 const itemListSchema = buildItemListJsonLd({
-  name: '机场 Atlas 23 家机场品牌综合榜单',
+  name: '机场 Atlas 机场品牌与线路资料（表格对比）',
   pathname: '/rankings/',
   items: services.map((s) => ({
     name: s.name,
@@ -26,35 +23,31 @@ const itemListSchema = buildItemListJsonLd({
 ---
 
 <CategoryLayout
-  title="机场排行榜 — 23 家品牌综合对比与筛选榜单"
-  description="汇总 23 家收录机场品牌的月付起步价格、IEPL/IPLC 专线类型、VLESS 协议支持与公开优惠码，支持按条件实时筛选对比。"
+  title="机场品牌与线路资料（表格对比） — 23 家客观参数与自主筛选"
+  description="汇总 23 家收录机场品牌的月付起步参考价、IEPL/IPLC 专线标注、VLESS 协议支持、适用场景与公开优惠码，支持四维自主筛选对比。"
   theme="rankings"
-  eyebrow="排行榜 · 琥珀金"
-  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]}
+  eyebrow="机场品牌与线路资料 · 表格视图"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场品牌与线路资料' }]}
   stats={[
     { label: '收录品牌', value: `${services.length} 家` },
-    { label: '最低起步价', value: '¥8 / 月' },
+    { label: '起步参考价', value: '¥8–¥30/月' },
     { label: '主流协议', value: 'VLESS' },
-    { label: '核验口径', value: '未实测标待核实' },
+    { label: '资料口径', value: '未经实测标待核实' },
   ]}
   faqItems={FAQ_ITEMS.slice(0, 3)}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
-  <div class="grid-4" style="margin-bottom: var(--space-8);">
-    <StatCard label="IEPL / 内网专线" value={`${ieplCount} 家`} detail="跨境二层以太网专线架构" theme="brands" />
-    <StatCard label="IPLC 专线架构" value={`${iplcCount} 家`} detail="点对点物理隔离电路" theme="rankings" />
-    <StatCard label="月付起步区间" value="¥8–¥30" detail="支持按月试用与透明比价" theme="reviews" />
-    <StatCard label="提供优惠码品牌" value={`${couponCount} 家`} detail="支持站内一键复制校验" theme="tech" />
-  </div>
+  <BrandCategoryOverview services={services} />
 
   <RankingTable services={services} idPrefix="rankings-hub" />
 
   {rankingGuides.length > 0 && (
     <section style="margin-top: var(--space-10);">
       <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4);">
-        <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea);">榜单选购与场景专题（{rankingGuides.length} 篇）</h2>
+        <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea);">选型参考与场景专题（{rankingGuides.length} 篇）</h2>
         <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+          <a class="btn btn--outline" href="/brands/">切换卡片图鉴视图 →</a>
           <a class="btn btn--outline" href="/tools/">预算与对比工具 →</a>
           <a class="btn btn--outline" href="/guides/">全站专题汇总 →</a>
         </div>
@@ -77,10 +70,10 @@ const itemListSchema = buildItemListJsonLd({
 
   <div style="margin-top: var(--space-8);">
     <RiskCallout
-      title="榜单数据口径与使用说明"
+      title="客观资料口径与核验声明"
       points={[
-        '榜单展示严格基于 services.json 中的真实公开参数（起步月付、优惠码、专线架构、VLESS 协议支持），支持按线路与预算实时筛选对比。',
-        '尚未完成三网（电信、联通、移动）连续探针实测的晚高峰速率、节点总数与流媒体解锁清单统一诚实标注为待核实，建议先通过单月订阅实测本地网络表现。',
+        '全站 23 家品牌统一展示真实公开参数（起步参考价、优惠码、线路标注、协议支持），价格仅供参考，以品牌实际页面为准。',
+        '尚未完成三网（电信、联通、移动）连续探针实测的晚高峰延迟、下载速率、节点总数与流媒体解锁清单统一诚实标注为待核实，不做任何未经实测的性能承诺。',
         '所有外部推广直达入口均标注 rel="nofollow sponsored noopener noreferrer"，明确披露商业合作关系，不冒充品牌官方。',
       ]}
     />

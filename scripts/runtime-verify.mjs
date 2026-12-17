@@ -313,12 +313,27 @@ async function run() {
       window.__atlasMega?.closeMega();
       const megaClosed = Boolean(document.getElementById('atlas-mega-layer')?.hidden);
 
-      // C. RankingTable filter tab & search (objective attribute filters)
-      const ieplTab = document.querySelector('[data-ranking-root="home-ranking"] [data-filter="iepl"]');
-      ieplTab?.click();
-      const visibleRows = Array.from(document.querySelectorAll('[data-ranking-root="home-ranking"] tbody tr'))
-        .filter(r => !r.hidden).length;
-      document.querySelector('[data-ranking-root="home-ranking"] [data-filter="all"]')?.click();
+      // C. BrandDirectory 4D filter (objective line/price/protocol/scenario) & equality check
+      const lineSelect = document.querySelector('[data-brand-directory="home-directory"] [data-bd-line]');
+      if (lineSelect) {
+        lineSelect.value = 'iepl';
+        lineSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      const visibleRows = Array.from(document.querySelectorAll('[data-brand-directory="home-directory"] [data-brand-card]'))
+        .filter(c => !c.hidden).length;
+      if (lineSelect) {
+        lineSelect.value = 'all';
+        lineSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      const sampleCards = Array.from(document.querySelectorAll('[data-brand-directory="home-directory"] [data-brand-card]')).slice(0, 3);
+      const cardStyles = sampleCards.map(el => {
+        const cs = getComputedStyle(el);
+        return {
+          bg: cs.backgroundColor,
+          borderTop: cs.borderTopColor,
+          w: Math.round(el.getBoundingClientRect().width),
+        };
+      });
 
       // D. SearchBox open + query Pagefind/index
       document.querySelector('[data-open-search]')?.click();
@@ -343,7 +358,7 @@ async function run() {
       const shandianRel = shandianLink?.getAttribute('rel') || '';
       const rightRailWidth = Math.round(document.querySelector('.atlas-right-rail')?.getBoundingClientRect().width || 0);
 
-      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, searchHits, faqBefore, faqOpened, goLinkCount, shandianHref, shandianTarget, shandianRel, rightRailWidth };
+      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, cardStyles, searchHits, faqBefore, faqOpened, goLinkCount, shandianHref, shandianTarget, shandianRel, rightRailWidth };
     })()`);
 
     if (desktopInteractive.goLinkCount !== 0) {
@@ -365,8 +380,16 @@ async function run() {
     if (!desktopInteractive.megaVisible || !desktopInteractive.megaClosed) {
       throw new Error(`MegaMenu open/close failed: ${JSON.stringify(desktopInteractive)}`);
     }
-    if (desktopInteractive.visibleRows < 1) {
-      throw new Error(`RankingTable filter failed: ${JSON.stringify(desktopInteractive)}`);
+    if (desktopInteractive.visibleRows !== 11) {
+      throw new Error(`BrandDirectory IEPL filter expected 11 items: ${JSON.stringify(desktopInteractive)}`);
+    }
+    if (
+      desktopInteractive.cardStyles.length < 3 ||
+      desktopInteractive.cardStyles[0].bg !== desktopInteractive.cardStyles[1].bg ||
+      desktopInteractive.cardStyles[0].borderTop !== desktopInteractive.cardStyles[1].borderTop ||
+      Math.abs(desktopInteractive.cardStyles[0].w - desktopInteractive.cardStyles[1].w) > 2
+    ) {
+      throw new Error(`Uniform BrandCard visual equality check failed: ${JSON.stringify(desktopInteractive.cardStyles)}`);
     }
     if (desktopInteractive.searchHits < 1) {
       throw new Error(`SearchBox returned 0 hits for "闪电鼠": ${JSON.stringify(desktopInteractive)}`);
@@ -499,18 +522,33 @@ async function run() {
     }
     console.log(`TUTORIAL RAIL & TOC PASSED: ${JSON.stringify(tutorialCheck)}`);
 
-    // 6. Verify de-fixed-ranking visible text on core pages
-    const forbiddenPattern = /固定第|固定排|固定席|固定池|4家定序|四强定序|十六家定序|年度主推|头部固定|永久主推|固定推荐|submittedRank|stage02-v1|jichang-atlas-stage02-seed|随机种子锁定|榜眼|固定榜|锁定排位|LOCKED RANK/;
+    // 6. Verify objective brand display, 0 featured/fixed-ranking labels, and /rankings/ table filter
+    await cdp.send('Page.navigate', { url: `${BASE_URL}/rankings/` });
+    await sleep(600);
+    const rkFilterCount = await cdp.eval(`(() => {
+      const sel = document.querySelector('[data-ranking-root="rankings-hub"] [data-rk-line]');
+      sel.value = 'iepl';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      return Array.from(document.querySelectorAll('[data-ranking-root="rankings-hub"] tbody tr')).filter(r => !r.hidden).length;
+    })()`);
+    if (rkFilterCount !== 11) {
+      throw new Error(`RankingTable /rankings/ IEPL filter expected 11 rows, got ${rkFilterCount}`);
+    }
+
+    const forbiddenPattern = /编辑精选|主推席位|低延迟跨境|点对点物理隔离|固定第|固定排|固定席|固定池|4家定序|四强定序|十六家定序|年度主推|头部固定|永久主推|固定推荐|submittedRank|stage02-v1|jichang-atlas-stage02-seed|随机种子锁定|榜眼|固定榜|锁定排位|LOCKED RANK/;
     for (const checkRoute of ['/', '/rankings/', '/brands/', '/brands/shandianshu/', '/reviews/shandianshu-review/']) {
       await cdp.send('Page.navigate', { url: `${BASE_URL}${checkRoute}` });
       await sleep(500);
       const bodyText = await cdp.eval(`document.body.innerText`);
       const hit = bodyText.match(forbiddenPattern);
       if (hit) {
-        throw new Error(`Found forbidden fixed-ranking text "${hit[0]}" on visible ${checkRoute}`);
+        throw new Error(`Found forbidden fixed/featured text "${hit[0]}" on visible ${checkRoute}`);
+      }
+      if (checkRoute === '/' && (!bodyText.includes('机场品牌与线路资料') || !bodyText.includes('价格仅供参考，以品牌实际页面为准'))) {
+        throw new Error('Homepage missing objective section title or price-reference disclaimer');
       }
     }
-    console.log('DE-FIXED-RANKING VISIBLE CHECK PASSED across core routes.');
+    console.log('OBJECTIVE BRAND DISPLAY & UNIFORM CARD CHECK PASSED across core routes.');
     console.log('ALL RUNTIME VERIFICATION CHECKS PASSED.');
   } finally {
     try { cdp?.close(); } catch {}

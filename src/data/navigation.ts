@@ -79,20 +79,20 @@ export const MEGA_MENU_SECTIONS: Record<string, MegaSection> = {
         ],
       },
       {
-        heading: '名录与热门档案',
+        heading: '名录与品牌档案',
         links: [
-          { label: '品牌名录全库（23 家）', href: '/brands/', desc: '支持按线路与价格筛选、关键词搜索与优惠码一键复制' },
-          { label: '闪电鼠', href: '/brands/shandianshu/', desc: 'IEPL+内网专线 · 8 元/月起品牌详情页', badge: '精选' },
-          { label: '大佬云', href: '/brands/dalaoyun/', desc: 'IEPL 专线 · 8 元/月起品牌档案' },
-          { label: '极连云', href: '/brands/jilianyun/', desc: 'IEPL 专线 · 18 元/月起品牌档案' },
+          { label: '品牌名录全库（23 家）', href: '/brands/', desc: '支持按价格、线路、协议与场景筛选及优惠码一键复制' },
+          { label: '闪电鼠', href: '/brands/shandianshu/', desc: 'IEPL+内网专线 · 8 元/月起品牌参数档案' },
+          { label: '大佬云', href: '/brands/dalaoyun/', desc: 'IEPL 专线 · 8 元/月起品牌参数档案' },
+          { label: '极连云', href: '/brands/jilianyun/', desc: 'IEPL 专线 · 18 元/月起品牌参数档案' },
         ],
       },
     ],
     spotlight: {
-      title: '闪电鼠 · 精选品牌档案',
-      desc: '采用 IEPL+内网专线架构并支持 VLESS 协议，8 元/月起且附带公开优惠码，点击可直达官网查看套餐。',
+      title: '闪电鼠 · 品牌参数档案',
+      desc: '公开资料标注采用 IEPL+内网专线架构并支持 VLESS 协议，8 元/月起（价格仅供参考，以官网为准）。',
       href: '/brands/shandianshu/',
-      cta: '进入闪电鼠档案',
+      cta: '查看闪电鼠档案',
     },
   },
   value: {

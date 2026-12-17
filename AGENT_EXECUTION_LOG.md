@@ -89,3 +89,14 @@
 - **全量验证与本地提交**：干净构建 `520` 个 HTML 页面（Pagefind `519` 页 / `48,365` 词）、`astro check` `0` 错误、520 页可见固定排名词/序号扫描 `0` 命中、7 项静态校验（`120` 篇相似度 `7.96%`、`724` 推广锚点、`519` 条 Sitemap URL）与 Edge CDP 运行时验证（`49` 端点 `200 OK`、双端 `22` 路由零溢出零异常、11 行 IEPL 客观筛选与核心路由可见文本断言）全部通过，完成本地 Git 提交（未推送远端）。
 
 **DE_FIXED_RANKING_COMPLETE**
+
+---
+
+## 2026-12-18 — 机场品牌客观信息展示与统一卡片重构
+
+- **“机场品牌与线路资料”客观分区落地**：新建 [src/components/brand/BrandCategoryOverview.astro](file:///c:/Users/ASUS/Desktop/12.11%20机场%20Atlas/src/components/brand/BrandCategoryOverview.astro) 与 [src/components/brand/BrandDirectory.astro](file:///c:/Users/ASUS/Desktop/12.11%20机场%20Atlas/src/components/brand/BrandDirectory.astro)，围绕“品牌资料、线路特点、套餐参考（价格仅供参考，以品牌实际页面为准）、适用场景（按预算客观归类，不编造性能承诺）”重构首页、`/rankings/` 与 `/brands/` 展示结构；并在 `src/data/brands.ts` 提供统一推导函数。
+- **6 项统一卡片结构与 4 维自主筛选**：重构 `BrandCard.astro` 按“品牌名称 → 套餐起步价格 → 线路类型 → 协议支持 → 品牌特点 → 查看品牌详情（并附官网访问外链）”展示；全站支持按 **价格区间、线路类型、协议支持、适用场景** 与关键词 + 优惠码实时筛选。
+- **全站 23 家视觉完全平等化**：彻底移除 `BrandCard`、`RankingTable`、`CompareMatrix`、`AffiliateLinkButton`、`RightSidebar`、首页（移除 `#spotlight-shandianshu` 与重复预览区）、`/brands/[slug]/`、评测页与 `shandianshu-review.mdx` 中的“编辑精选”标签、黄色高亮特权、深色卡片与按排名变色机制，仅保留闪电鼠完整档案与转化入口（含 `m28TvPVX` 与 `sd88`）。
+- **全量构建与双端实测**：干净构建产出 `519` HTML 页面（Pagefind `518` 页 / `48,389` 词）；全量扫描与 7 项静态校验（`317` 条推广锚点、`518` 条 Sitemap URL、`7.96%` 最大相似度）全通过；Edge CDP 运行时实测确认 23 家卡片像素级一致（`rgb(252, 251, 248)` / `rgb(53, 48, 63)` / `249px`）、首页与 `/rankings/` IEPL 筛选均为 `11` 条、核心路由可见正文零固定排名/精选/未经实测性能承诺词，完成本地 Git 提交。
+
+**OBJECTIVE_BRAND_DISPLAY_COMPLETE**

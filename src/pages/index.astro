@@ -4,18 +4,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import SectionHeader from '@components/ui/SectionHeader.astro';
 import Badge from '@components/ui/Badge.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import BrandCard from '@components/brand/BrandCard.astro';
-import RankingTable from '@components/brand/RankingTable.astro';
-import PriceTag from '@components/brand/PriceTag.astro';
-import CouponCopy from '@components/brand/CouponCopy.astro';
-import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
+import BrandCategoryOverview from '@components/brand/BrandCategoryOverview.astro';
+import BrandDirectory from '@components/brand/BrandDirectory.astro';
 import SpeedMetricBar from '@components/review/SpeedMetricBar.astro';
 import TopicCard from '@components/content/TopicCard.astro';
 import CompareMatrix from '@components/content/CompareMatrix.astro';
 import FAQ from '@components/content/FAQ.astro';
 
 import { SITE_CONFIG } from '@data/site';
-import { getOrderedServices, getFeaturedService } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 import { SPEEDLAB_METRICS, SPEEDLAB_PROBES } from '@data/speedlab';
 import { FAQ_ITEMS } from '@data/faq';
 import { AI_TOOLS } from '@data/aiTools';
@@ -27,8 +24,6 @@ const techPosts = await getCollection('tech');
 const wikiPosts = await getCollection('wiki');
 
 const services = getOrderedServices();
-const shandianshu = getFeaturedService();
-const topSixBrands = services.slice(0, 6);
 const compareBrands = services.slice(0, 4);
 const homeFaq = FAQ_ITEMS.slice(0, 6);
 const knowledgeEntries = [
@@ -58,8 +53,8 @@ const knowledgeEntries = [
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--yellow" href="/rankings/">浏览 23 家综合榜单 →</a>
-            <a class="btn btn--ghost-light" href="/brands/shandianshu/">精选档案：闪电鼠</a>
+            <a class="btn btn--yellow" href="/brands/">浏览 23 家品牌资料 →</a>
+            <a class="btn btn--ghost-light" href="/brands/shandianshu/">闪电鼠品牌档案</a>
             <button type="button" class="btn btn--ghost-light" data-open-search>全站搜索 (Ctrl+K)</button>
           </div>
 
@@ -152,71 +147,20 @@ const knowledgeEntries = [
     </div>
   </section>
 
-  <!-- 3. 核心机场排行榜入口 -->
+  <!-- 3. 机场品牌与线路资料总览与自主筛选卡片区 -->
   <section class="atlas-section atlas-section--tight" id="core-rankings">
     <div class="atlas-container">
-      <div class="atlas-band atlas-band--tinted" data-theme="rankings">
+      <div class="atlas-band atlas-band--tinted" data-theme="brands">
         <SectionHeader
-          eyebrow="榜单排行 · 琥珀金"
-          title="23 家机场综合对比榜单"
-          description="按 IEPL / IPLC 专线类型、月付起步预算与公开优惠码实时筛选全部 23 家收录品牌。"
-          theme="rankings"
-          ctaLabel="进入完整排行榜页"
+          eyebrow="品牌档案 · 客观资料"
+          title="机场品牌与线路资料"
+          description="23 家收录品牌统一采用同一套客观展示规则，展示真实起步价格、线路标注、协议支持与适用场景。价格仅供参考，以品牌实际页面为准；未实测性能一律标为待核实。"
+          theme="brands"
+          ctaLabel="切换表格对比视图"
           ctaHref="/rankings/"
         />
-        <RankingTable services={services} idPrefix="home-ranking" />
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 闪电鼠专题展示区域 -->
-  <section class="atlas-section" id="spotlight-shandianshu">
-    <div class="atlas-container">
-      <div class="spotlight-box">
-        <div class="spotlight-box__left">
-          <div class="spotlight-box__badges">
-            <Badge theme="brands" variant="yellow" size="md">编辑精选 · 专题档案</Badge>
-            <Badge theme="rankings" variant="solid" size="md">{shandianshu.lineType ?? 'IEPL+内网专线'}</Badge>
-          </div>
-          <h2 class="spotlight-box__title">{shandianshu.name}（ID：{shandianshu.id}）</h2>
-          <p class="spotlight-box__desc">
-            {shandianshu.description ?? '闪电鼠为机场 Atlas 编辑精选收录品牌，参考起步价 8 元/月，采用 IEPL+内网专线架构并支持 VLESS 协议，站内提供独立参数档案、优惠码复制与官网直达入口。'}
-          </p>
-
-          <div class="spotlight-box__meta">
-            <PriceTag priceStart={shandianshu.priceStart} billingUnit={shandianshu.billingUnit} size="md" />
-            <CouponCopy coupon={shandianshu.coupon} brandName={shandianshu.name} />
-          </div>
-
-          <div class="spotlight-box__actions">
-            <a class="btn btn--yellow" href={`/brands/${shandianshu.id}/`}>进入闪电鼠品牌档案 →</a>
-            <a class="btn btn--ghost-light" href="/reviews/shandianshu-review/">查看评测研究框架</a>
-            <AffiliateLinkButton service={shandianshu} variant="outline" showDisclosure={true} />
-          </div>
-        </div>
-
-        <div class="spotlight-box__right">
-          <div class="spotlight-stat">
-            <span>参考起步价 / 周期</span>
-            <strong>¥{shandianshu.priceStart ?? '-'} / {shandianshu.billingUnit ?? '月'}</strong>
-          </div>
-          <div class="spotlight-stat">
-            <span>档案核验状态</span>
-            <strong>{shandianshu.status === 'pending_source_data' ? '待补充资料' : '已核验原始参数'}</strong>
-          </div>
-          <div class="spotlight-stat">
-            <span>线路架构类型</span>
-            <strong>{shandianshu.lineType ?? '待原始资料导入'}</strong>
-          </div>
-          <div class="spotlight-stat">
-            <span>支持传输协议</span>
-            <strong>{shandianshu.protocol ?? '待原始资料导入'}</strong>
-          </div>
-          <div class="spotlight-stat spotlight-stat--wide">
-            <span>商业披露声明</span>
-            <strong>{shandianshu.affiliateDisclosure}</strong>
-          </div>
-        </div>
+        <BrandCategoryOverview services={services} />
+        <BrandDirectory services={services} idPrefix="home-directory" />
       </div>
     </div>
   </section>
@@ -322,26 +266,7 @@ const knowledgeEntries = [
     </div>
   </section>
 
-  <!-- 9. 机场品牌库 -->
-  <section class="atlas-section atlas-section--tight" id="brand-database">
-    <div class="atlas-container">
-      <SectionHeader
-        eyebrow="品牌数据库 · 23 家全库"
-        title="机场 Atlas 品牌图鉴库（精选预览）"
-        description="统一读取自 src/data/services.json，支持查看全部 23 家独立详情页并按专线与预算筛选。"
-        theme="brands"
-        ctaLabel="查看全部 23 家品牌"
-        ctaHref="/brands/"
-      />
-      <div class="grid-3">
-        {topSixBrands.map((service) => (
-          <BrandCard service={service} compact={true} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. 最新教程 + 11. 网络技术百科 -->
+  <!-- 9. 最新教程 + 10. 网络技术百科 -->
   <section class="atlas-section" id="tutorials-and-wiki">
     <div class="atlas-container">
       <div class="grid-2">
@@ -694,94 +619,6 @@ const knowledgeEntries = [
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     line-height: var(--leading-normal);
-  }
-
-  /* 4. Shandianshu Spotlight */
-  .spotlight-box {
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    background: linear-gradient(135deg, #1C1D22 0%, #35303F 62%, #4D3B1D 100%);
-    color: #F5F1EA;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(229, 176, 67, 0.28);
-  }
-
-  @media (min-width: 960px) {
-    .spotlight-box {
-      padding: var(--space-8);
-      grid-template-columns: 1.25fr 1fr;
-      align-items: center;
-    }
-  }
-
-  .spotlight-box__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .spotlight-box__title {
-    margin-top: var(--space-4);
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    font-weight: 800;
-    line-height: 1.25;
-  }
-
-  .spotlight-box__desc {
-    margin-top: var(--space-3);
-    font-size: var(--text-base);
-    color: rgba(255, 255, 255, 0.88);
-    line-height: var(--leading-relaxed);
-  }
-
-  .spotlight-box__meta {
-    margin-top: var(--space-4);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .spotlight-box__actions {
-    margin-top: var(--space-5);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .spotlight-box__right {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  .spotlight-stat {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-
-  .spotlight-stat--wide {
-    grid-column: 1 / -1;
-  }
-
-  .spotlight-stat span {
-    display: block;
-    font-size: var(--text-xs);
-    color: rgba(255, 255, 255, 0.78);
-  }
-
-  .spotlight-stat strong {
-    display: block;
-    margin-top: 4px;
-    font-size: var(--text-sm);
-    font-weight: 800;
-    color: #FFFFFF;
   }
 
   /* 5-7. Specials */

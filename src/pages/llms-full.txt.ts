@@ -29,7 +29,6 @@ export const GET: APIRoute = async () => {
       return [
         `### ${s.name} (${s.id})`,
         `- URL: ${SITE_CONFIG.url}/brands/${s.id}/`,
-        `- Featured Pick: ${s.isFeatured}`,
         `- Price Start: ${price}`,
         `- Line Type: ${s.lineType ?? 'null'} | Protocol: ${s.protocol ?? 'null'}`,
         `- Coupon: ${s.coupon ?? 'null'} | Homepage URL: ${s.homepage ?? 'null'}`,

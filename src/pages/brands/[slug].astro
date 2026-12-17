@@ -9,8 +9,8 @@ import CouponCopy from '@components/brand/CouponCopy.astro';
 import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
 import {
   getOrderedServices,
-  getBrandThemeByRank,
   getBrandLineBadge,
+  getBrandScenario,
   getReviewSlugForBrand,
   type ServiceBrand,
 } from '@data/brands';
@@ -35,15 +35,16 @@ interface Props {
 }
 
 const { service, prevBrand, nextBrand } = Astro.props;
-const theme = getBrandThemeByRank(service.rank);
+const theme = 'brands';
 const meta = getSectionTheme(theme);
 const lineBadge = getBrandLineBadge(service);
+const scenario = getBrandScenario(service);
 const reviewSlug = getReviewSlugForBrand(service.id);
 ---
 
 <BaseLayout
   title={`${service.name} 品牌档案、价格与线路信息`}
-  description={`机场 Atlas 独立品牌档案：${service.name}（ID: ${service.id}），展示真实起步价、${service.lineType ?? '专线'}架构、优惠码与商业披露信息。`}
+  description={`机场 Atlas 独立品牌档案：${service.name}（ID: ${service.id}），展示真实起步参考价、${service.lineType ?? '待核实'}线路标注、协议支持、优惠码与商业披露信息。`}
 >
   <section class="brand-hero" style={`background: ${meta.gradient};`}>
     <div class="atlas-container">
@@ -59,9 +60,8 @@ const reviewSlug = getReviewSlugForBrand(service.id);
       <div class="brand-hero__grid">
         <div>
           <div class="brand-hero__badges">
-            <Badge theme={theme} variant="yellow" size="md">{lineBadge}</Badge>
-            {service.isFeatured && <Badge theme="brands" variant="solid" size="md">编辑精选</Badge>}
-            <span class="brand-hero__rank">档案编号：{service.id} · {service.protocol ?? 'VLESS'}</span>
+            <Badge theme={theme} variant="tint" size="md">{lineBadge}</Badge>
+            <span class="brand-hero__rank">适用场景参考：{scenario.label} · 协议：{service.protocol ?? '待核实'}</span>
           </div>
           <h1 class="brand-hero__title">{service.name}</h1>
           <p class="brand-hero__summary">
@@ -78,12 +78,12 @@ const reviewSlug = getReviewSlugForBrand(service.id);
             {reviewSlug && (
               <a class="btn btn--ghost-light" href={`/reviews/${reviewSlug}/`}>查看 {service.name} 评测档案</a>
             )}
-            <a class="btn btn--ghost-light" href="/rankings/">返回 23 家综合榜单</a>
+            <a class="btn btn--ghost-light" href="/brands/">返回 23 家品牌资料库</a>
           </div>
         </div>
 
         <div class="brand-rank-card">
-          <span class="brand-rank-card__label">参考月付起步价</span>
+          <span class="brand-rank-card__label">参考月付起步价（以官网为准）</span>
           <strong class="brand-rank-card__num">¥{service.priceStart ?? '-'}</strong>
           <span class="brand-rank-card__sub">
             {service.lineType ?? '线路待核实'} · {service.coupon ? `优惠码 ${service.coupon}` : '暂无公开优惠码'}

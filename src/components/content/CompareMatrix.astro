@@ -1,5 +1,5 @@
 ---
-import { type ServiceBrand, getBrandThemeByRank, getBrandLineBadge } from '@data/brands';
+import { type ServiceBrand, getBrandLineBadge } from '@data/brands';
 import Badge from '@components/ui/Badge.astro';
 import PriceTag from '@components/brand/PriceTag.astro';
 import CouponCopy from '@components/brand/CouponCopy.astro';
@@ -20,7 +20,7 @@ const { services } = Astro.props;
           <th>
             <div class="compare-head">
               <a href={`/brands/${s.id}/`}>{s.name}</a>
-              <Badge theme={getBrandThemeByRank(s.rank)} variant={s.isFeatured ? 'yellow' : 'tint'}>
+              <Badge theme="brands" variant="tint">
                 {getBrandLineBadge(s)}
               </Badge>
             </div>
@@ -81,7 +81,7 @@ const { services } = Astro.props;
     </tbody>
   </table>
   <p style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary);">
-    本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。
+    价格仅供参考，以品牌实际页面为准。本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。
   </p>
 </div>
 

@@ -1,101 +1,93 @@
 ---
 import {
   type ServiceBrand,
-  getBrandThemeByRank,
-  getBrandLineBadge,
-  getReviewSlugForBrand,
+  getBrandLineKey,
+  getBrandPriceBand,
+  getBrandScenario,
+  getBrandFeaturesText,
 } from '@data/brands';
-import { getSectionTheme } from '@utils/theme';
-import Badge from '@components/ui/Badge.astro';
 import PriceTag from '@components/brand/PriceTag.astro';
 import CouponCopy from '@components/brand/CouponCopy.astro';
 
 interface Props {
   service: ServiceBrand;
-  compact?: boolean;
 }
 
-const { service, compact = false } = Astro.props;
-const theme = getBrandThemeByRank(service.rank);
-const meta = getSectionTheme(theme);
-const lineBadge = getBrandLineBadge(service);
-const reviewSlug = getReviewSlugForBrand(service.id);
+const { service } = Astro.props;
+const lineKey = getBrandLineKey(service);
+const priceBand = getBrandPriceBand(service);
+const scenario = getBrandScenario(service);
+const featuresText = getBrandFeaturesText(service);
 ---
 
 <article
-  class={`brand-card atlas-card atlas-card--interactive ${service.isFeatured ? 'brand-card--featured' : ''}`}
-  style={`--bc-accent: ${meta.accent}; --bc-tint: ${meta.tint};`}
+  class="brand-card atlas-card atlas-card--interactive"
   data-brand-card
   data-brand-name={service.name}
   data-brand-id={service.id}
-  data-brand-line={(service.lineType || '').toLowerCase()}
-  data-brand-price={String(service.priceStart ?? 999)}
+  data-brand-line={lineKey}
+  data-brand-price-band={priceBand}
+  data-brand-protocol={(service.protocol || '').toLowerCase()}
+  data-brand-scenario={scenario.key}
   data-brand-coupon={service.coupon ? '1' : '0'}
 >
-  <div class="brand-card__top">
-    <div>
-      <div class="brand-card__badges">
-        <Badge theme={theme} variant={service.isFeatured ? 'yellow' : 'tint'}>{lineBadge}</Badge>
-        {service.isFeatured && <Badge theme="brands" variant="solid">编辑精选</Badge>}
-      </div>
+  <!-- 1. 品牌名称 -->
+  <header class="brand-card__head">
+    <div class="brand-card__title-row">
       <h3 class="brand-card__title">
         <a href={`/brands/${service.id}/`}>{service.name}</a>
       </h3>
-      <p class="brand-card__en">档案编号：{service.id}</p>
+      <span class="brand-card__id">{service.id}</span>
     </div>
+    <span class="brand-card__scenario">{scenario.label}</span>
+  </header>
 
-    <div class="brand-card__right">
-      <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} />
+  <!-- 2. 套餐起步价格 -->
+  <div class="brand-card__price-block">
+    <span class="brand-card__field-label">套餐起步价格</span>
+    <div class="brand-card__price-row">
+      <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="sm" />
+      <span class="brand-card__price-note">仅供参考，以官网为准</span>
     </div>
   </div>
 
-  <p class="brand-card__summary">
-    {service.description ?? '已建立标准图鉴档案；价格、线路、协议及官网直达信息持续核验中。'}
-  </p>
+  <!-- 3. 线路类型 & 4. 协议支持 -->
+  <dl class="brand-card__specs">
+    <div>
+      <dt>线路类型</dt>
+      <dd>{service.lineType ?? '待核实'}</dd>
+    </div>
+    <div>
+      <dt>协议支持</dt>
+      <dd>{service.protocol ?? '待核实'}</dd>
+    </div>
+  </dl>
 
-  {!compact && (
-    <dl class="brand-card__specs">
-      <div>
-        <dt>线路类型</dt>
-        <dd>{service.lineType ?? '待导入'}</dd>
-      </div>
-      <div>
-        <dt>传输协议</dt>
-        <dd>{service.protocol ?? '待导入'}</dd>
-      </div>
-      <div>
-        <dt>优惠码</dt>
-        <dd><CouponCopy coupon={service.coupon} brandName={service.name} /></dd>
-      </div>
-      <div>
-        <dt>档案状态</dt>
-        <dd>{service.status === 'pending_source_data' ? '待导入原始资料' : '已核验'}</dd>
-      </div>
-    </dl>
-  )}
-
-  <div class="brand-card__tags">
-    {service.tags.slice(0, 3).map((tag) => (
-      <span class="brand-card__tag">{tag}</span>
-    ))}
+  <!-- 5. 品牌特点 -->
+  <div class="brand-card__features">
+    <span class="brand-card__field-label">品牌特点</span>
+    <p>{featuresText}</p>
+    <div class="brand-card__coupon-row">
+      <span>优惠码：</span>
+      <CouponCopy coupon={service.coupon} brandName={service.name} />
+    </div>
   </div>
 
-  <div class="brand-card__actions">
-    <a class="btn btn--primary brand-card__btn" href={`/brands/${service.id}/`}>品牌档案</a>
-    {service.homepage ? (
+  <!-- 6. 查看品牌详情 -->
+  <footer class="brand-card__actions">
+    <a class="btn btn--primary brand-card__btn" href={`/brands/${service.id}/`}>查看品牌详情</a>
+    {service.homepage && (
       <a
-        class="btn btn--yellow brand-card__btn"
+        class="btn btn--outline brand-card__btn"
         href={service.homepage}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
         data-affiliate-id={service.id}
       >
-        立即访问官网
+        访问官网
       </a>
-    ) : reviewSlug ? (
-      <a class="btn btn--outline brand-card__btn" href={`/reviews/${reviewSlug}/`}>研究框架</a>
-    ) : null}
-  </div>
+    )}
+  </footer>
 </article>
 
 <style>
@@ -104,28 +96,19 @@ const reviewSlug = getReviewSlugForBrand(service.id);
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    border-top: 3px solid var(--bc-accent);
+    border-top: 3px solid var(--color-plum-gray);
+    background: var(--color-surface);
   }
 
-  .brand-card--featured {
-    background: linear-gradient(180deg, #FBF3E2 0%, #FCFBF8 55%);
-    border-color: color-mix(in srgb, var(--color-brand-blue) 45%, var(--color-border));
-    box-shadow: var(--shadow-sm);
-  }
-
-  .brand-card__top {
+  .brand-card__head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
-  .brand-card__badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
+  .brand-card__title-row {
+    min-width: 0;
   }
 
   .brand-card__title {
@@ -139,24 +122,58 @@ const reviewSlug = getReviewSlugForBrand(service.id);
     color: var(--color-brand-blue);
   }
 
-  .brand-card__en {
+  .brand-card__id {
+    display: block;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--color-text-secondary);
     margin-top: 2px;
   }
 
-  .brand-card__summary {
-    font-size: var(--text-sm);
+  .brand-card__scenario {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    border: 1px solid var(--color-border);
+  }
+
+  .brand-card__field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
     color: var(--color-text-secondary);
-    line-height: var(--leading-normal);
+    margin-bottom: 4px;
+  }
+
+  .brand-card__price-block {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+  }
+
+  .brand-card__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .brand-card__price-note {
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
   }
 
   .brand-card__specs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2) var(--space-3);
-    padding: var(--space-3);
+    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-sm);
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -164,30 +181,34 @@ const reviewSlug = getReviewSlugForBrand(service.id);
   }
 
   .brand-card__specs dt {
-    font-size: var(--text-xs);
+    font-size: 0.72rem;
     color: var(--color-text-secondary);
   }
 
   .brand-card__specs dd {
-    margin: 3px 0 0;
+    margin: 2px 0 0;
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--color-text-primary);
   }
 
-  .brand-card__tags {
-    display: flex;
-    flex-wrap: wrap;
+  .brand-card__features {
+    display: grid;
     gap: 6px;
   }
 
-  .brand-card__tag {
+  .brand-card__features p {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  .brand-card__coupon-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.72rem;
-    padding: 2px 8px;
-    border-radius: var(--radius-xs);
-    background: var(--color-surface-muted);
-    color: var(--color-deep-sea);
-    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
   }
 
   .brand-card__actions {

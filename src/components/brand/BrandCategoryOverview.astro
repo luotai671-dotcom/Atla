@@ -1,0 +1,100 @@
+---
+import { getBrandLineKey, type ServiceBrand } from '@data/brands';
+
+interface Props {
+  services: ServiceBrand[];
+}
+
+const { services } = Astro.props;
+const ieplCount = services.filter((s) => getBrandLineKey(s) === 'iepl').length;
+const iplcCount = services.filter((s) => getBrandLineKey(s) === 'iplc').length;
+const pendingLineCount = services.filter((s) => getBrandLineKey(s) === 'pending').length;
+const couponCount = services.filter((s) => Boolean(s.coupon)).length;
+const priced = services.map((s) => s.priceStart).filter((p): p is number => typeof p === 'number');
+const minPrice = priced.length ? Math.min(...priced) : 8;
+const maxPrice = priced.length ? Math.max(...priced) : 30;
+
+const pillars = [
+  {
+    code: '01 · 品牌资料',
+    title: `${services.length} 家品牌统一结构化建档`,
+    desc: '各品牌卡片统一展示品牌名称、套餐起步价格、线路类型、协议支持、品牌特点与详情入口，23 家采用相同视觉规格，不按位置或颜色赋予特权。',
+  },
+  {
+    code: '02 · 线路特点',
+    title: `IEPL / 内网 (${ieplCount}) · IPLC (${iplcCount}) · 待核实 (${pendingLineCount})`,
+    desc: '如实记录服务商公开标注的 IEPL、IPLC 或内网专线属性（例如国际以太网专线或跨境点对点电路标注）；尚未标注线路的样本严格写为待核实，实际延迟与速率表现均待实测。',
+  },
+  {
+    code: '03 · 套餐参考',
+    title: `参考起步 ¥${minPrice}–¥${maxPrice}/月（${couponCount} 家含优惠码）`,
+    desc: '展示已核对的起步月付参考价与公开优惠码（支持一键复制）。价格仅供参考，实际套餐流量配额、倍率与续费条款请以品牌实际页面为准。',
+  },
+  {
+    code: '04 · 适用场景',
+    title: '按预算带与线路标注客观划分',
+    desc: '依据公开起步价格分为低预算试错（¥8–¥10）、常规月付对照（¥15–¥20）与较高预算核验（¥22–¥30）三类场景，不对未实测速度与解锁能力作肯定承诺。',
+  },
+];
+---
+
+<section class="brand-cat-grid" aria-label="机场品牌与线路资料分类概览">
+  {pillars.map((item) => (
+    <article class="brand-cat-card atlas-card">
+      <span class="brand-cat-card__code">{item.code}</span>
+      <h3>{item.title}</h3>
+      <p>{item.desc}</p>
+    </article>
+  ))}
+</section>
+
+<style>
+  .brand-cat-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .brand-cat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .brand-cat-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .brand-cat-card {
+    padding: var(--space-5);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    border-top: 3px solid var(--color-plum-gray);
+    background: var(--color-surface);
+  }
+
+  .brand-cat-card__code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-brand-blue);
+    letter-spacing: 0.04em;
+  }
+
+  .brand-cat-card h3 {
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    line-height: 1.35;
+  }
+
+  .brand-cat-card p {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+</style>

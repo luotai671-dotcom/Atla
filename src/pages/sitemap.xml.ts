@@ -67,7 +67,7 @@ export const GET: APIRoute = async () => {
       loc: buildCanonicalUrl(`/brands/${s.id}/`),
       lastmod: s.lastVerified || today,
       changefreq: 'weekly',
-      priority: s.isFeatured ? '0.9' : '0.8',
+      priority: '0.8',
     })),
     ...guides.map((g) => ({
       loc: buildCanonicalUrl(`/guides/${g.id}/`),
