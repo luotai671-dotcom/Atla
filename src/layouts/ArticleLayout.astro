@@ -3,6 +3,7 @@ import type { SectionThemeKey } from '@utils/theme';
 import { getSectionTheme } from '@utils/theme';
 import type { HeadingItem } from '@utils/toc';
 import type { BreadcrumbItem } from '@components/layout/Breadcrumb.astro';
+import { buildArticleJsonLd } from '@utils/seo';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/layout/Breadcrumb.astro';
 import ArticleTOC from '@components/content/ArticleTOC.astro';
@@ -21,6 +22,7 @@ interface Props {
   breadcrumbs: BreadcrumbItem[];
   backHref: string;
   backLabel: string;
+  schemaType?: 'Article' | 'TechArticle';
 }
 
 const {
@@ -36,12 +38,24 @@ const {
   breadcrumbs,
   backHref,
   backLabel,
+  schemaType = 'Article',
 } = Astro.props;
 
 const meta = getSectionTheme(theme);
+const articleSchema = buildArticleJsonLd({
+  type: schemaType,
+  title,
+  description,
+  publishDate,
+  updatedDate,
+  pathname: Astro.url.pathname,
+  tags,
+});
 ---
 
 <BaseLayout title={title} description={description} ogType="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
   <article class="article-page" data-theme={theme}>
     <header class="article-hero" style={`background: ${meta.tint}; border-bottom: 1px solid var(--color-border);`}>
       <div class="atlas-container">
@@ -72,7 +86,7 @@ const meta = getSectionTheme(theme);
           </div>
           <div class="article-footer-nav">
             <a class="btn btn--outline" href={backHref}>← 返回{backLabel}</a>
-            <a class="btn btn--primary" href="/rankings/">查看机场综合排行榜 →</a>
+            <a class="btn btn--primary" href="/rankings/">查看 23 家机场排行榜 →</a>
           </div>
         </div>
 

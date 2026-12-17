@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve('dist');
+const services = JSON.parse(fs.readFileSync(path.resolve('src/data/services.json'), 'utf8'));
 
 const REQUIRED_ROUTES = [
   '/',
@@ -11,14 +12,10 @@ const REQUIRED_ROUTES = [
   '/one-yuan/',
   '/reviews/',
   '/reviews/shandianshu-review/',
-  '/reviews/xingtu-budget-review/',
+  '/reviews/dalaoyun-review/',
   '/brands/',
-  '/brands/shandianshu/',
-  '/brands/xingtu-cloud/',
-  '/brands/haifeng-edge/',
-  '/brands/qingniao-lite/',
-  '/brands/yiyuan-sample/',
-  '/brands/polar-try/',
+  ...services.map((s) => `/brands/${s.id}/`),
+  ...services.map((s) => `/go/${s.id}/`),
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
   '/tutorials/sing-box-atlas-guide/',
@@ -38,8 +35,9 @@ const REQUIRED_ASSETS = [
   'favicon.svg',
   'logo.svg',
   'robots.txt',
-  'sitemap-index.xml',
-  'sitemap-0.xml',
+  'sitemap.xml',
+  'llms.txt',
+  'llms-full.txt',
   'search-index.json',
   'pagefind/pagefind.js',
   '404.html',
@@ -125,7 +123,6 @@ for (const file of htmlFiles) {
     errors.push(`Suspiciously thin <main> content (${mainTextLen} chars) in ${rel}`);
   }
 
-  // Check for forbidden visible sitemap links
   const anchorRegex = /<a\b[^>]*href="([^"]+)"[^>]*>/gi;
   let m;
   while ((m = anchorRegex.exec(html)) !== null) {

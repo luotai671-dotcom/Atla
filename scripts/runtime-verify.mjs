@@ -16,8 +16,12 @@ const PROBE_URLS = [
   '/one-yuan/',
   '/reviews/',
   '/reviews/shandianshu-review/',
+  '/reviews/dalaoyun-review/',
   '/brands/',
   '/brands/shandianshu/',
+  '/brands/dalaoyun/',
+  '/brands/jilianyun/',
+  '/go/shandianshu/',
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
   '/tech/',
@@ -31,7 +35,9 @@ const PROBE_URLS = [
   '/favicon.svg',
   '/logo.svg',
   '/robots.txt',
-  '/sitemap-index.xml',
+  '/sitemap.xml',
+  '/llms.txt',
+  '/llms-full.txt',
   '/search-index.json',
   '/pagefind/pagefind.js',
 ];
@@ -39,10 +45,10 @@ const PROBE_URLS = [
 const BROWSER_ROUTES = [
   '/',
   '/rankings/',
+  '/brands/',
   '/brands/shandianshu/',
   '/reviews/shandianshu-review/',
-  '/speedlab/',
-  '/free/',
+  '/go/shandianshu/',
 ];
 
 function sleep(ms) {
@@ -93,9 +99,9 @@ class CdpClient {
       const timer = setTimeout(() => {
         if (this.pending.has(id)) {
           this.pending.delete(id);
-          reject(new Error(`CDP timeout on ${method}`));
+          reject(new Error(`CDP timeout on ${method} (${JSON.stringify(params)})`));
         }
-      }, 10000);
+      }, 25000);
       this.pending.set(id, {
         resolve: (v) => { clearTimeout(timer); resolve(v); },
         reject: (e) => { clearTimeout(timer); reject(e); },
@@ -273,11 +279,12 @@ async function run() {
       window.__atlasMega?.closeMega();
       const megaClosed = Boolean(document.getElementById('atlas-mega-layer')?.hidden);
 
-      // C. RankingTable filter tab
-      const budgetTab = document.querySelector('[data-ranking-root="home-ranking"] [data-filter="budget"]');
-      budgetTab?.click();
+      // C. RankingTable filter tab & search
+      const tier36Tab = document.querySelector('[data-ranking-root="home-ranking"] [data-filter="tier36"]');
+      tier36Tab?.click();
       const visibleRows = Array.from(document.querySelectorAll('[data-ranking-root="home-ranking"] tbody tr'))
         .filter(r => !r.hidden).length;
+      document.querySelector('[data-ranking-root="home-ranking"] [data-filter="all"]')?.click();
 
       // D. SearchBox open + query Pagefind/index
       document.querySelector('[data-open-search]')?.click();

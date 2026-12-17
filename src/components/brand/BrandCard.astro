@@ -1,70 +1,100 @@
 ---
-import type { BrandRecord } from '@data/brands';
+import {
+  type ServiceBrand,
+  getBrandThemeByRank,
+  getFilterGroupByRank,
+  getRankingTierLabel,
+  getReviewSlugForBrand,
+} from '@data/brands';
 import { getSectionTheme } from '@utils/theme';
 import Badge from '@components/ui/Badge.astro';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
 
 interface Props {
-  brand: BrandRecord;
+  service: ServiceBrand;
   compact?: boolean;
 }
 
-const { brand, compact = false } = Astro.props;
-const meta = getSectionTheme(brand.theme);
+const { service, compact = false } = Astro.props;
+const theme = getBrandThemeByRank(service.rank);
+const meta = getSectionTheme(theme);
+const tierLabel = getRankingTierLabel(service.rank);
+const reviewSlug = getReviewSlugForBrand(service.id);
+const filterGroup = getFilterGroupByRank(service.rank);
 ---
 
 <article
-  class={`brand-card atlas-card atlas-card--interactive ${brand.featured ? 'brand-card--featured' : ''}`}
+  class={`brand-card atlas-card atlas-card--interactive ${service.isFeatured ? 'brand-card--featured' : ''}`}
   style={`--bc-accent: ${meta.accent}; --bc-tint: ${meta.tint};`}
+  data-brand-card
+  data-brand-name={service.name}
+  data-brand-id={service.id}
+  data-brand-group={filterGroup}
 >
   <div class="brand-card__top">
     <div>
       <div class="brand-card__badges">
-        <Badge theme={brand.theme} variant={brand.featured ? 'yellow' : 'tint'}>{brand.tierLabel}</Badge>
-        <span class="brand-card__rank">#{brand.rank}</span>
+        <Badge theme={theme} variant={service.isFeatured ? 'yellow' : 'tint'}>{tierLabel}</Badge>
+        <span class="brand-card__rank">#{service.rank}</span>
       </div>
       <h3 class="brand-card__title">
-        <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+        <a href={`/brands/${service.id}/`}>{service.name}</a>
       </h3>
-      <p class="brand-card__en">{brand.englishName}</p>
+      <p class="brand-card__en">ID: {service.id} · 提交序 #{service.submittedRank}</p>
     </div>
-    <div class="brand-card__score" aria-label={`综合评分 ${brand.score} 分`}>
-      <strong>{brand.score.toFixed(1)}</strong>
-      <span>/ 10</span>
+
+    <div class="brand-card__right">
+      <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} />
     </div>
   </div>
 
-  <p class="brand-card__tagline">{brand.tagline}</p>
-  {!compact && <p class="brand-card__summary">{brand.summary}</p>}
+  <p class="brand-card__summary">
+    {service.description ?? '已建立固定排位与标准图鉴档案；原始价格、线路、协议及推广链接待源数据导入后同步更新。'}
+  </p>
 
-  <dl class="brand-card__specs">
-    <div>
-      <dt>线路架构</dt>
-      <dd>{brand.routeType}</dd>
-    </div>
-    <div>
-      <dt>起步参考</dt>
-      <dd>{brand.startingPriceCny === 0 ? '免费体验' : `¥${brand.startingPriceCny}/月起`}</dd>
-    </div>
-    <div>
-      <dt>香港延迟 / 峰值</dt>
-      <dd>{brand.avgLatencyHkMs}ms · {brand.peakThroughputMbps} Mbps</dd>
-    </div>
-    <div>
-      <dt>晚高峰可用率</dt>
-      <dd>{brand.stabilityRate}</dd>
-    </div>
-  </dl>
+  {!compact && (
+    <dl class="brand-card__specs">
+      <div>
+        <dt>线路类型</dt>
+        <dd>{service.lineType ?? '待导入'}</dd>
+      </div>
+      <div>
+        <dt>传输协议</dt>
+        <dd>{service.protocol ?? '待导入'}</dd>
+      </div>
+      <div>
+        <dt>优惠码</dt>
+        <dd><CouponCopy coupon={service.coupon} brandName={service.name} /></dd>
+      </div>
+      <div>
+        <dt>档案状态</dt>
+        <dd>{service.status === 'pending_source_data' ? '待导入原始资料' : '已核验'}</dd>
+      </div>
+    </dl>
+  )}
 
-  <div class="brand-card__protocols">
-    {brand.protocols.map((proto) => (
-      <span class="brand-card__proto">{proto}</span>
+  <div class="brand-card__tags">
+    {service.tags.slice(0, 3).map((tag) => (
+      <span class="brand-card__tag">{tag}</span>
     ))}
   </div>
 
   <div class="brand-card__actions">
-    <a class="btn btn--primary brand-card__btn" href={`/brands/${brand.slug}/`}>查看品牌档案</a>
-    {brand.reviewSlug && (
-      <a class="btn btn--outline brand-card__btn" href={`/reviews/${brand.reviewSlug}/`}>深度评测</a>
+    <a class="btn btn--primary brand-card__btn" href={`/brands/${service.id}/`}>品牌档案</a>
+    {service.homepage ? (
+      <a
+        class="btn btn--yellow brand-card__btn"
+        href={`/go/${service.id}/`}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+      >
+        推广访问 ↗
+      </a>
+    ) : reviewSlug ? (
+      <a class="btn btn--outline brand-card__btn" href={`/reviews/${reviewSlug}/`}>研究框架</a>
+    ) : (
+      <a class="btn btn--outline brand-card__btn" href={`/go/${service.id}/`}>跳转页状态</a>
     )}
   </div>
 </article>
@@ -79,8 +109,9 @@ const meta = getSectionTheme(brand.theme);
   }
 
   .brand-card--featured {
-    background: linear-gradient(180deg, #F5F9FF 0%, #FFFFFF 48%);
-    border-color: color-mix(in srgb, var(--color-brand-blue) 35%, var(--color-border));
+    background: linear-gradient(180deg, #F3F8FF 0%, #FFFFFF 55%);
+    border-color: color-mix(in srgb, var(--color-brand-blue) 42%, var(--color-border));
+    box-shadow: var(--shadow-sm);
   }
 
   .brand-card__top {
@@ -100,8 +131,8 @@ const meta = getSectionTheme(brand.theme);
   .brand-card__rank {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--color-text-secondary);
+    font-weight: 800;
+    color: var(--color-deep-sea);
   }
 
   .brand-card__title {
@@ -116,37 +147,10 @@ const meta = getSectionTheme(brand.theme);
   }
 
   .brand-card__en {
-    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
     color: var(--color-text-secondary);
-    font-weight: 600;
     margin-top: 2px;
-  }
-
-  .brand-card__score {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 2px;
-    padding: 6px 10px;
-    border-radius: var(--radius-sm);
-    background: var(--bc-tint);
-    color: var(--color-deep-sea);
-    flex-shrink: 0;
-  }
-
-  .brand-card__score strong {
-    font-size: var(--text-xl);
-    font-weight: 800;
-  }
-
-  .brand-card__score span {
-    font-size: var(--text-xs);
-    color: var(--color-text-secondary);
-  }
-
-  .brand-card__tagline {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--color-text-primary);
   }
 
   .brand-card__summary {
@@ -172,20 +176,19 @@ const meta = getSectionTheme(brand.theme);
   }
 
   .brand-card__specs dd {
-    margin: 2px 0 0;
+    margin: 3px 0 0;
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--color-text-primary);
   }
 
-  .brand-card__protocols {
+  .brand-card__tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
 
-  .brand-card__proto {
-    font-family: var(--font-mono);
+  .brand-card__tag {
     font-size: 0.72rem;
     padding: 2px 8px;
     border-radius: var(--radius-xs);

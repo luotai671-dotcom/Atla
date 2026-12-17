@@ -2,9 +2,10 @@
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import { getBrandsByTier } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 
-const oneYuanBrands = getBrandsByTier('one-yuan');
+const services = getOrderedServices();
+const oneYuanServices = services.filter((s) => s.priceStart !== null && s.priceStart > 0 && s.priceStart <= 2);
 ---
 
 <CategoryLayout
@@ -14,28 +15,30 @@ const oneYuanBrands = getBrandsByTier('one-yuan');
   eyebrow="一元机场 · 活力橙系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '一元机场' }]}
   stats={[
-    { label: '典型定价', value: '¥1 / 月' },
-    { label: '核心定位', value: '试错 / 应急备用' },
+    { label: '典型定位', value: '试错 / 应急备用' },
+    { label: '已匹配一元样本', value: `${oneYuanServices.length} 家` },
     { label: '典型并发', value: '1–2 台设备' },
     { label: '风险等级', value: '中高拥塞波动' },
   ]}
 >
-  <div class="grid-2" style="margin-bottom: var(--space-8);">
-    {oneYuanBrands.map((brand) => (
-      <BrandCard brand={brand} />
-    ))}
+  {oneYuanServices.length > 0 && (
+    <div class="grid-3" style="margin-bottom: var(--space-8);">
+      {oneYuanServices.map((service) => (
+        <BrandCard service={service} />
+      ))}
+    </div>
+  )}
 
-    <article class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-orange);">
-      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">为什么一元机场不能当做唯一主力？</h2>
-      <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
-        跨境专线与 BGP 带宽存在硬性采购成本。一元档位通常采用高共享公网直连或限制峰值速率来平衡开销，适合作为备用通道或新手规则演练，不适合高强度远程开发与 4K 高码率直播。
-      </p>
-      <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
-        <a class="btn btn--primary" href="/brands/shandianshu/">对比主力专线：闪电鼠 →</a>
-        <a class="btn btn--outline" href="/budget/">查看 10 元档便宜机场</a>
-      </div>
-    </article>
-  </div>
+  <article class="atlas-card" style="padding: var(--space-6); margin-bottom: var(--space-8); border-top: 4px solid var(--color-orange);">
+    <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">为什么一元机场不能当做唯一主力？</h2>
+    <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
+      跨境专线与 BGP 带宽存在硬性采购成本。一元档位通常采用高共享公网直连或限制峰值速率来平衡开销，适合作为备用通道或新手规则演练，不适合高强度远程开发与 4K 高码率直播。
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+      <a class="btn btn--primary" href="/brands/shandianshu/">查看固定榜首主推：闪电鼠 →</a>
+      <a class="btn btn--outline" href="/rankings/">查看 23 家完整榜单</a>
+    </div>
+  </article>
 
   <RiskCallout
     title="一元机场必须避开的四大坑"

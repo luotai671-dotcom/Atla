@@ -3,40 +3,54 @@ import CategoryLayout from '@layouts/CategoryLayout.astro';
 import RankingTable from '@components/brand/RankingTable.astro';
 import StatCard from '@components/ui/StatCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import { BRANDS } from '@data/brands';
+import { getOrderedServices, RANKING_MANIFEST } from '@data/brands';
 import { FAQ_ITEMS } from '@data/faq';
+import { buildItemListJsonLd } from '@utils/seo';
+
+const services = getOrderedServices();
+const itemListSchema = buildItemListJsonLd({
+  name: '机场 Atlas 23 家固定综合排行榜',
+  pathname: '/rankings/',
+  items: services.map((s) => ({
+    name: `#${s.rank} ${s.name}`,
+    url: `/brands/${s.id}/`,
+    position: s.rank,
+  })),
+});
 ---
 
 <CategoryLayout
-  title="机场排行榜 — 综合实力、专线稳定与性价比榜单"
-  description="基于三网晚高峰探针采样与五维评分模型整理的机场综合排行榜，支持按主力专线、便宜高性价比与免费/一元试错维度筛选。"
+  title="机场排行榜 — 23 家品牌固定排序与席位榜单"
+  description="严格按第二阶段固定随机种子锁定的 23 家机场品牌排行榜：#1 闪电鼠（主推）、#2 大佬云、#3–#6 四强定序、#7 极连云、#8–#23 十六家定序。"
   theme="rankings"
   eyebrow="排行榜 · 蓝色系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]}
   stats={[
-    { label: '收录评测样本', value: `${BRANDS.length} 家` },
-    { label: '综合榜首', value: '闪电鼠 9.4 分' },
-    { label: '采样窗口', value: '20:00–23:00' },
-    { label: '评分维度', value: '5 项加权' },
+    { label: '固定收录品牌', value: `${services.length} 家` },
+    { label: '年度主推 #1', value: '闪电鼠' },
+    { label: '固定席位 #2 / #7', value: '大佬云 / 极连云' },
+    { label: '排序版本锁定', value: RANKING_MANIFEST.shuffleVersion },
   ]}
   faqItems={FAQ_ITEMS.slice(0, 3)}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+
   <div class="grid-4" style="margin-bottom: var(--space-8);">
-    <StatCard label="主力专线优选" value="闪电鼠" detail="IEPL 双线入口 · 29ms 均延" theme="rankings" />
-    <StatCard label="技术开发优选" value="海风边缘" detail="IPLC + Anycast · 8.9 分" theme="tech" />
-    <StatCard label="便宜月付优选" value="星途云" detail="¥12/月 · 1x 标准倍率" theme="budget" />
-    <StatCard label="低门槛试错样本" value="微光一元站" detail="¥1/月备用观察" theme="oneyuan" />
+    <StatCard label="固定第 1 名（主推）" value="闪电鼠" detail="年度主推席位 · #1" theme="brands" />
+    <StatCard label="固定第 2 名" value="大佬云" detail="头部固定榜眼 · #2" theme="rankings" />
+    <StatCard label="第 3–6 名固定池" value="4 家定序" detail="神行加速 / 榴莲云 / 环球梯 / 云界线" theme="reviews" />
+    <StatCard label="固定第 7 名" value="极连云" detail="第 7 固定席位 · #7" theme="tech" />
   </div>
 
-  <RankingTable brands={BRANDS} idPrefix="rankings-hub" />
+  <RankingTable services={services} idPrefix="rankings-hub" />
 
   <div style="margin-top: var(--space-8);">
     <RiskCallout
-      title="阅读排行榜时请勿忽略的三个前提"
+      title="固定排名与原始资料状态说明"
       points={[
-        '榜单排名服务于不同预算层级：日常高频办公建议看主力专线榜，临时轻度查询再考虑一元或免费样本。',
-        '所有价格与带宽参数均可能随运营商成本波动，订阅前请在品牌档案页核对最新限制条款。',
-        '切勿因为单一高分截图一次性锁定多年付大额套餐，优先从月付或季付开始验证本地宽带兼容性。',
+        `排序由随机种子 ${RANKING_MANIFEST.seed} 一次性生成并锁定于 rankings.json，构建与刷新均不重新随机。`,
+        '所有品牌当前仅展示真实已导入字段；推广链接、邀请码与价格未导入前保留 null，绝不编造虚构数据。',
+        '所有外部推广跳转均标注 rel="nofollow sponsored noopener noreferrer"，明确声明非品牌官方。',
       ]}
     />
   </div>

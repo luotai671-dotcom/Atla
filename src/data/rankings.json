@@ -1,0 +1,199 @@
+{
+  "shuffleVersion": "stage02-v1",
+  "seed": "jichang-atlas-stage02-seed-20261217",
+  "locked": true,
+  "generatedAt": "2026-12-17T23:32:00+08:00",
+  "rules": {
+    "rank1": "shandianshu (fixed)",
+    "rank2": "dalaoyun (fixed)",
+    "rank3to6": "shuffled once from [liulianyun, shenxingjiasu, yunjiexian, huanqiuti]",
+    "rank7": "jilianyun (fixed)",
+    "rank8to23": "shuffled once from remaining 16 brands"
+  },
+  "items": [
+    {
+      "rank": 1,
+      "id": "shandianshu",
+      "name": "闪电鼠",
+      "submittedRank": 1,
+      "isFeatured": true,
+      "pool": "fixed_1"
+    },
+    {
+      "rank": 2,
+      "id": "dalaoyun",
+      "name": "大佬云",
+      "submittedRank": 2,
+      "isFeatured": false,
+      "pool": "fixed_2"
+    },
+    {
+      "rank": 3,
+      "id": "shenxingjiasu",
+      "name": "神行加速",
+      "submittedRank": 4,
+      "isFeatured": false,
+      "pool": "tier_3_6"
+    },
+    {
+      "rank": 4,
+      "id": "liulianyun",
+      "name": "榴莲云",
+      "submittedRank": 3,
+      "isFeatured": false,
+      "pool": "tier_3_6"
+    },
+    {
+      "rank": 5,
+      "id": "huanqiuti",
+      "name": "环球梯",
+      "submittedRank": 6,
+      "isFeatured": false,
+      "pool": "tier_3_6"
+    },
+    {
+      "rank": 6,
+      "id": "yunjiexian",
+      "name": "云界线",
+      "submittedRank": 5,
+      "isFeatured": false,
+      "pool": "tier_3_6"
+    },
+    {
+      "rank": 7,
+      "id": "jilianyun",
+      "name": "极连云",
+      "submittedRank": 7,
+      "isFeatured": false,
+      "pool": "fixed_7"
+    },
+    {
+      "rank": 8,
+      "id": "yinxingren",
+      "name": "隐形人",
+      "submittedRank": 10,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 9,
+      "id": "xingdaomeng",
+      "name": "星岛梦",
+      "submittedRank": 23,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 10,
+      "id": "kunpengjiasu",
+      "name": "鲲鹏加速",
+      "submittedRank": 22,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 11,
+      "id": "ermaoyun",
+      "name": "二猫云",
+      "submittedRank": 12,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 12,
+      "id": "shanyue",
+      "name": "闪跃",
+      "submittedRank": 13,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 13,
+      "id": "guangnianti",
+      "name": "光年梯",
+      "submittedRank": 9,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 14,
+      "id": "bianyuanjiedian",
+      "name": "边缘节点",
+      "submittedRank": 18,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 15,
+      "id": "muguangjiasu",
+      "name": "暮光加速",
+      "submittedRank": 16,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 16,
+      "id": "tiziyun",
+      "name": "梯子云",
+      "submittedRank": 15,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 17,
+      "id": "shunyun",
+      "name": "瞬云",
+      "submittedRank": 20,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 18,
+      "id": "langwang",
+      "name": "浪网",
+      "submittedRank": 17,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 19,
+      "id": "yuntu",
+      "name": "云图",
+      "submittedRank": 21,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 20,
+      "id": "lingdongyun",
+      "name": "灵动云",
+      "submittedRank": 14,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 21,
+      "id": "guangsuyun",
+      "name": "光速云",
+      "submittedRank": 8,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 22,
+      "id": "sujie",
+      "name": "速界",
+      "submittedRank": 19,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    },
+    {
+      "rank": 23,
+      "id": "feiv",
+      "name": "飞V",
+      "submittedRank": 11,
+      "isFeatured": false,
+      "pool": "tier_8_23"
+    }
+  ]
+}

@@ -3,27 +3,47 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/layout/Breadcrumb.astro';
 import Badge from '@components/ui/Badge.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import { BRANDS, type BrandRecord } from '@data/brands';
+import BrandSpecsTable from '@components/brand/BrandSpecsTable.astro';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
+import {
+  getOrderedServices,
+  getBrandThemeByRank,
+  getRankingTierLabel,
+  getReviewSlugForBrand,
+  type ServiceBrand,
+} from '@data/brands';
 import { getSectionTheme } from '@utils/theme';
 
 export function getStaticPaths() {
-  return BRANDS.map((brand) => ({
-    params: { slug: brand.slug },
-    props: { brand },
+  const ordered = getOrderedServices();
+  return ordered.map((service, index) => ({
+    params: { slug: service.id },
+    props: {
+      service,
+      prevBrand: index > 0 ? ordered[index - 1] : null,
+      nextBrand: index < ordered.length - 1 ? ordered[index + 1] : null,
+    },
   }));
 }
 
 interface Props {
-  brand: BrandRecord;
+  service: ServiceBrand;
+  prevBrand: ServiceBrand | null;
+  nextBrand: ServiceBrand | null;
 }
 
-const { brand } = Astro.props;
-const meta = getSectionTheme(brand.theme);
+const { service, prevBrand, nextBrand } = Astro.props;
+const theme = getBrandThemeByRank(service.rank);
+const meta = getSectionTheme(theme);
+const tierLabel = getRankingTierLabel(service.rank);
+const reviewSlug = getReviewSlugForBrand(service.id);
 ---
 
 <BaseLayout
-  title={`${brand.name}（${brand.englishName}）品牌档案与参数解析`}
-  description={`${brand.name} 完整图鉴档案：${brand.routeType}，香港均延 ${brand.avgLatencyHkMs}ms，实验室峰值 ${brand.peakThroughputMbps} Mbps，附实测优势与风险提示。`}
+  title={`${service.name}（排名 #${service.rank}）品牌档案、价格与推广信息`}
+  description={`机场 Atlas 独立品牌档案：${service.name}（ID: ${service.id}），固定排名 #${service.rank}（${tierLabel}），展示参数表、优惠码与商业披露信息。`}
 >
   <section class="brand-hero" style={`background: ${meta.gradient};`}>
     <div class="atlas-container">
@@ -31,7 +51,7 @@ const meta = getSectionTheme(brand.theme);
         items={[
           { label: '首页', href: '/' },
           { label: '品牌数据库', href: '/brands/' },
-          { label: brand.name },
+          { label: `#${service.rank} ${service.name}` },
         ]}
         onDark={true}
       />
@@ -39,92 +59,84 @@ const meta = getSectionTheme(brand.theme);
       <div class="brand-hero__grid">
         <div>
           <div class="brand-hero__badges">
-            <Badge theme={brand.theme} variant="yellow" size="md">{brand.tierLabel}</Badge>
-            <span class="brand-hero__rank">图鉴综合排名 #{brand.rank}</span>
+            <Badge theme={theme} variant="yellow" size="md">{tierLabel}</Badge>
+            <span class="brand-hero__rank">固定排名 #{service.rank} · 提交序号 #{service.submittedRank}</span>
           </div>
-          <h1 class="brand-hero__title">{brand.name}（{brand.englishName}）</h1>
-          <p class="brand-hero__tagline">{brand.tagline}</p>
-          <p class="brand-hero__summary">{brand.summary}</p>
+          <h1 class="brand-hero__title">{service.name}</h1>
+          <p class="brand-hero__summary">
+            {service.description ?? `已列入机场 Atlas 第二阶段 23 家固定排名档案库（ID：${service.id}）。为确保数据真实可核验，原始价格、线路架构、协议栈与推广 URL 将在源数据表补全后自动同步展示，不编造任何未提供参数。`}
+          </p>
+
+          <div class="brand-hero__meta-pills">
+            <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />
+            <CouponCopy coupon={service.coupon} brandName={service.name} />
+          </div>
+
           <div class="brand-hero__actions">
-            {brand.reviewSlug && (
-              <a class="btn btn--yellow" href={`/reviews/${brand.reviewSlug}/`}>阅读 {brand.name} 深度评测 →</a>
+            <AffiliateLinkButton service={service} useGoRoute={true} />
+            {reviewSlug && (
+              <a class="btn btn--ghost-light" href={`/reviews/${reviewSlug}/`}>查看 {service.name} 评测档案</a>
             )}
-            <a class="btn btn--ghost-light" href="/compare/">对比其他机场品牌</a>
+            <a class="btn btn--ghost-light" href="/rankings/">返回 23 家固定排行榜</a>
           </div>
         </div>
 
-        <div class="brand-score-box">
-          <span class="brand-score-box__label">ATLAS 综合评分</span>
-          <strong class="brand-score-box__num">{brand.score.toFixed(1)}</strong>
-          <span class="brand-score-box__sub">满分 10.0 · 晚高峰可用率 {brand.stabilityRate}</span>
+        <div class="brand-rank-card">
+          <span class="brand-rank-card__label">ATLAS 锁定排位</span>
+          <strong class="brand-rank-card__num">#{service.rank}</strong>
+          <span class="brand-rank-card__sub">
+            {service.isFeatured ? '年度主推品牌（Featured）' : '固定排序序列成员'}
+          </span>
         </div>
       </div>
     </div>
   </section>
 
   <div class="atlas-container atlas-section">
-    <div class="brand-specs-card atlas-card">
-      <h2 class="brand-section-title">核心网络参数档案</h2>
-      <dl class="brand-specs-grid">
-        <div>
-          <dt>传输线路架构</dt>
-          <dd>{brand.routeType}</dd>
-        </div>
-        <div>
-          <dt>国内接入入口</dt>
-          <dd>{brand.entryRegions.join(' / ')}</dd>
-        </div>
-        <div>
-          <dt>主要落地节点区</dt>
-          <dd>{brand.nodeRegions.join(' · ')}</dd>
-        </div>
-        <div>
-          <dt>月付参考起步价</dt>
-          <dd>{brand.startingPriceCny === 0 ? '免费体验额度' : `¥${brand.startingPriceCny} / 月起`}</dd>
-        </div>
-        <div>
-          <dt>计费周期与流量配额</dt>
-          <dd>{brand.billingModel}（{brand.trafficQuota}）</dd>
-        </div>
-        <div>
-          <dt>设备并发上限</dt>
-          <dd>{brand.maxDevices}</dd>
-        </div>
-        <div>
-          <dt>香港均延 / 峰值吞吐</dt>
-          <dd>{brand.avgLatencyHkMs} ms · {brand.peakThroughputMbps} Mbps</dd>
-        </div>
-        <div>
-          <dt>流媒体与 AI 支持</dt>
-          <dd>{brand.streamingUnlock} / {brand.aiUnlock}</dd>
-        </div>
-      </dl>
-
-      <div class="brand-protos">
-        <span>支持协议栈：</span>
-        {brand.protocols.map((p) => (
-          <code>{p}</code>
-        ))}
-      </div>
+    <div class="brand-section">
+      <h2 class="brand-section-title">统一结构化参数表（源自 services.json）</h2>
+      <BrandSpecsTable service={service} />
     </div>
 
     <div class="grid-2" style="margin-top: var(--space-6);">
-      <section class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-teal);">
-        <h2 class="brand-section-title">实测亮点与适用场景</h2>
-        <ul class="brand-bullet-list">
-          {brand.highlights.map((item) => (
-            <li>✓ {item}</li>
-          ))}
-        </ul>
+      <section class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-brand-blue);">
+        <h2 class="brand-section-title">商业披露与非官方声明</h2>
+        <p class="brand-disclosure-text">{service.affiliateDisclosure}</p>
+        <div style="margin-top: var(--space-4);">
+          <AffiliateLinkButton service={service} useGoRoute={true} showDisclosure={false} />
+        </div>
       </section>
 
       <RiskCallout
-        title={`${brand.name} 选购注意事项`}
-        points={brand.cautions}
-        linkHref="/rankings/"
-        linkLabel="返回机场综合排行榜对比"
+        title={`${service.name} 数据状态与使用提醒`}
+        points={[
+          service.status === 'pending_source_data'
+            ? '当前原始推广 URL、优惠码、起步价与线路字段为 null，等待原始资料表导入。'
+            : '已导入原始资料并绑定官方披露标签，购买前仍请核对最新套餐规则。',
+          '建议优先选择月付周期验证本地宽带兼容性，避免盲目锁定超长周期。',
+        ]}
+        linkHref="/compare/"
+        linkLabel="前往 23 家品牌对比矩阵"
       />
     </div>
+
+    <nav class="brand-pager" aria-label="相邻排名品牌切换">
+      {prevBrand ? (
+        <a class="atlas-card atlas-card--interactive brand-pager__link" href={`/brands/${prevBrand.id}/`}>
+          <span>← 上一名（#{prevBrand.rank}）</span>
+          <strong>{prevBrand.name}</strong>
+        </a>
+      ) : (
+        <div></div>
+      )}
+
+      {nextBrand && (
+        <a class="atlas-card atlas-card--interactive brand-pager__link brand-pager__link--next" href={`/brands/${nextBrand.id}/`}>
+          <span>下一名（#{nextBrand.rank}） →</span>
+          <strong>{nextBrand.name}</strong>
+        </a>
+      )}
+    </nav>
   </div>
 </BaseLayout>
 
@@ -144,12 +156,13 @@ const meta = getSectionTheme(brand.theme);
 
   @media (min-width: 900px) {
     .brand-hero__grid {
-      grid-template-columns: 1.5fr 0.7fr;
+      grid-template-columns: 1.55fr 0.65fr;
     }
   }
 
   .brand-hero__badges {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
   }
@@ -157,39 +170,41 @@ const meta = getSectionTheme(brand.theme);
   .brand-hero__rank {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
   }
 
   .brand-hero__title {
     margin-top: var(--space-3);
-    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
     font-weight: 800;
-  }
-
-  .brand-hero__tagline {
-    margin-top: var(--space-2);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--color-yellow);
   }
 
   .brand-hero__summary {
     margin-top: var(--space-3);
     font-size: var(--text-base);
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.9);
     line-height: var(--leading-relaxed);
+  }
+
+  .brand-hero__meta-pills {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
 
   .brand-hero__actions {
     margin-top: var(--space-5);
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
   }
 
-  .brand-score-box {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+  .brand-rank-card {
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
     text-align: center;
@@ -197,26 +212,23 @@ const meta = getSectionTheme(brand.theme);
     gap: 6px;
   }
 
-  .brand-score-box__label {
+  .brand-rank-card__label {
     font-size: var(--text-xs);
     font-weight: 800;
     letter-spacing: 0.08em;
     color: var(--color-yellow);
   }
 
-  .brand-score-box__num {
-    font-size: 3rem;
+  .brand-rank-card__num {
+    font-family: var(--font-mono);
+    font-size: 3.1rem;
     font-weight: 800;
     line-height: 1;
   }
 
-  .brand-score-box__sub {
+  .brand-rank-card__sub {
     font-size: var(--text-xs);
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .brand-specs-card {
-    padding: var(--space-6);
+    color: rgba(255, 255, 255, 0.86);
   }
 
   .brand-section-title {
@@ -226,62 +238,43 @@ const meta = getSectionTheme(brand.theme);
     margin-bottom: var(--space-4);
   }
 
-  .brand-specs-grid {
+  .brand-disclosure-text {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .brand-pager {
+    margin-top: var(--space-8);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    margin: 0;
   }
 
-  @media (min-width: 768px) {
-    .brand-specs-grid {
+  @media (min-width: 640px) {
+    .brand-pager {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .brand-specs-grid div {
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
+  .brand-pager__link {
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .brand-specs-grid dt {
+  .brand-pager__link--next {
+    text-align: right;
+  }
+
+  .brand-pager__link span {
     font-size: var(--text-xs);
     color: var(--color-text-secondary);
   }
 
-  .brand-specs-grid dd {
-    margin: 4px 0 0;
-    font-size: var(--text-sm);
-    font-weight: 700;
+  .brand-pager__link strong {
+    font-size: var(--text-lg);
     color: var(--color-deep-sea);
-  }
-
-  .brand-protos {
-    margin-top: var(--space-5);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--color-deep-sea);
-  }
-
-  .brand-protos code {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    padding: 4px 10px;
-    border-radius: var(--radius-xs);
-    background: var(--color-tint-blue);
-    border: 1px solid var(--color-border);
-  }
-
-  .brand-bullet-list {
-    display: grid;
-    gap: 10px;
-    font-size: var(--text-sm);
-    color: var(--color-text-primary);
   }
 </style>

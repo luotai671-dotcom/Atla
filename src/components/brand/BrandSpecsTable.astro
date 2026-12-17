@@ -1,0 +1,118 @@
+---
+import type { ServiceBrand } from '@data/brands';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+
+interface Props {
+  service: ServiceBrand;
+}
+
+const { service } = Astro.props;
+const pendingLabel = '待原始资料导入（null）';
+---
+
+<div class="specs-table-wrap table-scroll">
+  <table class="specs-table">
+    <tbody>
+      <tr>
+        <th>品牌 ID / 名称</th>
+        <td><code>{service.id}</code> · <strong>{service.name}</strong></td>
+      </tr>
+      <tr>
+        <th>固定排名 / 原始序号</th>
+        <td>
+          <strong>#{service.rank}</strong>
+          <span class="specs-sub">（提交序号 submittedRank: #{service.submittedRank}）</span>
+        </td>
+      </tr>
+      <tr>
+        <th>起步价格与计费周期</th>
+        <td>
+          <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />
+        </td>
+      </tr>
+      <tr>
+        <th>可用优惠码</th>
+        <td>
+          <CouponCopy coupon={service.coupon} brandName={service.name} />
+        </td>
+      </tr>
+      <tr>
+        <th>线路架构类型</th>
+        <td>{service.lineType ?? pendingLabel}</td>
+      </tr>
+      <tr>
+        <th>支持传输协议</th>
+        <td>{service.protocol ?? pendingLabel}</td>
+      </tr>
+      <tr>
+        <th>原始推广 URL</th>
+        <td>
+          {service.homepage ? (
+            <a href={service.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer">
+              {service.homepage}
+            </a>
+          ) : (
+            <span class="specs-muted">{pendingLabel}</span>
+          )}
+        </td>
+      </tr>
+      <tr>
+        <th>记录状态与数据来源</th>
+        <td>
+          <code>{service.status}</code> · <span>{service.dataSource}</span>
+        </td>
+      </tr>
+      <tr>
+        <th>最近核验日期</th>
+        <td>{service.lastVerified ?? '尚未核验（待导入原始数据）'}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .specs-table th {
+    width: 190px;
+    padding: 12px 16px;
+    text-align: left;
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    font-weight: 700;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+
+  .specs-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+  }
+
+  .specs-table tr:last-child th,
+  .specs-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .specs-table code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--color-tint-blue);
+    color: var(--color-deep-sea);
+  }
+
+  .specs-sub,
+  .specs-muted {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+</style>

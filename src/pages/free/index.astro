@@ -2,42 +2,47 @@
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import { getBrandsByTier } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 
-const freeBrands = getBrandsByTier('free');
+const services = getOrderedServices();
+const freeServices = services.filter((s) => s.priceStart === 0);
 ---
 
 <CategoryLayout
-  title="免费机场专题 — 体验额度、带宽限制与安全边界"
-  description="梳理真实提供免费体验流量或签到额度的机场样本，清晰说明限速、流媒体限制与隐私防护底线。"
+  title="免费机场专题 — 体验额度、限制与安全边界"
+  description="梳理免费体验流量的核验标准、限速特征与隐私安全边界；当原始品牌数据导入免费样本时将自动同步展示。"
   theme="free"
   eyebrow="免费机场 · 青绿色系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '免费机场' }]}
   stats={[
     { label: '适用场景', value: '客户端验通' },
-    { label: '典型月流量', value: '5–15 GB' },
+    { label: '已匹配免费样本', value: `${freeServices.length} 家` },
     { label: '流媒体解锁', value: '通常不支持' },
     { label: '安全等级', value: '仅限公开浏览' },
   ]}
 >
-  <div class="grid-2" style="margin-bottom: var(--space-8);">
-    {freeBrands.map((brand) => (
-      <BrandCard brand={brand} />
-    ))}
-
-    <article class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--cat-free-accent);">
-      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">免费机场正确使用清单</h2>
+  {freeServices.length > 0 ? (
+    <div class="grid-3" style="margin-bottom: var(--space-8);">
+      {freeServices.map((service) => (
+        <BrandCard service={service} />
+      ))}
+    </div>
+  ) : (
+    <article class="atlas-card" style="padding: var(--space-6); margin-bottom: var(--space-8); border-top: 4px solid var(--cat-free-accent);">
+      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">免费机场正确使用清单与数据状态</h2>
+      <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
+        当前 23 家收录品牌的价格字段为待导入状态（<code>priceStart: null</code>），本站坚持不编造任何虚假免费套餐。待用户原始品牌数据表导入后，所有 `priceStart === 0` 的品牌将自动归入本专题展示。
+      </p>
       <ul style="display: grid; gap: 10px; padding-left: var(--space-4); list-style: disc; font-size: var(--text-sm); color: var(--color-text-secondary);">
-        <li>用于测试 Clash Verge Rev、Sing-box 等新装客户端订阅解析是否正常。</li>
-        <li>用于临时检索开源文档、学术摘要等公开非敏感信息。</li>
-        <li>若需稳定观看 4K 流媒体或长期访问 AI 服务，请转至便宜月付或主力专线栏目。</li>
+        <li>仅用于测试 Clash Verge Rev、Sing-box 等客户端订阅解析是否正常。</li>
+        <li>仅用于公开技术文档检索，切勿用于敏感账号登录或金融传输。</li>
       </ul>
       <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
-        <a class="btn btn--primary" href="/budget/">对比便宜机场专题 →</a>
+        <a class="btn btn--primary" href="/brands/">浏览 23 家品牌数据库 →</a>
         <a class="btn btn--outline" href="/tutorials/clash-verge-quickstart/">学习客户端导入</a>
       </div>
     </article>
-  </div>
+  )}
 
   <RiskCallout
     title="免费节点高发风险提示"

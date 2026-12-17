@@ -10,11 +10,15 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "verify": "node scripts/verify-site.mjs",
-    "verify:runtime": "node scripts/runtime-verify.mjs"
+    "verify:runtime": "node scripts/runtime-verify.mjs",
+    "validate:brands": "node scripts/validate-brands.ts",
+    "validate:ranking": "node scripts/validate-ranking.ts",
+    "validate:links": "node scripts/validate-links.ts",
+    "validate:sitemap": "node scripts/validate-sitemap.ts",
+    "validate:seo": "node scripts/validate-seo.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.0",
-    "@astrojs/sitemap": "^3.3.0",
     "astro": "^5.5.0"
   },
   "devDependencies": {

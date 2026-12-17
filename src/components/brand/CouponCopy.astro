@@ -1,0 +1,92 @@
+---
+interface Props {
+  coupon: string | null;
+  brandName: string;
+}
+
+const { coupon, brandName } = Astro.props;
+---
+
+{coupon ? (
+  <div class="coupon-box">
+    <code class="coupon-box__code" data-coupon-code>{coupon}</code>
+    <button
+      type="button"
+      class="coupon-box__btn"
+      data-copy-coupon={coupon}
+      aria-label={`复制 ${brandName} 优惠码 ${coupon}`}
+    >
+      复制优惠码
+    </button>
+  </div>
+) : (
+  <span class="coupon-empty" title={`${brandName} 优惠码待原始资料导入`}>
+    优惠码：暂无 / 待导入
+  </span>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyCoupon || '';
+      if (!code) return;
+      const original = btn.textContent || '复制优惠码';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('is-copied');
+      } catch {
+        btn.textContent = code;
+      }
+      window.setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .coupon-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px 3px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--color-tint-yellow);
+    border: 1px dashed var(--color-orange);
+  }
+
+  .coupon-box__code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .coupon-box__btn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--color-deep-sea);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    transition: background-color 0.15s ease;
+  }
+
+  .coupon-box__btn:hover,
+  .coupon-box__btn.is-copied {
+    background: var(--color-teal);
+  }
+
+  .coupon-empty {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+</style>

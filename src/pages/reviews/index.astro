@@ -7,16 +7,16 @@ const reviews = await getCollection('reviews');
 ---
 
 <CategoryLayout
-  title="机场深度评测中心 — 五维评分、晚高峰速率与流媒体实测"
-  description="汇总机场 Atlas 独立撰写的深度实测报告，每一篇均包含五维加权评分卡、优缺点清单与三网采样数据。"
+  title="机场深度评测中心 — 五维核验框架与独立研究档案"
+  description="汇总机场 Atlas 针对头部品牌的独立评测研究档案，严格遵循不虚构评分与未实测数据的编辑规范。"
   theme="reviews"
   eyebrow="深度评测 · 紫色系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场评测' }]}
   stats={[
-    { label: '已发布深度报告', value: `${reviews.length} 篇` },
-    { label: '评分体系', value: '5 维 10 分制' },
-    { label: '测试重点', value: '晚高峰稳定性' },
-    { label: '独立性原则', value: '如实列出短板' },
+    { label: '已建立评测档案', value: `${reviews.length} 篇` },
+    { label: '评测原则', value: '不虚构评分' },
+    { label: '头部重点', value: '#1 闪电鼠 / #2 大佬云' },
+    { label: '核验口径', value: '晚高峰稳定性' },
   ]}
 >
   <div class="grid-2">
@@ -26,8 +26,8 @@ const reviews = await getCollection('reviews');
         description={review.data.description}
         href={`/reviews/${review.id}/`}
         theme="reviews"
-        badgeText={`综合 ${review.data.overallScore.toFixed(1)} 分`}
-        metaText={`复核 ${review.data.updatedDate}`}
+        badgeText={typeof review.data.overallScore === 'number' ? `综合 ${review.data.overallScore.toFixed(1)} 分` : '研究框架'}
+        metaText={`更新 ${review.data.updatedDate}`}
         tags={[review.data.brandName, review.data.readingTime]}
       />
     ))}

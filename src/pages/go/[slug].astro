@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Badge from '@components/ui/Badge.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { getOrderedServices, type ServiceBrand } from '@data/brands';
+
+export function getStaticPaths() {
+  return getOrderedServices().map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceBrand;
+}
+
+const { service } = Astro.props;
+const targetUrl = service.homepage;
+---
+
+<BaseLayout
+  title={`外部推广跳转确认 · ${service.name}`}
+  description={`机场 Atlas 外部推广跳转中转页（${service.name}）：展示商业推广披露与非官方声明。`}
+  noindex={true}
+>
+  <section class="atlas-container atlas-section">
+    <div class="go-card atlas-card">
+      <Badge theme="risk" variant="tint" size="md">外部跳转中转 · NOINDEX</Badge>
+      <h1 class="go-card__title">正在离开机场 Atlas 前往：{service.name}</h1>
+
+      <p class="go-card__disclosure">
+        {service.affiliateDisclosure} 本页面仅做统一跳转路由管理，不冒充 {service.name} 官方网站。
+      </p>
+
+      {targetUrl ? (
+        <div class="go-card__ready" data-go-target={targetUrl}>
+          <p class="go-card__url">
+            目标原始地址（完整保留参数与 Hash）：<code>{targetUrl}</code>
+          </p>
+          <div class="go-card__actions">
+            <a
+              class="btn btn--primary"
+              href={targetUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              立即打开 {service.name} ↗
+            </a>
+            <a class="btn btn--outline" href={`/brands/${service.id}/`}>返回品牌详情页</a>
+          </div>
+        </div>
+      ) : (
+        <div class="go-card__pending">
+          <RiskCallout
+            title={`${service.name} 原始推广链接尚未导入`}
+            points={[
+              '为严格遵守真实数据规范，本站不会编造或猜测任何推广 URL、Hash 或邀请码。',
+              '导入用户原始品牌数据表后，此 /go/ 路由将自动绑定完整原始推广地址。',
+            ]}
+            linkHref={`/brands/${service.id}/`}
+            linkLabel={`返回 ${service.name} 品牌详情档案`}
+          />
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .go-card {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: var(--space-8);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .go-card__title {
+    font-size: var(--text-2xl);
+    color: var(--color-deep-sea);
+  }
+
+  .go-card__disclosure {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .go-card__url {
+    font-size: var(--text-sm);
+    word-break: break-all;
+    margin-bottom: var(--space-4);
+  }
+
+  .go-card__url code {
+    display: block;
+    margin-top: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-tint-blue);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .go-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

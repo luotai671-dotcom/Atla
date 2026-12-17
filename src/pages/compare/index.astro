@@ -2,32 +2,40 @@
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import CompareMatrix from '@components/content/CompareMatrix.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
-import { BRANDS } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
+
+const services = getOrderedServices();
+const topCompare = services.slice(0, 7);
 ---
 
 <CategoryLayout
-  title="机场品牌多维对比中心 — 价格、专线、延迟与解锁同屏对照"
-  description="将主力专线、便宜月付、一元备用与免费体验代表品牌放入同一参数矩阵，直观比较传输成本与性能差异。"
+  title="机场品牌多维对比中心 — 23 家档案核心参数同屏对照"
+  description="直接读取 services.json 与 rankings.json 数据层，横向对比各品牌固定排名、价格、线路类型、协议与优惠码状态。"
   theme="compare"
   eyebrow="品牌比较 · 多维矩阵"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌比较' }]}
   stats={[
-    { label: '对比样本数', value: `${BRANDS.length} 家` },
-    { label: '对比指标', value: '7 大核心项' },
-    { label: '旗舰标杆', value: '闪电鼠' },
-    { label: '性价比标杆', value: '星途云' },
+    { label: '全库样本数', value: `${services.length} 家` },
+    { label: '本页首屏对照', value: '前 7 名席位' },
+    { label: '第 1 名主推', value: '闪电鼠' },
+    { label: '排序数据源', value: 'rankings.json' },
   ]}
 >
-  <CompareMatrix brands={BRANDS} />
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">头部 #1–#7 固定梯队横向对比</h2>
+  <CompareMatrix services={topCompare} />
+
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin: var(--space-10) 0 var(--space-4);">#8–#23 扩展图鉴横向对照</h2>
+  <CompareMatrix services={services.slice(7)} />
 
   <div style="margin-top: var(--space-8);">
     <RiskCallout
-      title="横向对比后的决策建议"
+      title="对比矩阵真实性声明"
       points={[
-        '高频办公、代码拉取与 4K 影音用户，优先查看闪电鼠（IEPL）或海风边缘（IPLC）。',
-        '预算控制在 10–15 元/月的轻度用户，可在星途云与青鸟轻享之间按本地宽带偏好选择。',
-        '对稳定性无硬性要求、仅作客户端测试时，才建议搭配一元或免费样本。',
+        '所有对比列均直接映射自 src/data/services.json，未补造任何价格或协议数值。',
+        '完整原始推广 URL 与优惠码导入后，此对照表会自动刷新展示。',
       ]}
+      linkHref="/brands/"
+      linkLabel="前往 23 家品牌数据库筛选视图"
     />
   </div>
 </CategoryLayout>

@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { BRANDS } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 
 export const GET: APIRoute = async () => {
+  const services = getOrderedServices();
   const reviews = await getCollection('reviews');
   const tutorials = await getCollection('tutorials');
   const tech = await getCollection('tech');
@@ -10,11 +11,11 @@ export const GET: APIRoute = async () => {
 
   const docs = [
     {
-      title: '机场排行榜 — 综合实力、专线稳定与性价比榜单',
+      title: '机场排行榜 — 23 家固定排名与分层席位榜单',
       url: '/rankings/',
-      description: '基于三网晚高峰探针采样整理的机场综合排行榜。',
+      description: '基于固定随机种子锁定的 23 家机场品牌综合排行榜。',
       category: '排行榜',
-      keywords: '排行 榜单 闪电鼠 专线 性价比',
+      keywords: '排行 榜单 23家 闪电鼠 大佬云 极连云',
     },
     {
       title: '免费机场专题 — 体验额度、限制与安全边界',
@@ -24,11 +25,11 @@ export const GET: APIRoute = async () => {
       keywords: '免费 试用 公益 体验',
     },
     {
-      title: '便宜机场专题 — 10 至 25 元高性价比日常方案精选',
+      title: '便宜机场专题 — 高性价比月付选型与倍率规范',
       url: '/budget/',
-      description: '高性价比月付机场推荐与 1x 倍率透明分析。',
+      description: '便宜月付方案评估框架与 1x 倍率透明分析。',
       category: '便宜机场',
-      keywords: '便宜 高性价比 月付 星途云 青鸟',
+      keywords: '便宜 高性价比 月付 预算',
     },
     {
       title: '一元机场专题 — 低成本试错、备用价值与避坑清单',
@@ -40,7 +41,7 @@ export const GET: APIRoute = async () => {
     {
       title: 'Atlas 测速实验室 — 三网晚高峰延迟与吞吐模型',
       url: '/speedlab/',
-      description: '香港、日本、新加坡、台湾、美西、欧洲六大地区基准测速。',
+      description: '香港、日本、新加坡、台湾、美西、欧洲六大地区基准测速模型。',
       category: '测速实验室',
       keywords: '测速 延迟 丢包 香港 日本 新加坡',
     },
@@ -51,12 +52,12 @@ export const GET: APIRoute = async () => {
       category: '风险提醒',
       keywords: '风险 避坑 跑路 倍率',
     },
-    ...BRANDS.map((b) => ({
-      title: `${b.name}（${b.englishName}）品牌档案`,
-      url: `/brands/${b.slug}/`,
-      description: `${b.tagline} · ${b.routeType}`,
+    ...services.map((s) => ({
+      title: `#${s.rank} ${s.name}（${s.id}）品牌档案`,
+      url: `/brands/${s.id}/`,
+      description: s.description ?? `固定排名 #${s.rank} 机场品牌图鉴档案（${s.tags.join(' · ')}）。`,
       category: '品牌档案',
-      keywords: `${b.name} ${b.englishName} ${b.protocols.join(' ')}`,
+      keywords: `${s.name} ${s.id} ${s.tags.join(' ')} ${s.lineType ?? ''} ${s.protocol ?? ''}`,
     })),
     ...reviews.map((r) => ({
       title: r.data.title,

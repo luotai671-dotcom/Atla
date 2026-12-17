@@ -1,0 +1,85 @@
+---
+import type { ServiceBrand } from '@data/brands';
+
+interface Props {
+  service: ServiceBrand;
+  useGoRoute?: boolean;
+  label?: string;
+  variant?: 'primary' | 'yellow' | 'outline';
+  showDisclosure?: boolean;
+}
+
+const {
+  service,
+  useGoRoute = false,
+  label,
+  variant = service.isFeatured ? 'yellow' : 'primary',
+  showDisclosure = false,
+} = Astro.props;
+
+const hasDirectUrl = Boolean(service.homepage);
+const targetHref = hasDirectUrl
+  ? useGoRoute
+    ? `/go/${service.id}/`
+    : service.homepage!
+  : `/brands/${service.id}/`;
+const buttonText =
+  label || (hasDirectUrl ? `前往 ${service.name}（推广链接）` : `查看 ${service.name} 档案`);
+---
+
+<div class="aff-wrap">
+  {hasDirectUrl ? (
+    <a
+      class={`btn btn--${variant} aff-btn`}
+      href={targetHref}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      data-affiliate-id={service.id}
+    >
+      {buttonText} ↗
+    </a>
+  ) : (
+    <div class="aff-pending">
+      <a class="btn btn--outline aff-btn" href={`/brands/${service.id}/`}>
+        {buttonText}
+      </a>
+      <span class="aff-pending__note" title={service.affiliateDisclosure}>
+        推广地址待原始资料导入（非品牌官方）
+      </span>
+    </div>
+  )}
+
+  {showDisclosure && (
+    <p class="aff-disclosure">{service.affiliateDisclosure}</p>
+  )}
+</div>
+
+<style>
+  .aff-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .aff-pending {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .aff-pending__note {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+  }
+
+  .aff-disclosure {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+</style>

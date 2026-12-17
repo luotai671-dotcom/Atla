@@ -5,7 +5,12 @@ import '@styles/base.css';
 import '@styles/components.css';
 
 import { SITE_CONFIG } from '@data/site';
-import { buildCanonicalUrl, formatPageTitle, buildWebsiteJsonLd } from '@utils/seo';
+import {
+  buildCanonicalUrl,
+  formatPageTitle,
+  buildWebsiteJsonLd,
+  buildOrganizationJsonLd,
+} from '@utils/seo';
 import Header from '@components/layout/Header.astro';
 import MegaMenu from '@components/layout/MegaMenu.astro';
 import MobileMenu from '@components/layout/MobileMenu.astro';
@@ -30,6 +35,8 @@ const currentPath = Astro.url.pathname;
 const pageTitle = formatPageTitle(title);
 const canonicalUrl = buildCanonicalUrl(currentPath);
 const websiteSchema = buildWebsiteJsonLd();
+const orgSchema = buildOrganizationJsonLd();
+const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
 ---
 
 <!doctype html>
@@ -39,12 +46,13 @@ const websiteSchema = buildWebsiteJsonLd();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex,follow" />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#173B63" />
 
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
@@ -55,7 +63,9 @@ const websiteSchema = buildWebsiteJsonLd();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_CONFIG.url}/logo.svg`} />
 
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <slot name="head" />
   </head>
@@ -70,7 +80,7 @@ const websiteSchema = buildWebsiteJsonLd();
       <Sidebar currentPath={currentPath} />
 
       <div class="atlas-main">
-        <main id="atlas-main-content" data-pagefind-body>
+        <main id="atlas-main-content" data-pagefind-body={noindex ? undefined : true}>
           <slot />
         </main>
         <Footer />

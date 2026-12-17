@@ -6,13 +6,16 @@ import Badge from '@components/ui/Badge.astro';
 import RiskCallout from '@components/ui/RiskCallout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
 import RankingTable from '@components/brand/RankingTable.astro';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
 import SpeedMetricBar from '@components/review/SpeedMetricBar.astro';
 import TopicCard from '@components/content/TopicCard.astro';
 import CompareMatrix from '@components/content/CompareMatrix.astro';
 import FAQ from '@components/content/FAQ.astro';
 
 import { SITE_CONFIG } from '@data/site';
-import { BRANDS, getBrandBySlug } from '@data/brands';
+import { getOrderedServices, getFeaturedService, RANKING_MANIFEST } from '@data/brands';
 import { SPEEDLAB_METRICS, SPEEDLAB_PROBES } from '@data/speedlab';
 import { FAQ_ITEMS } from '@data/faq';
 
@@ -21,8 +24,10 @@ const tutorials = await getCollection('tutorials');
 const techPosts = await getCollection('tech');
 const wikiPosts = await getCollection('wiki');
 
-const shandianshu = getBrandBySlug('shandianshu') || BRANDS[0];
-const compareBrands = BRANDS.slice(0, 4);
+const services = getOrderedServices();
+const shandianshu = getFeaturedService();
+const topSixBrands = services.slice(0, 6);
+const compareBrands = services.slice(0, 4);
 const homeFaq = FAQ_ITEMS.slice(0, 6);
 const knowledgeEntries = [
   ...techPosts.map((p) => ({ ...p, base: '/tech', theme: 'tech' as const })),
@@ -32,7 +37,7 @@ const knowledgeEntries = [
 
 <BaseLayout
   title={SITE_CONFIG.name}
-  description="机场 Atlas（JICHANG ATLAS）— 全球地图图鉴、机场信息研究、网络线路数据与专业评测媒体，提供综合排行榜、闪电鼠深度档案、测速实验室与高性价比专题。"
+  description="机场 Atlas（JICHANG ATLAS）— 全球地图图鉴、23 家机场信息研究、固定排行榜与专业评测媒体，覆盖闪电鼠主推档案、测速实验室、使用教程与网络技术百科。"
 >
   <!-- 1. 品牌 Hero -->
   <section class="hero-band">
@@ -41,75 +46,79 @@ const knowledgeEntries = [
         <div class="hero-copy">
           <div class="hero-pills">
             <Badge theme="rankings" variant="yellow" size="md">JICHANG ATLAS · 全球线路图鉴</Badge>
-            <span class="hero-pill-live">● 三网探针实时监测模型</span>
+            <span class="hero-pill-live">● 23 家品牌固定排序已锁定（{RANKING_MANIFEST.shuffleVersion}）</span>
           </div>
           <h1 class="hero-title">
             以全球图鉴视角，实测研究每一条跨境网络专线
           </h1>
           <p class="hero-desc">
-            {SITE_CONFIG.tagline}。我们以 7×24 小时延迟与晚高峰吞吐数据为基础，用现代科技杂志的客观视角，拆解机场品牌架构、专线质量、高性价比策略与潜在风险。
+            {SITE_CONFIG.tagline}。全站统一由结构化品牌库与固定排位引擎驱动，客观呈现 23 家机场档案、商业披露信息、网络架构原理与避坑规则。
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--yellow" href="/rankings/">浏览机场综合排行榜 →</a>
-            <a class="btn btn--ghost-light" href="/brands/shandianshu/">查看主推：闪电鼠档案</a>
+            <a class="btn btn--yellow" href="/rankings/">浏览 23 家固定排行榜 →</a>
+            <a class="btn btn--ghost-light" href="/brands/shandianshu/">主推榜首：闪电鼠档案</a>
             <button type="button" class="btn btn--ghost-light" data-open-search>全站搜索 (Ctrl+K)</button>
           </div>
 
           <div class="hero-kpis">
             <div class="hero-kpi">
-              <strong>29ms</strong>
-              <span>旗舰香港专线均延</span>
+              <strong>23 家</strong>
+              <span>固定排序品牌数据库</span>
             </div>
             <div class="hero-kpi">
-              <strong>6 大区</strong>
-              <span>HK / JP / SG / TW / US / EU</span>
+              <strong>#1 闪电鼠</strong>
+              <span>年度主推固定榜首</span>
             </div>
             <div class="hero-kpi">
-              <strong>5 维模型</strong>
-              <span>晚高峰 · 稳定 · 解锁 · 透明 · 售后</span>
+              <strong>真实透明</strong>
+              <span>缺失字段严格标 null</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="全球图鉴航线示意图">
+        <div class="hero-visual">
           <div class="hero-map-card">
             <div class="hero-map-card__top">
               <span>ATLAS GLOBAL ROUTE MAP</span>
-              <span class="hero-map-card__tag">IEPL / BGP / REALITY</span>
+              <span class="hero-map-card__tag">23 BRANDS · LOCKED RANK</span>
             </div>
-            <svg viewBox="0 0 460 270" width="460" height="270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              role="img"
+              aria-label="机场 Atlas 全球网络线路经纬航线示意图"
+              viewBox="0 0 460 270"
+              width="460"
+              height="270"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <rect width="460" height="270" rx="14" fill="#112E4F" />
               <path d="M0 45H460M0 90H460M0 135H460M0 180H460M0 225H460M76 0V270M152 0V270M228 0V270M304 0V270M380 0V270" stroke="#2878C8" stroke-opacity="0.22" stroke-width="1" />
-              <!-- Continents silhouette arcs -->
               <ellipse cx="148" cy="126" rx="108" ry="72" stroke="#4CA3F5" stroke-opacity="0.25" stroke-dasharray="5 5" />
               <ellipse cx="322" cy="134" rx="96" ry="62" stroke="#159B83" stroke-opacity="0.28" stroke-dasharray="5 5" />
-              <!-- Primary Meridian Arcs -->
               <path d="M122 158C156 112 204 92 254 114" stroke="#F3C75B" stroke-width="3" stroke-linecap="round" />
               <path d="M122 158C164 134 218 142 268 176" stroke="#159B83" stroke-width="2.6" stroke-linecap="round" />
               <path d="M122 158C194 74 294 64 388 94" stroke="#4CA3F5" stroke-width="2.4" stroke-linecap="round" />
               <path d="M254 114C312 106 352 138 396 178" stroke="#8068D9" stroke-width="2.2" stroke-linecap="round" />
-              <!-- Nodes -->
               <circle cx="122" cy="158" r="7" fill="#F3C75B" stroke="#112E4F" stroke-width="2" />
               <circle cx="254" cy="114" r="6" fill="#159B83" stroke="#FFFFFF" stroke-width="2" />
               <circle cx="268" cy="176" r="5.5" fill="#F28C45" stroke="#FFFFFF" stroke-width="2" />
               <circle cx="388" cy="94" r="5.5" fill="#4CA3F5" stroke="#FFFFFF" stroke-width="2" />
               <circle cx="396" cy="178" r="5.5" fill="#EF6B65" stroke="#FFFFFF" stroke-width="2" />
-              <!-- Labels -->
-              <rect x="76" y="172" width="92" height="22" rx="11" fill="#1B4677" />
-              <text x="122" y="187" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="sans-serif">HKG / SZX 29ms</text>
-              <rect x="218" y="84" width="74" height="20" rx="10" fill="#159B83" />
-              <text x="255" y="98" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">NRT 48ms</text>
-              <rect x="234" y="188" width="72" height="20" rx="10" fill="#F28C45" />
-              <text x="270" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">SIN 56ms</text>
-              <rect x="346" y="64" width="76" height="20" rx="10" fill="#2878C8" />
-              <text x="384" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">LAX 146ms</text>
-              <rect x="356" y="190" width="74" height="20" rx="10" fill="#8068D9" />
-              <text x="393" y="204" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">FRA 172ms</text>
+              <rect x="86" y="172" width="72" height="22" rx="11" fill="#1B4677" />
+              <text x="122" y="187" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="sans-serif">HKG / SZX</text>
+              <rect x="225" y="84" width="60" height="20" rx="10" fill="#159B83" />
+              <text x="255" y="98" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">NRT / JP</text>
+              <rect x="240" y="188" width="60" height="20" rx="10" fill="#F28C45" />
+              <text x="270" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">SIN / SG</text>
+              <rect x="354" y="64" width="62" height="20" rx="10" fill="#2878C8" />
+              <text x="385" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">LAX / US</text>
+              <rect x="362" y="190" width="62" height="20" rx="10" fill="#8068D9" />
+              <text x="393" y="204" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">FRA / EU</text>
             </svg>
             <div class="hero-map-card__foot">
-              <span>已收录样本：{BRANDS.length} 家</span>
-              <span>评测报告：{reviews.length} 篇</span>
+              <span>已收录品牌：{services.length} 家</span>
+              <span>评测档案：{reviews.length} 篇</span>
               <span>技术与百科：{knowledgeEntries.length} 篇</span>
             </div>
           </div>
@@ -124,9 +133,9 @@ const knowledgeEntries = [
       <SectionHeader
         eyebrow="ABOUT JICHANG ATLAS"
         title="机场 Atlas 品牌研究方法与四大坐标"
-        description="不做盲目堆砌推广的榜单站点，而是用统一探针指标、架构图谱与风控提示，建立可持续复核的机场信息研究媒体。"
+        description="拒绝虚假评分与硬编码推广链接，所有品牌档案、榜单顺序与商业披露统一从单一数据层生成。"
         theme="rankings"
-        ctaLabel="查看品牌数据库"
+        ctaLabel="查看 23 家品牌数据库"
         ctaHref="/brands/"
       />
       <div class="grid-4">
@@ -147,13 +156,13 @@ const knowledgeEntries = [
       <div class="atlas-band atlas-band--tinted" data-theme="rankings">
         <SectionHeader
           eyebrow="排行榜 · 蓝色系"
-          title="核心机场综合排行榜"
-          description="支持按主力专线、便宜高性价比与免费/一元试错实时切换筛选，兼顾延迟、吞吐与晚高峰可用率。"
+          title="23 家机场固定综合排行榜"
+          description="严格锁定 #1 闪电鼠、#2 大佬云、#3–#6 四强定序、#7 极连云、#8–#23 十六家定序；支持按席位筛选与实时检索。"
           theme="rankings"
-          ctaLabel="进入完整排行榜"
+          ctaLabel="进入完整排行榜页"
           ctaHref="/rankings/"
         />
-        <RankingTable brands={BRANDS} idPrefix="home-ranking" />
+        <RankingTable services={services} idPrefix="home-ranking" />
       </div>
     </div>
   </section>
@@ -164,44 +173,46 @@ const knowledgeEntries = [
       <div class="spotlight-box">
         <div class="spotlight-box__left">
           <div class="spotlight-box__badges">
-            <Badge theme="brands" variant="yellow" size="md">ATLAS 年度主力推荐 · 闪电鼠</Badge>
-            <Badge theme="rankings" variant="solid" size="md">综合评分 {shandianshu.score.toFixed(1)} / 10</Badge>
+            <Badge theme="brands" variant="yellow" size="md">ATLAS 固定榜首 · 年度主推品牌</Badge>
+            <Badge theme="rankings" variant="solid" size="md">排名 #{shandianshu.rank}</Badge>
           </div>
-          <h2 class="spotlight-box__title">闪电鼠（{shandianshu.englishName}）— {shandianshu.tagline}</h2>
-          <p class="spotlight-box__desc">{shandianshu.summary}</p>
+          <h2 class="spotlight-box__title">{shandianshu.name}（ID：{shandianshu.id}）</h2>
+          <p class="spotlight-box__desc">
+            {shandianshu.description ?? '在机场 Atlas 第二阶段排名规则中固定位列第 1 名并赋予主推视觉标识。已同步建设独立品牌详情页、优惠码组件、评测研究框架及 /go/shandianshu/ 商业披露跳转通道。'}
+          </p>
 
-          <ul class="spotlight-box__list">
-            {shandianshu.highlights.map((item) => (
-              <li>✓ {item}</li>
-            ))}
-          </ul>
+          <div class="spotlight-box__meta">
+            <PriceTag priceStart={shandianshu.priceStart} billingUnit={shandianshu.billingUnit} size="md" />
+            <CouponCopy coupon={shandianshu.coupon} brandName={shandianshu.name} />
+          </div>
 
           <div class="spotlight-box__actions">
-            <a class="btn btn--yellow" href={`/brands/${shandianshu.slug}/`}>阅读闪电鼠完整档案 →</a>
-            <a class="btn btn--ghost-light" href={`/reviews/${shandianshu.reviewSlug}/`}>查看三网实测评测</a>
+            <a class="btn btn--yellow" href={`/brands/${shandianshu.id}/`}>进入闪电鼠品牌档案 →</a>
+            <a class="btn btn--ghost-light" href="/reviews/shandianshu-review/">查看评测研究框架</a>
+            <AffiliateLinkButton service={shandianshu} useGoRoute={true} variant="outline" />
           </div>
         </div>
 
         <div class="spotlight-box__right">
           <div class="spotlight-stat">
-            <span>传输架构</span>
-            <strong>{shandianshu.routeType}</strong>
+            <span>固定排位 / 提交序号</span>
+            <strong>#{shandianshu.rank} / submitted #{shandianshu.submittedRank}</strong>
           </div>
           <div class="spotlight-stat">
-            <span>香港均值延迟</span>
-            <strong>{shandianshu.avgLatencyHkMs} ms</strong>
+            <span>主推标识（isFeatured）</span>
+            <strong>{shandianshu.isFeatured ? 'true（主推标杆）' : 'false'}</strong>
           </div>
           <div class="spotlight-stat">
-            <span>实验室峰值速率</span>
-            <strong>{shandianshu.peakThroughputMbps} Mbps</strong>
+            <span>线路架构类型</span>
+            <strong>{shandianshu.lineType ?? '待原始资料导入'}</strong>
           </div>
           <div class="spotlight-stat">
-            <span>晚高峰可用率</span>
-            <strong>{shandianshu.stabilityRate}</strong>
+            <span>支持传输协议</span>
+            <strong>{shandianshu.protocol ?? '待原始资料导入'}</strong>
           </div>
           <div class="spotlight-stat spotlight-stat--wide">
-            <span>流媒体 & AI 支持</span>
-            <strong>{shandianshu.streamingUnlock} · {shandianshu.aiUnlock}</strong>
+            <span>商业披露声明</span>
+            <strong>{shandianshu.affiliateDisclosure}</strong>
           </div>
         </div>
       </div>
@@ -217,25 +228,22 @@ const knowledgeEntries = [
           <SectionHeader
             eyebrow="免费机场 · 青绿色系"
             title="免费机场专题：体验额度、限制与安全边界"
-            description="梳理真实提供免费试用配额的节点特征，明确限速与隐私边界，帮助新手零成本验证客户端连通性。"
+            description="明确免费试用节点的带宽上限、IP 共享风控与零信任隐私边界。"
             theme="free"
             ctaLabel="进入免费机场专题"
             ctaHref="/free/"
           />
-          <div class="grid-3">
-            {BRANDS.filter((b) => b.tier === 'free').map((b) => (
-              <BrandCard brand={b} compact={true} />
-            ))}
+          <div class="grid-2">
             <article class="guide-mini atlas-card">
               <Badge theme="free" variant="solid">使用准则</Badge>
               <h3>免费节点适合做什么？</h3>
-              <p>建议仅用于 Clash / Sing-box 客户端首次导入测试与轻度公开文档查询，避免登录网银或敏感账号。</p>
-              <a class="guide-mini__link" href="/free/">查看免费机场筛选清单 →</a>
+              <p>建议仅用于 Clash / Sing-box 客户端首次导入验通与公开文档检索，避免登录网银或工作后台。</p>
+              <a class="guide-mini__link" href="/free/">查看免费机场筛选规范 →</a>
             </article>
             <article class="guide-mini atlas-card">
               <Badge theme="risk" variant="tint">安全提醒</Badge>
               <h3>警惕“永久免费不限速”陷阱</h3>
-              <p>服务器带宽具有刚性成本，无明确公益背景却宣称永久不限流量的服务常伴随劫持或数据采集风险。</p>
+              <p>跨境带宽具有刚性成本，无明确公益背景却宣称永久不限流量的服务常伴随流量劫持或客户端安全风险。</p>
               <a class="guide-mini__link" href="/risk-alerts/">阅读安全识别指南 →</a>
             </article>
           </div>
@@ -252,35 +260,31 @@ const knowledgeEntries = [
               ctaLabel="进入一元专题"
               ctaHref="/one-yuan/"
             />
-            <div class="stack-gap">
-              {BRANDS.filter((b) => b.tier === 'one-yuan').map((b) => (
-                <BrandCard brand={b} compact={true} />
-              ))}
-              <RiskCallout
-                title="一元机场选购三原则"
-                points={[
-                  '坚持只买单月试错，不充值半年/年付大额套餐',
-                  '主要作为主力机场维护时的临时备用线路',
-                  '避开需要下载不明专属修改客户端的产品',
-                ]}
-              />
-            </div>
+            <RiskCallout
+              title="一元机场选购三原则"
+              points={[
+                '坚持只买单月试错，不充值半年/年付大额套餐',
+                '主要作为主力机场维护时的临时备用线路',
+                '避开需要下载不明专属修改客户端的产品',
+              ]}
+            />
           </div>
 
           <div class="atlas-band atlas-band--tinted" data-theme="budget">
             <SectionHeader
               eyebrow="便宜机场 · 高性价比"
-              title="便宜机场专题（10–25元/月）"
-              description="平衡价格与稳定性的日常主力优选，聚焦 1× 倍率与透明月付。"
+              title="便宜机场专题"
+              description="聚焦按月灵活订阅、1× 标准倍率透明计费与本地宽带兼容性。"
               theme="budget"
               ctaLabel="进入便宜机场专题"
               ctaHref="/budget/"
             />
-            <div class="stack-gap">
-              {BRANDS.filter((b) => b.tier === 'budget').map((b) => (
-                <BrandCard brand={b} compact={true} />
-              ))}
-            </div>
+            <article class="guide-mini atlas-card">
+              <Badge theme="budget" variant="solid">预算筛选逻辑</Badge>
+              <h3>真实价格由 services.json 统一驱动</h3>
+              <p>导入 23 家品牌原始月付起步价后，符合平价区间的品牌将按固定排序自动聚合到此专题中。</p>
+              <a class="guide-mini__link" href="/brands/">先查看全部 23 家品牌档案 →</a>
+            </article>
           </div>
         </div>
       </div>
@@ -293,10 +297,10 @@ const knowledgeEntries = [
       <div class="atlas-band atlas-band--tinted" data-theme="reviews">
         <SectionHeader
           eyebrow="深度评测 · 紫色系"
-          title="机场深度评测报告"
-          description="基于多日连续探针采样与五维评分模型，逐项拆解晚高峰速率、流媒体解锁与真实不足。"
+          title="机场评测研究档案"
+          description="坚持不虚构任何未实测评分，优先为固定榜首闪电鼠与榜眼大佬云建立独立研究框架。"
           theme="reviews"
-          ctaLabel="查看全部深度评测"
+          ctaLabel="查看全部评测档案"
           ctaHref="/reviews/"
         />
         <div class="grid-2">
@@ -306,7 +310,7 @@ const knowledgeEntries = [
               description={review.data.description}
               href={`/reviews/${review.id}/`}
               theme="reviews"
-              badgeText={`综合 ${review.data.overallScore.toFixed(1)} 分`}
+              badgeText={typeof review.data.overallScore === 'number' ? `综合 ${review.data.overallScore.toFixed(1)} 分` : '研究框架'}
               metaText={`更新 ${review.data.updatedDate}`}
               tags={[review.data.brandName, `阅读 ${review.data.readingTime}`]}
             />
@@ -320,16 +324,16 @@ const knowledgeEntries = [
   <section class="atlas-section atlas-section--tight" id="brand-database">
     <div class="atlas-container">
       <SectionHeader
-        eyebrow="品牌数据库 · 品牌蓝"
-        title="机场 Atlas 收录品牌档案库"
-        description="按传输架构、入口地区、协议兼容性与月付预算整理的结构化品牌图鉴。"
+        eyebrow="品牌数据库 · 23 家全库"
+        title="机场 Atlas 品牌图鉴库（前 6 名预览）"
+        description="统一读取自 src/data/services.json 与 rankings.json，支持查看全部 23 家独立详情页。"
         theme="brands"
-        ctaLabel="进入品牌数据库"
+        ctaLabel="查看全部 23 家品牌"
         ctaHref="/brands/"
       />
       <div class="grid-3">
-        {BRANDS.map((brand) => (
-          <BrandCard brand={brand} compact={true} />
+        {topSixBrands.map((service) => (
+          <BrandCard service={service} compact={true} />
         ))}
       </div>
     </div>
@@ -401,12 +405,12 @@ const knowledgeEntries = [
         <div class="speedlab-panel__head">
           <div>
             <span class="speedlab-eyebrow">测速实验室 · 蓝紫色系</span>
-            <h2 class="speedlab-title">Atlas 全球节点测速与晚高峰监控模型</h2>
+            <h2 class="speedlab-title">Atlas 全球节点测速基线参考模型</h2>
             <p class="speedlab-desc">
-              横向对比主力 IEPL 专线与标准 BGP 中转节点在六大高频区域的均值延迟、丢包率与峰值吞吐参考。
+              展示六大高频区域（香港、日本、新加坡、台湾、美西、欧洲）的理论专线与中转延迟参考基线。
             </p>
           </div>
-          <a class="btn btn--yellow" href="/speedlab/">查看实验室完整遥测 →</a>
+          <a class="btn btn--yellow" href="/speedlab/">查看实验室说明 →</a>
         </div>
 
         <div class="grid-3 speedlab-probes">
@@ -433,13 +437,13 @@ const knowledgeEntries = [
     <div class="atlas-container">
       <SectionHeader
         eyebrow="品牌比较 · 多维矩阵"
-        title="热门机场核心参数横向对比"
-        description="同屏对比价格门槛、专线架构、香港延迟、并发设备数及流媒体 / AI 支持情况。"
+        title="头部品牌核心字段横向对比"
+        description="从 services.json 直接读取前 4 名固定排位品牌的价格、线路、协议、优惠码与披露状态。"
         theme="compare"
-        ctaLabel="进入完整对比中心"
+        ctaLabel="对比全部 23 家品牌"
         ctaHref="/compare/"
       />
-      <CompareMatrix brands={compareBrands} />
+      <CompareMatrix services={compareBrands} />
     </div>
   </section>
 
@@ -448,8 +452,8 @@ const knowledgeEntries = [
     <div class="atlas-container">
       <SectionHeader
         eyebrow="FAQ · 常见问题"
-        title="选型、测速与客户端高频疑问解答"
-        description="汇总机场评分标准、线路区别、安全边界与客户端选型的核心解答。"
+        title="选型、排序规则与客户端高频疑问解答"
+        description="汇总机场固定排名机制、线路区别、安全边界与客户端选型的核心解答。"
         theme="faq"
         ctaLabel="查看全部 FAQ"
         ctaHref="/faq/"
@@ -676,18 +680,19 @@ const knowledgeEntries = [
     line-height: var(--leading-relaxed);
   }
 
-  .spotlight-box__list {
+  .spotlight-box__meta {
     margin-top: var(--space-4);
-    display: grid;
-    gap: 8px;
-    font-size: var(--text-sm);
-    color: #EAF4FF;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
 
   .spotlight-box__actions {
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-3);
   }
 
@@ -717,7 +722,7 @@ const knowledgeEntries = [
   .spotlight-stat strong {
     display: block;
     margin-top: 4px;
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     font-weight: 800;
     color: #FFFFFF;
   }

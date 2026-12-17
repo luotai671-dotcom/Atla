@@ -2,6 +2,7 @@
 import type { HeadingItem } from '@utils/toc';
 import type { BreadcrumbItem } from '@components/layout/Breadcrumb.astro';
 import { getSectionTheme } from '@utils/theme';
+import { buildReviewJsonLd } from '@utils/seo';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Breadcrumb from '@components/layout/Breadcrumb.astro';
 import ReviewScoreCard from '@components/review/ReviewScoreCard.astro';
@@ -16,13 +17,14 @@ interface Props {
   publishDate: string;
   updatedDate: string;
   readingTime: string;
-  overallScore: number;
+  overallScore?: number | null;
   verdict: string;
-  dimensions: Array<{ label: string; score: number }>;
+  dimensions?: Array<{ label: string; score: number }>;
   pros: string[];
   cons: string[];
   headings: HeadingItem[];
   breadcrumbs: BreadcrumbItem[];
+  slugPath: string;
 }
 
 const {
@@ -33,27 +35,40 @@ const {
   publishDate,
   updatedDate,
   readingTime,
-  overallScore,
+  overallScore = null,
   verdict,
-  dimensions,
+  dimensions = [],
   pros,
   cons,
   headings,
   breadcrumbs,
+  slugPath,
 } = Astro.props;
 
 const meta = getSectionTheme('reviews');
+const hasScore = typeof overallScore === 'number' && dimensions.length > 0;
+const reviewSchema = buildReviewJsonLd({
+  title,
+  description,
+  brandName,
+  brandSlug,
+  publishDate,
+  updatedDate,
+  pathname: slugPath,
+});
 ---
 
 <BaseLayout title={title} description={description} ogType="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(reviewSchema)} />
+
   <article class="review-page" data-theme="reviews">
     <header class="review-hero" style={`background: ${meta.gradient};`}>
       <div class="atlas-container">
         <Breadcrumb items={breadcrumbs} onDark={true} />
         <div class="review-hero__meta">
-          <Badge theme="reviews" variant="yellow" size="md">深度评测 · {brandName}</Badge>
+          <Badge theme="reviews" variant="yellow" size="md">评测档案 · {brandName}</Badge>
           <span>发布：{publishDate}</span>
-          <span>最近复核：{updatedDate}</span>
+          <span>最近更新：{updatedDate}</span>
           <span>阅读约 {readingTime}</span>
         </div>
         <h1 class="review-hero__title">{title}</h1>
@@ -62,16 +77,24 @@ const meta = getSectionTheme('reviews');
     </header>
 
     <div class="atlas-container atlas-section">
-      <ReviewScoreCard
-        brandName={brandName}
-        overallScore={overallScore}
-        verdict={verdict}
-        dimensions={dimensions}
-      />
+      {hasScore ? (
+        <ReviewScoreCard
+          brandName={brandName}
+          overallScore={overallScore!}
+          verdict={verdict}
+          dimensions={dimensions}
+        />
+      ) : (
+        <section class="review-pending-card atlas-card" aria-label="评测研究框架说明">
+          <Badge theme="reviews" variant="tint">研究框架 · 待导入实测数据</Badge>
+          <h2>{brandName} — 评测结论与状态</h2>
+          <p>{verdict}</p>
+        </section>
+      )}
 
       <div class="pros-cons grid-2">
         <section class="pros-box atlas-card">
-          <h3>实测核心优势</h3>
+          <h3>当前结构化亮点</h3>
           <ul>
             {pros.map((item) => (
               <li>{item}</li>
@@ -79,7 +102,7 @@ const meta = getSectionTheme('reviews');
           </ul>
         </section>
         <section class="cons-box atlas-card">
-          <h3>局限与注意事项</h3>
+          <h3>待补齐核验项</h3>
           <ul>
             {cons.map((item) => (
               <li>{item}</li>
@@ -135,6 +158,24 @@ const meta = getSectionTheme('reviews');
     font-size: var(--text-base);
     color: rgba(255, 255, 255, 0.9);
     max-width: 820px;
+  }
+
+  .review-pending-card {
+    padding: var(--space-6);
+    border-top: 4px solid var(--color-purple);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F2FD 100%);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .review-pending-card h2 {
+    font-size: var(--text-xl);
+    color: var(--color-deep-sea);
+  }
+
+  .review-pending-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
   }
 
   .pros-cons {

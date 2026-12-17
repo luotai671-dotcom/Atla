@@ -8,15 +8,17 @@ const reviewSchema = z.object({
   brandName: z.string(),
   publishDate: z.string(),
   updatedDate: z.string(),
-  overallScore: z.number().min(0).max(10),
+  overallScore: z.number().min(0).max(10).nullable().optional(),
   verdict: z.string(),
   readingTime: z.string(),
-  dimensions: z.array(
-    z.object({
-      label: z.string(),
-      score: z.number().min(0).max(10),
-    })
-  ),
+  dimensions: z
+    .array(
+      z.object({
+        label: z.string(),
+        score: z.number().min(0).max(10),
+      })
+    )
+    .optional(),
   pros: z.array(z.string()),
   cons: z.array(z.string()),
 });

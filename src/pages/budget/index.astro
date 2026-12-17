@@ -2,30 +2,45 @@
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
 import CompareMatrix from '@components/content/CompareMatrix.astro';
-import { getBrandsByTier } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 
-const budgetBrands = getBrandsByTier('budget');
+const services = getOrderedServices();
+const budgetServices = services.filter((s) => s.priceStart !== null && s.priceStart > 1 && s.priceStart <= 25);
 ---
 
 <CategoryLayout
-  title="便宜机场专题 — 10 至 25 元高性价比日常方案精选"
-  description="聚焦月付 10–25 元实用价位段，从三网兼容、1x 倍率透明度和晚高峰可用率筛选高性价比机场方案。"
+  title="便宜机场专题 — 高性价比月付选型与倍率透明分析"
+  description="聚焦高性价比月付机场选型规范，从三网兼容、1x 倍率透明度和成本底线评估日常可用方案。"
   theme="budget"
   eyebrow="便宜机场 · 活力橙系"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '便宜机场' }]}
   stats={[
-    { label: '主流月付区间', value: '¥9.9–¥25' },
-    { label: '计费透明度', value: '1x 主流标准' },
-    { label: '核心传输', value: 'BGP 多线中转' },
-    { label: '推荐周期', value: '月付 / 季付' },
+    { label: '已匹配平价样本', value: `${budgetServices.length} 家` },
+    { label: '计费透明度', value: '1x 优先原则' },
+    { label: '推荐周期', value: '按月订阅' },
+    { label: '全库收录', value: `${services.length} 家品牌` },
   ]}
 >
-  <div class="grid-2" style="margin-bottom: var(--space-8);">
-    {budgetBrands.map((brand) => (
-      <BrandCard brand={brand} />
-    ))}
-  </div>
-
-  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">便宜档位核心指标对比</h2>
-  <CompareMatrix brands={budgetBrands} />
+  {budgetServices.length > 0 ? (
+    <>
+      <div class="grid-3" style="margin-bottom: var(--space-8);">
+        {budgetServices.map((service) => (
+          <BrandCard service={service} />
+        ))}
+      </div>
+      <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">便宜档位核心指标对比</h2>
+      <CompareMatrix services={budgetServices} />
+    </>
+  ) : (
+    <article class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--cat-oneyuan-accent);">
+      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">高性价比月付评估标准（待导入价格筛选）</h2>
+      <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
+        23 家品牌的原始起步价与线路参数当前处于 <code>pending_source_data</code> 状态，本站拒绝捏造虚假报价。源数据回填后，符合平价区间的品牌将自动在此按固定排名展示。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+        <a class="btn btn--primary" href="/rankings/">查看 23 家固定排行榜 →</a>
+        <a class="btn btn--outline" href="/brands/">进入品牌数据库</a>
+      </div>
+    </article>
+  )}
 </CategoryLayout>

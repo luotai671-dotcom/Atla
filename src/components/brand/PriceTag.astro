@@ -1,0 +1,61 @@
+---
+interface Props {
+  priceStart: number | null;
+  billingUnit: string | null;
+  size?: 'sm' | 'md';
+}
+
+const { priceStart, billingUnit, size = 'sm' } = Astro.props;
+const hasPrice = priceStart !== null;
+---
+
+<span class={`price-tag price-tag--${size} ${hasPrice ? 'is-priced' : 'is-pending'}`}>
+  {hasPrice ? (
+    <>
+      <strong>¥{priceStart}</strong>
+      <span>/{billingUnit || '周期'}起</span>
+    </>
+  ) : (
+    <span>待导入价格</span>
+  )}
+</span>
+
+<style>
+  .price-tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .price-tag--sm {
+    font-size: var(--text-xs);
+    padding: 3px 8px;
+  }
+
+  .price-tag--md {
+    font-size: var(--text-sm);
+    padding: 5px 12px;
+  }
+
+  .price-tag.is-priced {
+    background: var(--color-tint-orange);
+    color: #944812;
+    border: 1px solid color-mix(in srgb, var(--color-orange) 35%, transparent);
+    font-weight: 700;
+  }
+
+  .price-tag.is-priced strong {
+    font-size: 1.08em;
+    font-weight: 800;
+  }
+
+  .price-tag.is-pending {
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+    font-weight: 600;
+  }
+</style>

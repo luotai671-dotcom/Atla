@@ -28,6 +28,7 @@ const meta = getSectionTheme(theme);
 ---
 
 <BaseLayout title={title} description={description}>
+  <slot name="head" slot="head" />
   <div class="cat-page" data-theme={theme}>
     <section class="cat-hero" style={`background: ${meta.gradient};`}>
       <div class="atlas-container">
