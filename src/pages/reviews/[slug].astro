@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import ReviewLayout from '@layouts/ReviewLayout.astro';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews');
+  return reviews.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ReviewLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  brandSlug={entry.data.brandSlug}
+  brandName={entry.data.brandName}
+  publishDate={entry.data.publishDate}
+  updatedDate={entry.data.updatedDate}
+  readingTime={entry.data.readingTime}
+  overallScore={entry.data.overallScore}
+  verdict={entry.data.verdict}
+  dimensions={entry.data.dimensions}
+  pros={entry.data.pros}
+  cons={entry.data.cons}
+  headings={headings}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '机场评测', href: '/reviews/' },
+    { label: `${entry.data.brandName}评测` },
+  ]}
+>
+  <Content />
+</ReviewLayout>

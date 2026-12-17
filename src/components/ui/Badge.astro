@@ -1,0 +1,64 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import { getSectionTheme } from '@utils/theme';
+
+interface Props {
+  theme?: SectionThemeKey;
+  variant?: 'tint' | 'solid' | 'yellow' | 'outline';
+  size?: 'sm' | 'md';
+}
+
+const { theme = 'rankings', variant = 'tint', size = 'sm' } = Astro.props;
+const meta = getSectionTheme(theme);
+---
+
+<span
+  class={`atlas-badge atlas-badge--${variant} atlas-badge--${size}`}
+  style={`--badge-accent: ${meta.accent}; --badge-tint: ${meta.tint}; --badge-ink: ${meta.badgeText};`}
+>
+  <slot />
+</span>
+
+<style>
+  .atlas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .atlas-badge--sm {
+    font-size: var(--text-xs);
+    padding: 3px 10px;
+  }
+
+  .atlas-badge--md {
+    font-size: var(--text-sm);
+    padding: 5px 12px;
+  }
+
+  .atlas-badge--tint {
+    background: var(--badge-tint);
+    color: var(--badge-ink);
+    border: 1px solid color-mix(in srgb, var(--badge-accent) 26%, transparent);
+  }
+
+  .atlas-badge--solid {
+    background: var(--badge-accent);
+    color: #FFFFFF;
+  }
+
+  .atlas-badge--yellow {
+    background: var(--color-yellow);
+    color: var(--color-deep-sea);
+  }
+
+  .atlas-badge--outline {
+    background: var(--color-surface);
+    color: var(--badge-ink);
+    border: 1px solid var(--color-border-strong);
+  }
+</style>

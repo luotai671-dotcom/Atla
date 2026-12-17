@@ -1,0 +1,83 @@
+---
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  onDark?: boolean;
+}
+
+const { items, onDark = false } = Astro.props;
+const jsonLdItems = items.map((item) => ({
+  label: item.label,
+  href: item.href || '/',
+}));
+const schema = buildBreadcrumbJsonLd(jsonLdItems);
+---
+
+<nav class={`breadcrumb ${onDark ? 'breadcrumb--dark' : ''}`} aria-label="面包屑导航">
+  <ol>
+    {items.map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      return (
+        <li>
+          {idx > 0 && <span class="breadcrumb__sep" aria-hidden="true">/</span>}
+          {isLast || !item.href ? (
+            <span aria-current={isLast ? 'page' : undefined}>{item.label}</span>
+          ) : (
+            <a href={item.href}>{item.label}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-brand-blue);
+    text-decoration: underline;
+  }
+
+  .breadcrumb [aria-current='page'] {
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .breadcrumb--dark ol {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .breadcrumb--dark [aria-current='page'] {
+    color: #FFFFFF;
+  }
+
+  .breadcrumb--dark a:hover {
+    color: var(--color-yellow);
+  }
+
+  .breadcrumb__sep {
+    opacity: 0.55;
+  }
+</style>

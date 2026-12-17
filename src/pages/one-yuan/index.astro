@@ -1,0 +1,49 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import BrandCard from '@components/brand/BrandCard.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { getBrandsByTier } from '@data/brands';
+
+const oneYuanBrands = getBrandsByTier('one-yuan');
+---
+
+<CategoryLayout
+  title="一元机场专题 — 超低成本试错、备用价值与避坑清单"
+  description="客观剖析一元月付机场的成本结构、适用场景、设备并发限制与高峰拥塞风险，帮助读者理性决策。"
+  theme="oneyuan"
+  eyebrow="一元机场 · 活力橙系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '一元机场' }]}
+  stats={[
+    { label: '典型定价', value: '¥1 / 月' },
+    { label: '核心定位', value: '试错 / 应急备用' },
+    { label: '典型并发', value: '1–2 台设备' },
+    { label: '风险等级', value: '中高拥塞波动' },
+  ]}
+>
+  <div class="grid-2" style="margin-bottom: var(--space-8);">
+    {oneYuanBrands.map((brand) => (
+      <BrandCard brand={brand} />
+    ))}
+
+    <article class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-orange);">
+      <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-3);">为什么一元机场不能当做唯一主力？</h2>
+      <p style="font-size: var(--text-sm); color: var(--color-text-secondary); line-height: var(--leading-relaxed); margin-bottom: var(--space-4);">
+        跨境专线与 BGP 带宽存在硬性采购成本。一元档位通常采用高共享公网直连或限制峰值速率来平衡开销，适合作为备用通道或新手规则演练，不适合高强度远程开发与 4K 高码率直播。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+        <a class="btn btn--primary" href="/brands/shandianshu/">对比主力专线：闪电鼠 →</a>
+        <a class="btn btn--outline" href="/budget/">查看 10 元档便宜机场</a>
+      </div>
+    </article>
+  </div>
+
+  <RiskCallout
+    title="一元机场必须避开的四大坑"
+    points={[
+      '避免受“充 12 元用全年”诱导，超低价长周期跑路与失联概率明显高于正规月付产品。',
+      '部分一元站点对常用节点设置 3x–5x 高倍率，实际可用流量远小于宣传数值。',
+      '若后台要求关闭系统防火墙或安装非开源可执行程序，应立即放弃使用。',
+      '重要账号建议配合独立硬件二步验证，减少共享出口带来的风控锁定。',
+    ]}
+  />
+</CategoryLayout>

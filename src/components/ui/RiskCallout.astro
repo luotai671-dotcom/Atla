@@ -1,0 +1,97 @@
+---
+interface Props {
+  title: string;
+  points: string[];
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+const { title, points, linkHref = '/risk-alerts/', linkLabel = '阅读完整风险与避坑指南' } = Astro.props;
+---
+
+<aside class="risk-callout" aria-label="风险提醒">
+  <div class="risk-callout__head">
+    <span class="risk-callout__icon" aria-hidden="true">!</span>
+    <div>
+      <span class="risk-callout__tag">风险提醒 · 珊瑚红预警</span>
+      <h3 class="risk-callout__title">{title}</h3>
+    </div>
+  </div>
+  <ul class="risk-callout__list">
+    {points.map((point) => (
+      <li>{point}</li>
+    ))}
+  </ul>
+  {linkHref && (
+    <a class="risk-callout__link" href={linkHref}>
+      {linkLabel} <span aria-hidden="true">→</span>
+    </a>
+  )}
+</aside>
+
+<style>
+  .risk-callout {
+    background: var(--cat-risk-tint);
+    border: 1px solid color-mix(in srgb, var(--cat-risk-accent) 34%, transparent);
+    border-left: 5px solid var(--cat-risk-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+  }
+
+  .risk-callout__head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .risk-callout__icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--cat-risk-accent);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .risk-callout__tag {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: #9B2722;
+  }
+
+  .risk-callout__title {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-top: 2px;
+  }
+
+  .risk-callout__list {
+    display: grid;
+    gap: 6px;
+    padding-left: var(--space-4);
+    list-style: disc;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+
+  .risk-callout__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: #9B2722;
+  }
+
+  .risk-callout__link:hover {
+    text-decoration: underline;
+  }
+</style>

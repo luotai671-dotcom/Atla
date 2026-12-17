@@ -1,0 +1,29 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import SpeedMetricBar from '@components/review/SpeedMetricBar.astro';
+import StatCard from '@components/ui/StatCard.astro';
+import { SPEEDLAB_METRICS, SPEEDLAB_PROBES } from '@data/speedlab';
+---
+
+<CategoryLayout
+  title="Atlas 测速实验室 — 三网晚高峰延迟、丢包与吞吐模型"
+  description="公开机场 Atlas 测速实验室探针环境、采集频率与六大高频地区（香港、日本、新加坡、台湾、美西、欧洲）对比基准。"
+  theme="speedlab"
+  eyebrow="测速实验室 · 蓝紫色系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '测速实验室' }]}
+  stats={[
+    { label: '探针分布', value: '电信 / 联通 / 移动' },
+    { label: '采样频率', value: '15 分钟 / 次' },
+    { label: '核心关注时段', value: '20:00–23:00' },
+    { label: '监测区域', value: '6 大洲区' },
+  ]}
+>
+  <div class="grid-3" style="margin-bottom: var(--space-8);">
+    {SPEEDLAB_PROBES.map((probe) => (
+      <StatCard label={probe.label} value={probe.status} detail={probe.window} theme="speedlab" />
+    ))}
+  </div>
+
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">六大高频节点区域实测基准（专线 vs 标准中转）</h2>
+  <SpeedMetricBar metrics={SPEEDLAB_METRICS} />
+</CategoryLayout>

@@ -1,0 +1,205 @@
+/* === Shared Theme Mapping & Magazine Component Primitives === */
+
+[data-theme='rankings'],
+[data-theme='brands'],
+[data-theme='compare'],
+[data-theme='faq'] {
+  --theme-accent: var(--cat-rankings-accent);
+  --theme-tint: var(--cat-rankings-tint);
+}
+
+[data-theme='free'] {
+  --theme-accent: var(--cat-free-accent);
+  --theme-tint: var(--cat-free-tint);
+}
+
+[data-theme='budget'],
+[data-theme='oneyuan'] {
+  --theme-accent: var(--cat-oneyuan-accent);
+  --theme-tint: var(--cat-oneyuan-tint);
+}
+
+[data-theme='reviews'] {
+  --theme-accent: var(--cat-reviews-accent);
+  --theme-tint: var(--cat-reviews-tint);
+}
+
+[data-theme='tech'],
+[data-theme='tutorials'],
+[data-theme='wiki'] {
+  --theme-accent: var(--cat-tech-accent);
+  --theme-tint: var(--cat-tech-tint);
+}
+
+[data-theme='speedlab'] {
+  --theme-accent: var(--cat-speedlab-accent);
+  --theme-tint: var(--cat-speedlab-tint);
+}
+
+[data-theme='risk'] {
+  --theme-accent: var(--cat-risk-accent);
+  --theme-tint: var(--cat-risk-tint);
+}
+
+/* === Buttons === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.625rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--color-brand-blue);
+  color: var(--color-text-inverse);
+  box-shadow: 0 6px 16px rgba(40, 120, 200, 0.24);
+}
+
+.btn--primary:hover {
+  background: #2067B0;
+}
+
+.btn--deep {
+  background: var(--color-deep-sea);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--deep:hover {
+  background: #1E4B7D;
+}
+
+.btn--yellow {
+  background: var(--color-yellow);
+  color: var(--color-deep-sea);
+  box-shadow: 0 6px 16px rgba(243, 199, 91, 0.3);
+}
+
+.btn--yellow:hover {
+  background: #F6CF70;
+}
+
+.btn--outline {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-brand-blue);
+  color: var(--color-brand-blue);
+  background: var(--color-tint-blue);
+}
+
+.btn--ghost-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* === Cards & Surfaces === */
+.atlas-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.atlas-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.atlas-band {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .atlas-band {
+    padding: var(--space-8);
+  }
+}
+
+.atlas-band--tinted {
+  background: var(--theme-tint);
+  border-color: color-mix(in srgb, var(--theme-accent) 22%, var(--color-border));
+}
+
+/* === Responsive Grids === */
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* === Table Scroll Wrapper === */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}

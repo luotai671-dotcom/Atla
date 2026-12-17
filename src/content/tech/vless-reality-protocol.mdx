@@ -1,0 +1,24 @@
+---
+title: "VLESS 与 Reality 协议机制详解：无自签证书特征的现代传输设计"
+description: "解析 Reality 如何消除传统 TLS 代理的握手特征与落地证书维护负担，并给出客户端内核版本适配建议。"
+categoryLabel: "协议安全"
+publishDate: "2026-12-06"
+updatedDate: "2026-12-14"
+readingTime: "5 分钟"
+tags: ["VLESS", "Reality", "TLS", "协议研究"]
+featured: true
+---
+
+## Reality 解决了什么痛点
+
+早期加密传输协议常因自签名证书、异常 SNI 指纹或特定握手包长度在复杂网络环境下被主动探测识别。**Reality** 通过借用目标合规站点的真实 TLS 握手特征，使得中间观察者看到的外部握手几乎与正常访问主流站点一致。
+
+## 工程部署特点
+
+1. 服务端无需申请与续签传统域名 TLS 证书。
+2. 客户端需配置对应的公钥（PublicKey）、ShortId 与目标指纹（Fingerprint）。
+3. 当发生异常主动探测时，服务端可将请求透明回落至真实目标站点。
+
+## 客户端兼容性提醒
+
+使用 VLESS + Reality 节点前，请确保 Clash 内核为 **mihomo（Meta）** 较新版本或 **Sing-box 1.8+**，老旧原版 Clash 内核无法识别 Reality 参数。

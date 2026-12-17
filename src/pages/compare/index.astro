@@ -1,0 +1,33 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import CompareMatrix from '@components/content/CompareMatrix.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { BRANDS } from '@data/brands';
+---
+
+<CategoryLayout
+  title="机场品牌多维对比中心 — 价格、专线、延迟与解锁同屏对照"
+  description="将主力专线、便宜月付、一元备用与免费体验代表品牌放入同一参数矩阵，直观比较传输成本与性能差异。"
+  theme="compare"
+  eyebrow="品牌比较 · 多维矩阵"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌比较' }]}
+  stats={[
+    { label: '对比样本数', value: `${BRANDS.length} 家` },
+    { label: '对比指标', value: '7 大核心项' },
+    { label: '旗舰标杆', value: '闪电鼠' },
+    { label: '性价比标杆', value: '星途云' },
+  ]}
+>
+  <CompareMatrix brands={BRANDS} />
+
+  <div style="margin-top: var(--space-8);">
+    <RiskCallout
+      title="横向对比后的决策建议"
+      points={[
+        '高频办公、代码拉取与 4K 影音用户，优先查看闪电鼠（IEPL）或海风边缘（IPLC）。',
+        '预算控制在 10–15 元/月的轻度用户，可在星途云与青鸟轻享之间按本地宽带偏好选择。',
+        '对稳定性无硬性要求、仅作客户端测试时，才建议搭配一元或免费样本。',
+      ]}
+    />
+  </div>
+</CategoryLayout>

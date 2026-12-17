@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+
+const wikiPosts = await getCollection('wiki');
+---
+
+<CategoryLayout
+  title="知识百科词典 — BGP Anycast、流媒体解锁与倍率计费全解"
+  description="系统整理机场评测与跨境网络使用中的高频专业术语，帮助新手快速建立清晰的技术认知体系。"
+  theme="wiki"
+  eyebrow="知识百科 · 青蓝系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '知识百科' }]}
+  stats={[
+    { label: '首批词条文', value: `${wikiPosts.length} 篇` },
+    { label: '核心词条', value: 'BGP / 原生IP' },
+    { label: '阅读门槛', value: '零基础可读' },
+    { label: '配套答疑', value: 'FAQ 中心' },
+  ]}
+>
+  <div class="grid-2">
+    {wikiPosts.map((post) => (
+      <TopicCard
+        title={post.data.title}
+        description={post.data.description}
+        href={`/wiki/${post.id}/`}
+        theme="wiki"
+        badgeText={post.data.categoryLabel}
+        metaText={post.data.readingTime}
+        tags={post.data.tags}
+      />
+    ))}
+  </div>
+</CategoryLayout>

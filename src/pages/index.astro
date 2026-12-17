@@ -1,0 +1,852 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import Badge from '@components/ui/Badge.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import BrandCard from '@components/brand/BrandCard.astro';
+import RankingTable from '@components/brand/RankingTable.astro';
+import SpeedMetricBar from '@components/review/SpeedMetricBar.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+import CompareMatrix from '@components/content/CompareMatrix.astro';
+import FAQ from '@components/content/FAQ.astro';
+
+import { SITE_CONFIG } from '@data/site';
+import { BRANDS, getBrandBySlug } from '@data/brands';
+import { SPEEDLAB_METRICS, SPEEDLAB_PROBES } from '@data/speedlab';
+import { FAQ_ITEMS } from '@data/faq';
+
+const reviews = await getCollection('reviews');
+const tutorials = await getCollection('tutorials');
+const techPosts = await getCollection('tech');
+const wikiPosts = await getCollection('wiki');
+
+const shandianshu = getBrandBySlug('shandianshu') || BRANDS[0];
+const compareBrands = BRANDS.slice(0, 4);
+const homeFaq = FAQ_ITEMS.slice(0, 6);
+const knowledgeEntries = [
+  ...techPosts.map((p) => ({ ...p, base: '/tech', theme: 'tech' as const })),
+  ...wikiPosts.map((p) => ({ ...p, base: '/wiki', theme: 'wiki' as const })),
+];
+---
+
+<BaseLayout
+  title={SITE_CONFIG.name}
+  description="机场 Atlas（JICHANG ATLAS）— 全球地图图鉴、机场信息研究、网络线路数据与专业评测媒体，提供综合排行榜、闪电鼠深度档案、测速实验室与高性价比专题。"
+>
+  <!-- 1. 品牌 Hero -->
+  <section class="hero-band">
+    <div class="atlas-container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pills">
+            <Badge theme="rankings" variant="yellow" size="md">JICHANG ATLAS · 全球线路图鉴</Badge>
+            <span class="hero-pill-live">● 三网探针实时监测模型</span>
+          </div>
+          <h1 class="hero-title">
+            以全球图鉴视角，实测研究每一条跨境网络专线
+          </h1>
+          <p class="hero-desc">
+            {SITE_CONFIG.tagline}。我们以 7×24 小时延迟与晚高峰吞吐数据为基础，用现代科技杂志的客观视角，拆解机场品牌架构、专线质量、高性价比策略与潜在风险。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--yellow" href="/rankings/">浏览机场综合排行榜 →</a>
+            <a class="btn btn--ghost-light" href="/brands/shandianshu/">查看主推：闪电鼠档案</a>
+            <button type="button" class="btn btn--ghost-light" data-open-search>全站搜索 (Ctrl+K)</button>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="hero-kpi">
+              <strong>29ms</strong>
+              <span>旗舰香港专线均延</span>
+            </div>
+            <div class="hero-kpi">
+              <strong>6 大区</strong>
+              <span>HK / JP / SG / TW / US / EU</span>
+            </div>
+            <div class="hero-kpi">
+              <strong>5 维模型</strong>
+              <span>晚高峰 · 稳定 · 解锁 · 透明 · 售后</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="全球图鉴航线示意图">
+          <div class="hero-map-card">
+            <div class="hero-map-card__top">
+              <span>ATLAS GLOBAL ROUTE MAP</span>
+              <span class="hero-map-card__tag">IEPL / BGP / REALITY</span>
+            </div>
+            <svg viewBox="0 0 460 270" width="460" height="270" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="460" height="270" rx="14" fill="#112E4F" />
+              <path d="M0 45H460M0 90H460M0 135H460M0 180H460M0 225H460M76 0V270M152 0V270M228 0V270M304 0V270M380 0V270" stroke="#2878C8" stroke-opacity="0.22" stroke-width="1" />
+              <!-- Continents silhouette arcs -->
+              <ellipse cx="148" cy="126" rx="108" ry="72" stroke="#4CA3F5" stroke-opacity="0.25" stroke-dasharray="5 5" />
+              <ellipse cx="322" cy="134" rx="96" ry="62" stroke="#159B83" stroke-opacity="0.28" stroke-dasharray="5 5" />
+              <!-- Primary Meridian Arcs -->
+              <path d="M122 158C156 112 204 92 254 114" stroke="#F3C75B" stroke-width="3" stroke-linecap="round" />
+              <path d="M122 158C164 134 218 142 268 176" stroke="#159B83" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M122 158C194 74 294 64 388 94" stroke="#4CA3F5" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M254 114C312 106 352 138 396 178" stroke="#8068D9" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Nodes -->
+              <circle cx="122" cy="158" r="7" fill="#F3C75B" stroke="#112E4F" stroke-width="2" />
+              <circle cx="254" cy="114" r="6" fill="#159B83" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="268" cy="176" r="5.5" fill="#F28C45" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="388" cy="94" r="5.5" fill="#4CA3F5" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="396" cy="178" r="5.5" fill="#EF6B65" stroke="#FFFFFF" stroke-width="2" />
+              <!-- Labels -->
+              <rect x="76" y="172" width="92" height="22" rx="11" fill="#1B4677" />
+              <text x="122" y="187" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="sans-serif">HKG / SZX 29ms</text>
+              <rect x="218" y="84" width="74" height="20" rx="10" fill="#159B83" />
+              <text x="255" y="98" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">NRT 48ms</text>
+              <rect x="234" y="188" width="72" height="20" rx="10" fill="#F28C45" />
+              <text x="270" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">SIN 56ms</text>
+              <rect x="346" y="64" width="76" height="20" rx="10" fill="#2878C8" />
+              <text x="384" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">LAX 146ms</text>
+              <rect x="356" y="190" width="74" height="20" rx="10" fill="#8068D9" />
+              <text x="393" y="204" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="sans-serif">FRA 172ms</text>
+            </svg>
+            <div class="hero-map-card__foot">
+              <span>已收录样本：{BRANDS.length} 家</span>
+              <span>评测报告：{reviews.length} 篇</span>
+              <span>技术与百科：{knowledgeEntries.length} 篇</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 机场 Atlas 品牌介绍 -->
+  <section class="atlas-section" id="about-atlas">
+    <div class="atlas-container">
+      <SectionHeader
+        eyebrow="ABOUT JICHANG ATLAS"
+        title="机场 Atlas 品牌研究方法与四大坐标"
+        description="不做盲目堆砌推广的榜单站点，而是用统一探针指标、架构图谱与风控提示，建立可持续复核的机场信息研究媒体。"
+        theme="rankings"
+        ctaLabel="查看品牌数据库"
+        ctaHref="/brands/"
+      />
+      <div class="grid-4">
+        {SITE_CONFIG.researchPillars.map((pillar) => (
+          <article class="pillar-card atlas-card" style={`--pillar-accent: ${pillar.accent};`}>
+            <span class="pillar-card__code">{pillar.code}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 核心机场排行榜入口 -->
+  <section class="atlas-section atlas-section--tight" id="core-rankings">
+    <div class="atlas-container">
+      <div class="atlas-band atlas-band--tinted" data-theme="rankings">
+        <SectionHeader
+          eyebrow="排行榜 · 蓝色系"
+          title="核心机场综合排行榜"
+          description="支持按主力专线、便宜高性价比与免费/一元试错实时切换筛选，兼顾延迟、吞吐与晚高峰可用率。"
+          theme="rankings"
+          ctaLabel="进入完整排行榜"
+          ctaHref="/rankings/"
+        />
+        <RankingTable brands={BRANDS} idPrefix="home-ranking" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 闪电鼠主推品牌展示区域 -->
+  <section class="atlas-section" id="spotlight-shandianshu">
+    <div class="atlas-container">
+      <div class="spotlight-box">
+        <div class="spotlight-box__left">
+          <div class="spotlight-box__badges">
+            <Badge theme="brands" variant="yellow" size="md">ATLAS 年度主力推荐 · 闪电鼠</Badge>
+            <Badge theme="rankings" variant="solid" size="md">综合评分 {shandianshu.score.toFixed(1)} / 10</Badge>
+          </div>
+          <h2 class="spotlight-box__title">闪电鼠（{shandianshu.englishName}）— {shandianshu.tagline}</h2>
+          <p class="spotlight-box__desc">{shandianshu.summary}</p>
+
+          <ul class="spotlight-box__list">
+            {shandianshu.highlights.map((item) => (
+              <li>✓ {item}</li>
+            ))}
+          </ul>
+
+          <div class="spotlight-box__actions">
+            <a class="btn btn--yellow" href={`/brands/${shandianshu.slug}/`}>阅读闪电鼠完整档案 →</a>
+            <a class="btn btn--ghost-light" href={`/reviews/${shandianshu.reviewSlug}/`}>查看三网实测评测</a>
+          </div>
+        </div>
+
+        <div class="spotlight-box__right">
+          <div class="spotlight-stat">
+            <span>传输架构</span>
+            <strong>{shandianshu.routeType}</strong>
+          </div>
+          <div class="spotlight-stat">
+            <span>香港均值延迟</span>
+            <strong>{shandianshu.avgLatencyHkMs} ms</strong>
+          </div>
+          <div class="spotlight-stat">
+            <span>实验室峰值速率</span>
+            <strong>{shandianshu.peakThroughputMbps} Mbps</strong>
+          </div>
+          <div class="spotlight-stat">
+            <span>晚高峰可用率</span>
+            <strong>{shandianshu.stabilityRate}</strong>
+          </div>
+          <div class="spotlight-stat spotlight-stat--wide">
+            <span>流媒体 & AI 支持</span>
+            <strong>{shandianshu.streamingUnlock} · {shandianshu.aiUnlock}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 免费机场专题 + 6. 一元机场专题 + 7. 便宜机场专题 -->
+  <section class="atlas-section atlas-section--tight" id="value-specials">
+    <div class="atlas-container">
+      <div class="specials-stack">
+        <!-- 5. 免费机场专题 -->
+        <div class="atlas-band atlas-band--tinted" data-theme="free">
+          <SectionHeader
+            eyebrow="免费机场 · 青绿色系"
+            title="免费机场专题：体验额度、限制与安全边界"
+            description="梳理真实提供免费试用配额的节点特征，明确限速与隐私边界，帮助新手零成本验证客户端连通性。"
+            theme="free"
+            ctaLabel="进入免费机场专题"
+            ctaHref="/free/"
+          />
+          <div class="grid-3">
+            {BRANDS.filter((b) => b.tier === 'free').map((b) => (
+              <BrandCard brand={b} compact={true} />
+            ))}
+            <article class="guide-mini atlas-card">
+              <Badge theme="free" variant="solid">使用准则</Badge>
+              <h3>免费节点适合做什么？</h3>
+              <p>建议仅用于 Clash / Sing-box 客户端首次导入测试与轻度公开文档查询，避免登录网银或敏感账号。</p>
+              <a class="guide-mini__link" href="/free/">查看免费机场筛选清单 →</a>
+            </article>
+            <article class="guide-mini atlas-card">
+              <Badge theme="risk" variant="tint">安全提醒</Badge>
+              <h3>警惕“永久免费不限速”陷阱</h3>
+              <p>服务器带宽具有刚性成本，无明确公益背景却宣称永久不限流量的服务常伴随劫持或数据采集风险。</p>
+              <a class="guide-mini__link" href="/risk-alerts/">阅读安全识别指南 →</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- 6. 一元机场专题 & 7. 便宜机场专题 -->
+        <div class="grid-2">
+          <div class="atlas-band atlas-band--tinted" data-theme="oneyuan">
+            <SectionHeader
+              eyebrow="一元机场 · 活力橙系"
+              title="一元机场专题"
+              description="低门槛试错与应急备用通道观察，看清并发设备限制与高峰拥塞现实。"
+              theme="oneyuan"
+              ctaLabel="进入一元专题"
+              ctaHref="/one-yuan/"
+            />
+            <div class="stack-gap">
+              {BRANDS.filter((b) => b.tier === 'one-yuan').map((b) => (
+                <BrandCard brand={b} compact={true} />
+              ))}
+              <RiskCallout
+                title="一元机场选购三原则"
+                points={[
+                  '坚持只买单月试错，不充值半年/年付大额套餐',
+                  '主要作为主力机场维护时的临时备用线路',
+                  '避开需要下载不明专属修改客户端的产品',
+                ]}
+              />
+            </div>
+          </div>
+
+          <div class="atlas-band atlas-band--tinted" data-theme="budget">
+            <SectionHeader
+              eyebrow="便宜机场 · 高性价比"
+              title="便宜机场专题（10–25元/月）"
+              description="平衡价格与稳定性的日常主力优选，聚焦 1× 倍率与透明月付。"
+              theme="budget"
+              ctaLabel="进入便宜机场专题"
+              ctaHref="/budget/"
+            />
+            <div class="stack-gap">
+              {BRANDS.filter((b) => b.tier === 'budget').map((b) => (
+                <BrandCard brand={b} compact={true} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 机场深度评测 -->
+  <section class="atlas-section" id="deep-reviews">
+    <div class="atlas-container">
+      <div class="atlas-band atlas-band--tinted" data-theme="reviews">
+        <SectionHeader
+          eyebrow="深度评测 · 紫色系"
+          title="机场深度评测报告"
+          description="基于多日连续探针采样与五维评分模型，逐项拆解晚高峰速率、流媒体解锁与真实不足。"
+          theme="reviews"
+          ctaLabel="查看全部深度评测"
+          ctaHref="/reviews/"
+        />
+        <div class="grid-2">
+          {reviews.map((review) => (
+            <TopicCard
+              title={review.data.title}
+              description={review.data.description}
+              href={`/reviews/${review.id}/`}
+              theme="reviews"
+              badgeText={`综合 ${review.data.overallScore.toFixed(1)} 分`}
+              metaText={`更新 ${review.data.updatedDate}`}
+              tags={[review.data.brandName, `阅读 ${review.data.readingTime}`]}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 机场品牌库 -->
+  <section class="atlas-section atlas-section--tight" id="brand-database">
+    <div class="atlas-container">
+      <SectionHeader
+        eyebrow="品牌数据库 · 品牌蓝"
+        title="机场 Atlas 收录品牌档案库"
+        description="按传输架构、入口地区、协议兼容性与月付预算整理的结构化品牌图鉴。"
+        theme="brands"
+        ctaLabel="进入品牌数据库"
+        ctaHref="/brands/"
+      />
+      <div class="grid-3">
+        {BRANDS.map((brand) => (
+          <BrandCard brand={brand} compact={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 最新教程 + 11. 网络技术百科 -->
+  <section class="atlas-section" id="tutorials-and-wiki">
+    <div class="atlas-container">
+      <div class="grid-2">
+        <div class="atlas-band atlas-band--tinted" data-theme="tutorials">
+          <SectionHeader
+            eyebrow="使用教程 · 青绿色系"
+            title="最新客户端上手教程"
+            description="覆盖 Clash Verge Rev、Sing-box 等主流客户端规范配置与 TUN 模式排错。"
+            theme="tutorials"
+            ctaLabel="全部教程"
+            ctaHref="/tutorials/"
+          />
+          <div class="stack-gap">
+            {tutorials.map((post) => (
+              <TopicCard
+                title={post.data.title}
+                description={post.data.description}
+                href={`/tutorials/${post.id}/`}
+                theme="tutorials"
+                badgeText={post.data.categoryLabel}
+                metaText={post.data.readingTime}
+                tags={post.data.tags}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div class="atlas-band atlas-band--tinted" data-theme="tech">
+          <SectionHeader
+            eyebrow="网络技术与百科 · 青绿色系"
+            title="网络技术解析与知识百科"
+            description="读懂 IEPL/IPLC 专线、VLESS + Reality、BGP Anycast 与流媒体 IP 纯净度原理。"
+            theme="tech"
+            ctaLabel="探索技术专栏"
+            ctaHref="/tech/"
+          />
+          <div class="stack-gap">
+            {knowledgeEntries.slice(0, 2).map((post) => (
+              <TopicCard
+                title={post.data.title}
+                description={post.data.description}
+                href={`${post.base}/${post.id}/`}
+                theme={post.theme}
+                badgeText={post.data.categoryLabel}
+                metaText={post.data.readingTime}
+                tags={post.data.tags}
+              />
+            ))}
+          </div>
+          <div class="wiki-quick-links">
+            <a class="btn btn--outline" href="/wiki/">进入知识百科词典 →</a>
+            <a class="btn btn--outline" href="/tech/">阅读全部技术研究 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. 测速实验室 -->
+  <section class="atlas-section atlas-section--tight" id="speedlab-section">
+    <div class="atlas-container">
+      <div class="speedlab-panel">
+        <div class="speedlab-panel__head">
+          <div>
+            <span class="speedlab-eyebrow">测速实验室 · 蓝紫色系</span>
+            <h2 class="speedlab-title">Atlas 全球节点测速与晚高峰监控模型</h2>
+            <p class="speedlab-desc">
+              横向对比主力 IEPL 专线与标准 BGP 中转节点在六大高频区域的均值延迟、丢包率与峰值吞吐参考。
+            </p>
+          </div>
+          <a class="btn btn--yellow" href="/speedlab/">查看实验室完整遥测 →</a>
+        </div>
+
+        <div class="grid-3 speedlab-probes">
+          {SPEEDLAB_PROBES.map((probe) => (
+            <div class="probe-pill">
+              <span class="probe-dot" aria-hidden="true"></span>
+              <div>
+                <strong>{probe.label}</strong>
+                <span>{probe.status} · {probe.window}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="speedlab-bars-wrap">
+          <SpeedMetricBar metrics={SPEEDLAB_METRICS} compact={true} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. 品牌比较 -->
+  <section class="atlas-section" id="brand-compare">
+    <div class="atlas-container">
+      <SectionHeader
+        eyebrow="品牌比较 · 多维矩阵"
+        title="热门机场核心参数横向对比"
+        description="同屏对比价格门槛、专线架构、香港延迟、并发设备数及流媒体 / AI 支持情况。"
+        theme="compare"
+        ctaLabel="进入完整对比中心"
+        ctaHref="/compare/"
+      />
+      <CompareMatrix brands={compareBrands} />
+    </div>
+  </section>
+
+  <!-- 14. 常见问题 -->
+  <section class="atlas-section atlas-section--tight" id="home-faq">
+    <div class="atlas-container">
+      <SectionHeader
+        eyebrow="FAQ · 常见问题"
+        title="选型、测速与客户端高频疑问解答"
+        description="汇总机场评分标准、线路区别、安全边界与客户端选型的核心解答。"
+        theme="faq"
+        ctaLabel="查看全部 FAQ"
+        ctaHref="/faq/"
+      />
+      <FAQ items={homeFaq} />
+    </div>
+  </section>
+  <!-- 15. 完整页脚由 BaseLayout 自动挂载 -->
+</BaseLayout>
+
+<style>
+  .hero-band {
+    background: linear-gradient(135deg, #123154 0%, #173B63 44%, #2878C8 100%);
+    color: #FFFFFF;
+    padding-block: var(--space-10) var(--space-12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-band .atlas-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1.18fr 1fr;
+    }
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hero-pill-live {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #A7F3D0;
+  }
+
+  .hero-title {
+    margin-top: var(--space-4);
+    font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-desc {
+    margin-top: var(--space-4);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 620px;
+  }
+
+  .hero-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero-kpis {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 560px) {
+    .hero-kpis {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .hero-kpi {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-kpi strong {
+    display: block;
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-yellow);
+  }
+
+  .hero-kpi span {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .hero-map-card {
+    background: rgba(13, 35, 62, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-map-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-map-card__tag {
+    color: var(--color-yellow);
+    font-weight: 700;
+  }
+
+  .hero-map-card svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+
+  .hero-map-card__foot {
+    margin-top: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  /* 2. Pillars */
+  .pillar-card {
+    padding: var(--space-5);
+    border-top: 4px solid var(--pillar-accent);
+  }
+
+  .pillar-card__code {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--pillar-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .pillar-card h3 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-2);
+  }
+
+  .pillar-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  /* 4. Shandianshu Spotlight */
+  .spotlight-box {
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    background: linear-gradient(135deg, #173B63 0%, #1F5793 58%, #2878C8 100%);
+    color: #FFFFFF;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  @media (min-width: 960px) {
+    .spotlight-box {
+      padding: var(--space-8);
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .spotlight-box__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .spotlight-box__title {
+    margin-top: var(--space-4);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .spotlight-box__desc {
+    margin-top: var(--space-3);
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.88);
+    line-height: var(--leading-relaxed);
+  }
+
+  .spotlight-box__list {
+    margin-top: var(--space-4);
+    display: grid;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: #EAF4FF;
+  }
+
+  .spotlight-box__actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .spotlight-box__right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .spotlight-stat {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .spotlight-stat--wide {
+    grid-column: 1 / -1;
+  }
+
+  .spotlight-stat span {
+    display: block;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .spotlight-stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  /* 5-7. Specials */
+  .specials-stack {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .stack-gap {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .guide-mini {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .guide-mini h3 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .guide-mini p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .guide-mini__link {
+    margin-top: auto;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-brand-blue);
+  }
+
+  .wiki-quick-links {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* 12. SpeedLab */
+  .speedlab-panel {
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    background: linear-gradient(135deg, #214B8F 0%, #3E54BA 52%, #6D54C8 100%);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (min-width: 768px) {
+    .speedlab-panel {
+      padding: var(--space-8);
+    }
+  }
+
+  .speedlab-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .speedlab-eyebrow {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--color-yellow);
+    margin-bottom: var(--space-2);
+  }
+
+  .speedlab-title {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 800;
+  }
+
+  .speedlab-desc {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 680px;
+  }
+
+  .speedlab-probes {
+    margin-bottom: var(--space-5);
+  }
+
+  .probe-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .probe-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #5EEAD4;
+    flex-shrink: 0;
+  }
+
+  .probe-pill strong {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  .probe-pill span {
+    display: block;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .speedlab-bars-wrap {
+    margin-top: var(--space-2);
+  }
+</style>

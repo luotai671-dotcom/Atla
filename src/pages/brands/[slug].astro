@@ -1,0 +1,287 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/layout/Breadcrumb.astro';
+import Badge from '@components/ui/Badge.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { BRANDS, type BrandRecord } from '@data/brands';
+import { getSectionTheme } from '@utils/theme';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const meta = getSectionTheme(brand.theme);
+---
+
+<BaseLayout
+  title={`${brand.name}（${brand.englishName}）品牌档案与参数解析`}
+  description={`${brand.name} 完整图鉴档案：${brand.routeType}，香港均延 ${brand.avgLatencyHkMs}ms，实验室峰值 ${brand.peakThroughputMbps} Mbps，附实测优势与风险提示。`}
+>
+  <section class="brand-hero" style={`background: ${meta.gradient};`}>
+    <div class="atlas-container">
+      <Breadcrumb
+        items={[
+          { label: '首页', href: '/' },
+          { label: '品牌数据库', href: '/brands/' },
+          { label: brand.name },
+        ]}
+        onDark={true}
+      />
+
+      <div class="brand-hero__grid">
+        <div>
+          <div class="brand-hero__badges">
+            <Badge theme={brand.theme} variant="yellow" size="md">{brand.tierLabel}</Badge>
+            <span class="brand-hero__rank">图鉴综合排名 #{brand.rank}</span>
+          </div>
+          <h1 class="brand-hero__title">{brand.name}（{brand.englishName}）</h1>
+          <p class="brand-hero__tagline">{brand.tagline}</p>
+          <p class="brand-hero__summary">{brand.summary}</p>
+          <div class="brand-hero__actions">
+            {brand.reviewSlug && (
+              <a class="btn btn--yellow" href={`/reviews/${brand.reviewSlug}/`}>阅读 {brand.name} 深度评测 →</a>
+            )}
+            <a class="btn btn--ghost-light" href="/compare/">对比其他机场品牌</a>
+          </div>
+        </div>
+
+        <div class="brand-score-box">
+          <span class="brand-score-box__label">ATLAS 综合评分</span>
+          <strong class="brand-score-box__num">{brand.score.toFixed(1)}</strong>
+          <span class="brand-score-box__sub">满分 10.0 · 晚高峰可用率 {brand.stabilityRate}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="atlas-container atlas-section">
+    <div class="brand-specs-card atlas-card">
+      <h2 class="brand-section-title">核心网络参数档案</h2>
+      <dl class="brand-specs-grid">
+        <div>
+          <dt>传输线路架构</dt>
+          <dd>{brand.routeType}</dd>
+        </div>
+        <div>
+          <dt>国内接入入口</dt>
+          <dd>{brand.entryRegions.join(' / ')}</dd>
+        </div>
+        <div>
+          <dt>主要落地节点区</dt>
+          <dd>{brand.nodeRegions.join(' · ')}</dd>
+        </div>
+        <div>
+          <dt>月付参考起步价</dt>
+          <dd>{brand.startingPriceCny === 0 ? '免费体验额度' : `¥${brand.startingPriceCny} / 月起`}</dd>
+        </div>
+        <div>
+          <dt>计费周期与流量配额</dt>
+          <dd>{brand.billingModel}（{brand.trafficQuota}）</dd>
+        </div>
+        <div>
+          <dt>设备并发上限</dt>
+          <dd>{brand.maxDevices}</dd>
+        </div>
+        <div>
+          <dt>香港均延 / 峰值吞吐</dt>
+          <dd>{brand.avgLatencyHkMs} ms · {brand.peakThroughputMbps} Mbps</dd>
+        </div>
+        <div>
+          <dt>流媒体与 AI 支持</dt>
+          <dd>{brand.streamingUnlock} / {brand.aiUnlock}</dd>
+        </div>
+      </dl>
+
+      <div class="brand-protos">
+        <span>支持协议栈：</span>
+        {brand.protocols.map((p) => (
+          <code>{p}</code>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: var(--space-6);">
+      <section class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-teal);">
+        <h2 class="brand-section-title">实测亮点与适用场景</h2>
+        <ul class="brand-bullet-list">
+          {brand.highlights.map((item) => (
+            <li>✓ {item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <RiskCallout
+        title={`${brand.name} 选购注意事项`}
+        points={brand.cautions}
+        linkHref="/rankings/"
+        linkLabel="返回机场综合排行榜对比"
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    color: #FFFFFF;
+    padding-block: var(--space-8) var(--space-10);
+  }
+
+  .brand-hero__grid {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .brand-hero__grid {
+      grid-template-columns: 1.5fr 0.7fr;
+    }
+  }
+
+  .brand-hero__badges {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .brand-hero__rank {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .brand-hero__title {
+    margin-top: var(--space-3);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+  }
+
+  .brand-hero__tagline {
+    margin-top: var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-yellow);
+  }
+
+  .brand-hero__summary {
+    margin-top: var(--space-3);
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.88);
+    line-height: var(--leading-relaxed);
+  }
+
+  .brand-hero__actions {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .brand-score-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    display: grid;
+    gap: 6px;
+  }
+
+  .brand-score-box__label {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--color-yellow);
+  }
+
+  .brand-score-box__num {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .brand-score-box__sub {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .brand-specs-card {
+    padding: var(--space-6);
+  }
+
+  .brand-section-title {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-4);
+  }
+
+  .brand-specs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .brand-specs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .brand-specs-grid div {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+  }
+
+  .brand-specs-grid dt {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .brand-specs-grid dd {
+    margin: 4px 0 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .brand-protos {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .brand-protos code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--color-tint-blue);
+    border: 1px solid var(--color-border);
+  }
+
+  .brand-bullet-list {
+    display: grid;
+    gap: 10px;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+</style>

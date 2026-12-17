@@ -1,0 +1,90 @@
+---
+interface Props {
+  variant?: 'horizontal' | 'mark' | 'inverse';
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { variant = 'horizontal', size = 'md' } = Astro.props;
+const iconDim = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
+---
+
+<span class={`brand-logo brand-logo--${variant} brand-logo--${size}`}>
+  <svg
+    class="brand-logo__svg"
+    width={iconDim}
+    height={iconDim}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="brandMarkBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#173B63" />
+        <stop offset="100%" stop-color="#2878C8" />
+      </linearGradient>
+      <linearGradient id="brandMarkRoute" x1="14" y1="44" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#159B83" />
+        <stop offset="100%" stop-color="#F3C75B" />
+      </linearGradient>
+    </defs>
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#brandMarkBg)" />
+    <circle cx="32" cy="32" r="19" stroke="#EEF5FC" stroke-opacity="0.34" stroke-width="1.6" />
+    <ellipse cx="32" cy="32" rx="9.5" ry="19" stroke="#EEF5FC" stroke-opacity="0.28" stroke-width="1.4" />
+    <path d="M13 32H51" stroke="#EEF5FC" stroke-opacity="0.28" stroke-width="1.4" />
+    <path d="M16 41C23 30 34 23 48 20" stroke="url(#brandMarkRoute)" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M32 15L36.5 29.5L47 32L35 36.5L32 49L28.5 35.5L17 32L29 28.5L32 15Z" fill="#FFFFFF" fill-opacity="0.93" />
+    <circle cx="48" cy="20" r="4" fill="#F3C75B" stroke="#173B63" stroke-width="1.5" />
+  </svg>
+  {variant !== 'mark' && (
+    <span class="brand-logo__text">
+      <span class="brand-logo__name">机场 Atlas</span>
+      <span class="brand-logo__sub">JICHANG ATLAS</span>
+    </span>
+  )}
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo__svg {
+    flex-shrink: 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(23, 59, 99, 0.16);
+  }
+
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+
+  .brand-logo__name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-logo__sub {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-brand-blue);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .brand-logo--inverse .brand-logo__name {
+    color: #FFFFFF;
+  }
+
+  .brand-logo--inverse .brand-logo__sub {
+    color: var(--color-yellow);
+  }
+</style>

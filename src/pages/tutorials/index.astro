@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+
+const tutorials = await getCollection('tutorials');
+---
+
+<CategoryLayout
+  title="使用教程中心 — Clash Verge Rev 与 Sing-box 上手指南"
+  description="覆盖桌面端与移动端现代代理客户端的规范安装校验、订阅导入、TUN 虚拟网卡设置与常见故障排除。"
+  theme="tutorials"
+  eyebrow="使用教程 · 青绿色系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用教程' }]}
+  stats={[
+    { label: '首批教程数', value: `${tutorials.length} 篇` },
+    { label: '覆盖内核', value: 'Mihomo / Sing-box' },
+    { label: '安全规范', value: '仅官方仓库' },
+    { label: '适用平台', value: '全端覆盖' },
+  ]}
+>
+  <div class="grid-2">
+    {tutorials.map((post) => (
+      <TopicCard
+        title={post.data.title}
+        description={post.data.description}
+        href={`/tutorials/${post.id}/`}
+        theme="tutorials"
+        badgeText={post.data.categoryLabel}
+        metaText={post.data.readingTime}
+        tags={post.data.tags}
+      />
+    ))}
+  </div>
+</CategoryLayout>

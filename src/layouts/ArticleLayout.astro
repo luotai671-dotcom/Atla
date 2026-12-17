@@ -1,0 +1,168 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import { getSectionTheme } from '@utils/theme';
+import type { HeadingItem } from '@utils/toc';
+import type { BreadcrumbItem } from '@components/layout/Breadcrumb.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/layout/Breadcrumb.astro';
+import ArticleTOC from '@components/content/ArticleTOC.astro';
+import Badge from '@components/ui/Badge.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  theme: SectionThemeKey;
+  categoryLabel: string;
+  publishDate: string;
+  updatedDate: string;
+  readingTime: string;
+  tags?: string[];
+  headings: HeadingItem[];
+  breadcrumbs: BreadcrumbItem[];
+  backHref: string;
+  backLabel: string;
+}
+
+const {
+  title,
+  description,
+  theme,
+  categoryLabel,
+  publishDate,
+  updatedDate,
+  readingTime,
+  tags = [],
+  headings,
+  breadcrumbs,
+  backHref,
+  backLabel,
+} = Astro.props;
+
+const meta = getSectionTheme(theme);
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article class="article-page" data-theme={theme}>
+    <header class="article-hero" style={`background: ${meta.tint}; border-bottom: 1px solid var(--color-border);`}>
+      <div class="atlas-container">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="article-hero__meta">
+          <Badge theme={theme} variant="solid" size="md">{categoryLabel}</Badge>
+          <span>发布：{publishDate}</span>
+          <span>更新：{updatedDate}</span>
+          <span>预计阅读：{readingTime}</span>
+        </div>
+        <h1 class="article-hero__title">{title}</h1>
+        <p class="article-hero__desc">{description}</p>
+        {tags.length > 0 && (
+          <div class="article-hero__tags">
+            {tags.map((tag) => (
+              <span>#{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="atlas-container atlas-section">
+      <div class="article-grid">
+        <div class="article-body atlas-card">
+          <div class="prose">
+            <slot />
+          </div>
+          <div class="article-footer-nav">
+            <a class="btn btn--outline" href={backHref}>← 返回{backLabel}</a>
+            <a class="btn btn--primary" href="/rankings/">查看机场综合排行榜 →</a>
+          </div>
+        </div>
+
+        <div class="article-aside">
+          <ArticleTOC headings={headings} />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-hero {
+    padding-block: var(--space-8);
+  }
+
+  .article-hero__meta {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .article-hero__title {
+    margin-top: var(--space-3);
+    font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--color-deep-sea);
+    max-width: 860px;
+  }
+
+  .article-hero__desc {
+    margin-top: var(--space-3);
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    max-width: 800px;
+  }
+
+  .article-hero__tags {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .article-hero__tags span {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-deep-sea);
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 1fr) 280px;
+    }
+  }
+
+  .article-body {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .article-body {
+      padding: var(--space-8);
+    }
+  }
+
+  .article-footer-nav {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+</style>

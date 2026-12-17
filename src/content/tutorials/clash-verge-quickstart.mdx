@@ -1,0 +1,29 @@
+---
+title: "Clash Verge Rev 快速入门：订阅导入、分流规则与 TUN 模式标准配置"
+description: "手把手梳理 Windows 与 macOS 桌面端 Clash Verge Rev 的规范安装校验、订阅更新与 TUN 系统接管步骤。"
+categoryLabel: "桌面端教程"
+publishDate: "2026-12-08"
+updatedDate: "2026-12-15"
+readingTime: "5 分钟"
+tags: ["Clash Verge", "Windows", "macOS", "TUN 模式"]
+featured: true
+---
+
+## 安装前的安全校验规范
+
+下载桌面端客户端时，务必确认来源于官方发布仓库，核对安装包校验值（SHA256），避免使用来路不明的第三方打包版本。
+
+## 三步完成订阅配置
+
+1. 复制机场后台提供的 **Clash 专用订阅链接**。
+2. 打开 Clash Verge Rev 左侧 **订阅（Profiles）** 面板，粘贴链接并点击导入。
+3. 在 **代理（Proxies）** 页面切换至规则模式（Rule），并运行一次延迟测试确认连通性。
+
+### 何时开启 TUN 模式
+
+当遇到命令行工具（Git、Node、Docker）或桌面客户端不遵循系统 HTTP 代理时，开启 **TUN 虚拟网卡模式** 可接管全系统流量，避免终端请求直连超时。
+
+## 常见异常快速排查
+
+- **系统时间偏差**：本地时钟误差超过 60 秒会导致 TLS/Trojan/VLESS 握手失败，建议开启系统自动校时。
+- **规则未生效**：检查浏览器是否开启了额外的代理扩展导致端口冲突。

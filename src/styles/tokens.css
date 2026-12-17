@@ -1,0 +1,123 @@
+/**
+ * 机场 Atlas (JICHANG ATLAS) — Design Tokens
+ * Breakpoints (documented for media queries):
+ *   --bp-sm: 640px
+ *   --bp-md: 768px
+ *   --bp-lg: 1024px
+ *   --bp-xl: 1200px
+ *   --bp-2xl: 1440px
+ */
+
+:root {
+  /* === Global Brand & Neutral Palette === */
+  --color-brand-blue: #2878C8;
+  --color-deep-sea: #173B63;
+  --color-teal: #159B83;
+  --color-orange: #F28C45;
+  --color-coral: #EF6B65;
+  --color-yellow: #F3C75B;
+  --color-purple: #8068D9;
+
+  --color-tint-blue: #EEF5FC;
+  --color-tint-green: #EDF7F2;
+  --color-tint-orange: #FFF3E8;
+  --color-tint-purple: #F3F0FC;
+  --color-tint-coral: #FEF0EF;
+  --color-tint-indigo: #EEF2FD;
+  --color-tint-yellow: #FEF9E7;
+
+  --color-bg: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5FA;
+  --color-text-primary: #243247;
+  --color-text-secondary: #69778A;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E4EAF1;
+  --color-border-strong: #CBD6E4;
+
+  /* === Category Color Management === */
+  --cat-rankings-accent: #2878C8;
+  --cat-rankings-tint: #EEF5FC;
+
+  --cat-free-accent: #159B83;
+  --cat-free-tint: #EDF7F2;
+
+  --cat-oneyuan-accent: #F28C45;
+  --cat-oneyuan-tint: #FFF3E8;
+
+  --cat-reviews-accent: #8068D9;
+  --cat-reviews-tint: #F3F0FC;
+
+  --cat-tech-accent: #159B83;
+  --cat-tech-tint: #EDF7F2;
+
+  --cat-speedlab-accent: #5B6ED8;
+  --cat-speedlab-tint: #EEF2FD;
+
+  --cat-risk-accent: #EF6B65;
+  --cat-risk-tint: #FEF0EF;
+
+  /* Active theme defaults (overridden via [data-theme="..."]) */
+  --theme-accent: var(--color-brand-blue);
+  --theme-tint: var(--color-tint-blue);
+  --theme-ink: var(--color-deep-sea);
+
+  /* === Typography === */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.375rem;    /* 38px */
+
+  --leading-tight: 1.24;
+  --leading-snug: 1.4;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.78;
+
+  /* === Spacing Scale === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* === Radii === */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* === Elevation / Shadows === */
+  --shadow-xs: 0 1px 2px rgba(23, 59, 99, 0.05);
+  --shadow-sm: 0 3px 10px rgba(23, 59, 99, 0.06);
+  --shadow-md: 0 10px 28px rgba(23, 59, 99, 0.08);
+  --shadow-lg: 0 20px 48px rgba(23, 59, 99, 0.13);
+
+  /* === Layout & Z-Index === */
+  --header-height: 68px;
+  --sidebar-width: 248px;
+  --sidebar-active-width: 248px;
+  --container-max: 1200px;
+
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-sidebar: 40;
+  --z-header: 60;
+  --z-megamenu: 70;
+  --z-drawer: 90;
+  --z-modal: 110;
+}

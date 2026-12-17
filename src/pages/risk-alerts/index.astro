@@ -1,0 +1,46 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import StatCard from '@components/ui/StatCard.astro';
+---
+
+<CategoryLayout
+  title="风险提醒与避坑中心 — 识别超售、虚假专线与客户端安全风险"
+  description="机场 Atlas 珊瑚红预警专栏，系统归纳低价年付跑路征兆、倍率陷阱、虚假专线宣传与非官方客户端安全边界。"
+  theme="risk"
+  eyebrow="风险提醒 · 珊瑚红"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '风险提醒' }]}
+  stats={[
+    { label: '高发风险项', value: '4 大类' },
+    { label: '首推周期', value: '按月订阅' },
+    { label: '客户端原则', value: '仅官方开源仓' },
+    { label: '安全底线', value: '二次验证 + HTTPS' },
+  ]}
+>
+  <div class="grid-3" style="margin-bottom: var(--space-8);">
+    <StatCard label="风险一：资金盘化" value="超低价永久" detail="明显低于带宽成本的多年套餐" theme="risk" />
+    <StatCard label="风险二：虚假倍率" value="隐藏 3x–5x" detail="表面大流量实则扣费翻倍" theme="risk" />
+    <StatCard label="风险三：闭源客户端" value="私有修改包" detail="存在劫持与本地进程注入风险" theme="risk" />
+  </div>
+
+  <div style="display: grid; gap: var(--space-5);">
+    <RiskCallout
+      title="避坑清单 A：账单与套餐周期风控"
+      points={[
+        '任何不提供月付选项、强制要求年付或永久充值的站点均应保持高度警惕。',
+        '购买前确认重置周期（按月自然日重置 vs 按购买日顺延）以及未使用流量是否清零。',
+      ]}
+      linkHref="/rankings/"
+      linkLabel="查看支持透明月付的排行品牌"
+    />
+    <RiskCallout
+      title="避坑清单 B：线路真实性与客户端安全"
+      points={[
+        '真 IEPL / IPLC 专线通常配备国内入口地址，且晚高峰延迟波动远小于直连节点。',
+        '只从 GitHub 官方 Release 或 App Store 正规渠道获取 Clash Verge Rev、Sing-box、Shadowrocket。',
+      ]}
+      linkHref="/tutorials/"
+      linkLabel="前往规范客户端使用教程"
+    />
+  </div>
+</CategoryLayout>

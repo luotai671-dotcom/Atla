@@ -1,0 +1,126 @@
+---
+import type { FaqItem } from '@data/faq';
+import { buildFaqJsonLd } from '@utils/seo';
+
+interface Props {
+  items: FaqItem[];
+  emitSchema?: boolean;
+  idPrefix?: string;
+}
+
+const { items, emitSchema = true, idPrefix = 'atlas-faq' } = Astro.props;
+const schema = emitSchema ? buildFaqJsonLd(items) : null;
+---
+
+<div class="faq-list" data-faq-root={idPrefix}>
+  {items.map((item, index) => {
+    const isOpen = index === 0;
+    return (
+      <details class="faq-item atlas-card" open={isOpen}>
+        <summary class="faq-item__summary">
+          <span class="faq-item__cat">{item.category}</span>
+          <span class="faq-item__q">{item.question}</span>
+          <span class="faq-item__chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-item__body">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    );
+  })}
+</div>
+
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+<style>
+  .faq-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .faq-item {
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .faq-item[open] {
+    border-color: color-mix(in srgb, var(--color-brand-blue) 42%, var(--color-border));
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__cat {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-brand-blue);
+    background: var(--color-tint-blue);
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .faq-item__q {
+    flex: 1;
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
+
+  .faq-item__chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--color-text-secondary);
+    border-bottom: 2px solid var(--color-text-secondary);
+    transform: rotate(45deg);
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+    margin-left: var(--space-2);
+  }
+
+  .faq-item[open] .faq-item__chevron {
+    transform: rotate(-135deg);
+    border-color: var(--color-brand-blue);
+  }
+
+  .faq-item__body {
+    padding: 0 var(--space-5) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-3);
+  }
+
+  @media (max-width: 639px) {
+    .faq-item__summary {
+      flex-wrap: wrap;
+      padding: var(--space-4);
+    }
+
+    .faq-item__q {
+      flex-basis: calc(100% - 28px);
+      order: 2;
+    }
+
+    .faq-item__cat {
+      order: 1;
+    }
+
+    .faq-item__chevron {
+      order: 3;
+    }
+  }
+</style>

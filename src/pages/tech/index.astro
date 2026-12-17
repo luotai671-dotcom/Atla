@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+
+const techPosts = await getCollection('tech');
+---
+
+<CategoryLayout
+  title="网络技术专栏 — 跨境专线拓扑与现代加密协议研究"
+  description="深入解析 IEPL 与 IPLC 内网专线差异、VLESS + Reality 传输机制及抗探测工程实现原理。"
+  theme="tech"
+  eyebrow="网络技术 · 青绿色系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '网络技术' }]}
+  stats={[
+    { label: '首批技术文', value: `${techPosts.length} 篇` },
+    { label: '重点议题', value: 'IEPL / Reality' },
+    { label: '内容定位', value: '架构原理拆解' },
+    { label: '联动栏目', value: '测速实验室' },
+  ]}
+>
+  <div class="grid-2">
+    {techPosts.map((post) => (
+      <TopicCard
+        title={post.data.title}
+        description={post.data.description}
+        href={`/tech/${post.id}/`}
+        theme="tech"
+        badgeText={post.data.categoryLabel}
+        metaText={post.data.readingTime}
+        tags={post.data.tags}
+      />
+    ))}
+  </div>
+</CategoryLayout>

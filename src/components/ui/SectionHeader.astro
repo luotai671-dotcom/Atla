@@ -1,0 +1,89 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import { getSectionTheme } from '@utils/theme';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  theme?: SectionThemeKey;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const { eyebrow, title, description, theme = 'rankings', ctaLabel, ctaHref } = Astro.props;
+const meta = getSectionTheme(theme);
+---
+
+<div class="section-header" style={`--sh-accent: ${meta.accent}; --sh-tint: ${meta.tint}; --sh-ink: ${meta.badgeText};`}>
+  <div class="section-header__copy">
+    <span class="section-header__eyebrow">
+      <span class="section-header__dot" aria-hidden="true"></span>
+      {eyebrow}
+    </span>
+    <h2 class="section-header__title">{title}</h2>
+    {description && <p class="section-header__desc">{description}</p>}
+  </div>
+  {ctaLabel && ctaHref && (
+    <a class="btn btn--outline section-header__cta" href={ctaHref}>
+      {ctaLabel}
+      <span aria-hidden="true">→</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-header__copy {
+    max-width: 700px;
+  }
+
+  .section-header__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--sh-tint);
+    color: var(--sh-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-2);
+  }
+
+  .section-header__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sh-accent);
+  }
+
+  .section-header__title {
+    font-size: clamp(1.375rem, 2.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    color: var(--color-deep-sea);
+  }
+
+  .section-header__desc {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  @media (min-width: 768px) {
+    .section-header__desc {
+      font-size: var(--text-base);
+    }
+  }
+</style>

@@ -1,0 +1,219 @@
+---
+import { PRIMARY_NAV } from '@data/navigation';
+import { getSectionTheme } from '@utils/theme';
+import BrandLogoMark from '@components/brand/BrandLogoMark.astro';
+import SearchBox from '@components/ui/SearchBox.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isNavActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/' || path === '';
+  return path.startsWith(href);
+}
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <div class="site-header__left">
+      <button
+        type="button"
+        class="header-icon-btn header-sidebar-btn"
+        data-sidebar-toggle
+        aria-label="展开或收起左侧图鉴栏"
+        title="切换左侧图鉴栏"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M9 4V20" />
+        </svg>
+      </button>
+
+      <a class="site-header__brand" href="/" aria-label="机场 Atlas 首页">
+        <BrandLogoMark size="sm" />
+      </a>
+    </div>
+
+    <nav class="primary-nav" aria-label="主导航">
+      <ul class="primary-nav__list">
+        {PRIMARY_NAV.map((item) => {
+          const active = isNavActive(item.href, currentPath);
+          const themeMeta = getSectionTheme(item.theme);
+          return (
+            <li class="primary-nav__item" data-mega-item={item.megaId || undefined}>
+              <a
+                href={item.href}
+                class={`primary-nav__link ${active ? 'is-active' : ''}`}
+                style={`--nav-accent: ${themeMeta.accent}; --nav-tint: ${themeMeta.tint};`}
+                aria-current={active ? 'page' : undefined}
+                data-mega-trigger={item.megaId || undefined}
+              >
+                <span>{item.label}</span>
+                {item.megaId && (
+                  <svg class="primary-nav__caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="site-header__right">
+      <SearchBox />
+      <button
+        type="button"
+        class="header-icon-btn header-mobile-btn"
+        data-mobile-open
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="atlas-mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .site-header__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .header-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-deep-sea);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .header-icon-btn:hover {
+    background: var(--color-tint-blue);
+    border-color: var(--color-brand-blue);
+  }
+
+  .header-sidebar-btn {
+    display: none;
+  }
+
+  @media (min-width: 1200px) {
+    .header-sidebar-btn {
+      display: inline-flex;
+    }
+  }
+
+  .header-mobile-btn {
+    display: inline-flex;
+  }
+
+  @media (min-width: 1100px) {
+    .header-mobile-btn {
+      display: none;
+    }
+  }
+
+  .primary-nav {
+    display: none;
+    min-width: 0;
+    flex: 1;
+    justify-content: center;
+  }
+
+  @media (min-width: 1100px) {
+    .primary-nav {
+      display: flex;
+    }
+  }
+
+  .primary-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .primary-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 9px;
+    border-radius: var(--radius-xs);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  @media (min-width: 1360px) {
+    .primary-nav__link {
+      padding: 7px 11px;
+      font-size: 0.875rem;
+    }
+  }
+
+  .primary-nav__link:hover,
+  .primary-nav__link.is-mega-open {
+    background: var(--nav-tint);
+    color: var(--nav-accent);
+  }
+
+  .primary-nav__link.is-active {
+    background: var(--nav-tint);
+    color: var(--nav-accent);
+    box-shadow: inset 0 -2px 0 var(--nav-accent);
+  }
+
+  .primary-nav__caret {
+    opacity: 0.65;
+    transition: transform 0.15s ease;
+  }
+
+  .primary-nav__link.is-mega-open .primary-nav__caret {
+    transform: rotate(180deg);
+  }
+
+  .site-header__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+</style>

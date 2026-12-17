@@ -1,0 +1,21 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import FAQ from '@components/content/FAQ.astro';
+import { FAQ_ITEMS } from '@data/faq';
+---
+
+<CategoryLayout
+  title="常见问题 FAQ — 测速口径、选购策略与客户端支持"
+  description="完整收录机场 Atlas 关于评分模型、闪电鼠主推原因、免费/一元差异、倍率机制与客户端选型的全部常见问题解答。"
+  theme="faq"
+  eyebrow="常见问题 · FAQ"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '常见问题' }]}
+  stats={[
+    { label: '已收录问答', value: `${FAQ_ITEMS.length} 项` },
+    { label: '覆盖主题', value: '评测 / 选购 / 技术' },
+    { label: '快速检索', value: '支持 Ctrl+K' },
+    { label: '更新频率', value: '随实验室同步' },
+  ]}
+>
+  <FAQ items={FAQ_ITEMS} />
+</CategoryLayout>

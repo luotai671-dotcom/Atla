@@ -1,0 +1,153 @@
+---
+interface Dimension {
+  label: string;
+  score: number;
+}
+
+interface Props {
+  brandName: string;
+  overallScore: number;
+  verdict: string;
+  dimensions: Dimension[];
+}
+
+const { brandName, overallScore, verdict, dimensions } = Astro.props;
+---
+
+<section class="score-card atlas-card" aria-label="综合评分与五维拆解">
+  <div class="score-card__hero">
+    <div class="score-card__ring">
+      <strong>{overallScore.toFixed(1)}</strong>
+      <span>综合评分</span>
+    </div>
+    <div>
+      <span class="score-card__badge">机场 Atlas 独立评分体系</span>
+      <h2 class="score-card__title">{brandName} 五维实测总评</h2>
+      <p class="score-card__verdict">{verdict}</p>
+    </div>
+  </div>
+
+  <div class="score-card__dims">
+    {dimensions.map((dim) => (
+      <div class="score-dim">
+        <div class="score-dim__row">
+          <span>{dim.label}</span>
+          <strong>{dim.score.toFixed(1)} / 10</strong>
+        </div>
+        <div class="score-dim__track" role="progressbar" aria-valuenow={dim.score} aria-valuemin={0} aria-valuemax={10}>
+          <div class="score-dim__fill" style={`width: ${Math.min(100, Math.max(0, dim.score * 10))}%`}></div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .score-card {
+    padding: var(--space-6);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F5F2FD 100%);
+    border-top: 4px solid var(--color-purple);
+  }
+
+  .score-card__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .score-card__ring {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4B389E 0%, #8068D9 100%);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 10px 24px rgba(128, 104, 217, 0.28);
+  }
+
+  .score-card__ring strong {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .score-card__ring span {
+    font-size: 0.7rem;
+    opacity: 0.88;
+    margin-top: 4px;
+  }
+
+  .score-card__badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: #493499;
+    background: var(--color-tint-purple);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .score-card__title {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-top: var(--space-2);
+  }
+
+  .score-card__verdict {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-1);
+  }
+
+  .score-card__dims {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .score-card__dims {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-6);
+    }
+  }
+
+  .score-dim__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    margin-bottom: 6px;
+  }
+
+  .score-dim__row span {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .score-dim__row strong {
+    font-family: var(--font-mono);
+    color: #493499;
+  }
+
+  .score-dim__track {
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: #E5DFF8;
+    overflow: hidden;
+  }
+
+  .score-dim__fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #2878C8 0%, #8068D9 100%);
+  }
+</style>

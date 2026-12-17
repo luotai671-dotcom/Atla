@@ -1,0 +1,23 @@
+---
+title: "Sing-box 全平台配置指南：现代多协议内核与分流规则最佳实践"
+description: "了解为什么越来越多机场优先适配 Sing-box 内核，掌握其低内存占用、Reality 与 Hysteria2 兼容优势。"
+categoryLabel: "跨平台教程"
+publishDate: "2026-12-09"
+updatedDate: "2026-12-15"
+readingTime: "5 分钟"
+tags: ["Sing-box", "Hysteria2", "Reality", "跨平台"]
+featured: true
+---
+
+## 为什么推荐关注 Sing-box 生态
+
+Sing-box 作为新一代通用网络代理平台，将多种传输协议整合在单一高效内核中，在移动端与软路由设备上具有显著的内存与功耗优势。
+
+## 核心配置要点
+
+- **协议原生支持**：无需额外插件即可完整解析 VLESS-Reality、Hysteria2 与 TUIC。
+- **统一规则集（Rule-set）**：采用二进制 SRS 规则集，启动速度更快且占用极少内存。
+
+## 多端协同建议
+
+如果服务商同时提供 Clash 与 Sing-box 托管链接，建议移动端优先导入 Sing-box 配置以降低后台电量消耗；桌面端可视日常习惯选择 Clash Verge Rev 或 Sing-box GUI 客户端。

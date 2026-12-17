@@ -1,0 +1,116 @@
+---
+import type { RegionalTelemetry } from '@data/speedlab';
+
+interface Props {
+  metrics: RegionalTelemetry[];
+  compact?: boolean;
+}
+
+const { metrics, compact = false } = Astro.props;
+const maxSpeed = 850;
+---
+
+<div class={`speed-bars ${compact ? 'speed-bars--compact' : ''}`}>
+  {metrics.map((item) => {
+    const pct = Math.min(100, Math.round((item.peakSpeedMbps / maxSpeed) * 100));
+    return (
+      <div class="speed-item">
+        <div class="speed-item__head">
+          <div class="speed-item__region">
+            <span class="speed-item__code" style={`background: ${item.color};`}>{item.code}</span>
+            <strong>{item.region}</strong>
+          </div>
+          <div class="speed-item__nums">
+            <span>专线 {item.flagshipLatencyMs}ms</span>
+            <span>中转 {item.budgetLatencyMs}ms</span>
+            <strong class="speed-item__peak">{item.peakSpeedMbps} Mbps</strong>
+          </div>
+        </div>
+        <div class="speed-item__track" aria-label={`${item.region} 峰值吞吐 ${item.peakSpeedMbps} Mbps`}>
+          <div class="speed-item__fill" style={`width: ${pct}%; background: linear-gradient(90deg, #2878C8, ${item.color});`}></div>
+        </div>
+        {!compact && (
+          <div class="speed-item__meta">
+            <span>晚高峰丢包率：{item.packetLoss}</span>
+            <span>稳定指数：{item.stabilityScore}/100</span>
+          </div>
+        )}
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .speed-bars {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .speed-item {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .speed-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .speed-item__region {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-deep-sea);
+    font-size: var(--text-sm);
+  }
+
+  .speed-item__code {
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: var(--radius-xs);
+  }
+
+  .speed-item__nums {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+  }
+
+  .speed-item__peak {
+    color: var(--color-deep-sea);
+    font-size: var(--text-sm);
+  }
+
+  .speed-item__track {
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: #E9EFF7;
+    overflow: hidden;
+  }
+
+  .speed-item__fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+  }
+
+  .speed-item__meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+</style>

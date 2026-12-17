@@ -1,0 +1,314 @@
+---
+import { SIDEBAR_GROUPS } from '@data/navigation';
+import { getSectionTheme } from '@utils/theme';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isLinkActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/' || path === '';
+  return path === href || path.startsWith(href);
+}
+---
+
+<aside class="atlas-sidebar" id="atlas-sidebar" aria-label="机场 Atlas 左侧图鉴导航">
+  <div class="atlas-sidebar__inner">
+    <div class="atlas-sidebar__banner">
+      <span class="atlas-sidebar__banner-dot" aria-hidden="true"></span>
+      <div>
+        <strong>ATLAS 图鉴目录</strong>
+        <span>4 大专题组 · 全站直达</span>
+      </div>
+    </div>
+
+    <nav class="atlas-sidebar__nav">
+      {SIDEBAR_GROUPS.map((group) => (
+        <details class="sidebar-group" data-sidebar-group={group.id} open={group.defaultOpen}>
+          <summary class="sidebar-group__trigger">
+            <span class="sidebar-group__icon" aria-hidden="true">
+              {group.icon === 'atlas' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12H21M12 3A14 14 0 0 1 12 21M12 3A14 14 0 0 0 12 21" />
+                </svg>
+              )}
+              {group.icon === 'value' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L15 8.5L22 9.3L17 14L18.3 21L12 17.5L5.7 21L7 14L2 9.3L9 8.5L12 2Z" />
+                </svg>
+              )}
+              {group.icon === 'lab' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12H7L10 5L14 19L17 12H21" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+              {group.icon === 'guide' && (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z" />
+                </svg>
+              )}
+            </span>
+            <span class="sidebar-group__title">{group.title}</span>
+            <span class="sidebar-group__chevron" aria-hidden="true"></span>
+          </summary>
+
+          <ul class="sidebar-group__list">
+            {group.items.map((item) => {
+              const active = isLinkActive(item.href, currentPath);
+              const meta = getSectionTheme(item.theme);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class={`sidebar-link ${active ? 'is-active' : ''}`}
+                    style={`--sl-accent: ${meta.accent}; --sl-tint: ${meta.tint};`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <span class="sidebar-link__dot" aria-hidden="true"></span>
+                    <span class="sidebar-link__label">{item.label}</span>
+                    {item.badge && <span class="sidebar-link__badge">{item.badge}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ))}
+    </nav>
+
+    <div class="atlas-sidebar__callout">
+      <span class="atlas-sidebar__callout-tag">测速探针在线</span>
+      <p>覆盖电信 / 联通 / 移动晚高峰采样，客观记录每条专线。</p>
+      <a href="/speedlab/">进入测速实验室 →</a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const toggleBtn = document.querySelector('[data-sidebar-toggle]');
+  const rootHtml = document.documentElement;
+  const STORAGE_KEY = 'atlas-sidebar-state';
+
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === 'collapsed') {
+      rootHtml.setAttribute('data-sidebar', 'collapsed');
+    }
+  } catch {}
+
+  toggleBtn?.addEventListener('click', () => {
+    const collapsed = rootHtml.getAttribute('data-sidebar') === 'collapsed';
+    if (collapsed) {
+      rootHtml.removeAttribute('data-sidebar');
+      try { localStorage.setItem(STORAGE_KEY, 'expanded'); } catch {}
+    } else {
+      rootHtml.setAttribute('data-sidebar', 'collapsed');
+      try { localStorage.setItem(STORAGE_KEY, 'collapsed'); } catch {}
+    }
+  });
+</script>
+
+<style>
+  .atlas-sidebar {
+    display: none;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1200px) {
+    .atlas-sidebar {
+      display: block;
+    }
+  }
+
+  .atlas-sidebar__inner {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: var(--sidebar-width);
+  }
+
+  .atlas-sidebar__banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--color-tint-blue) 0%, #F5FAFF 100%);
+    border: 1px solid color-mix(in srgb, var(--color-brand-blue) 22%, var(--color-border));
+  }
+
+  .atlas-sidebar__banner-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    box-shadow: 0 0 0 4px rgba(21, 155, 131, 0.16);
+    flex-shrink: 0;
+  }
+
+  .atlas-sidebar__banner strong {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    letter-spacing: 0.04em;
+  }
+
+  .atlas-sidebar__banner span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+  }
+
+  .atlas-sidebar__nav {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .sidebar-group__trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: var(--radius-xs);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .sidebar-group__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-group__trigger:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .sidebar-group__icon {
+    color: var(--color-brand-blue);
+    display: inline-flex;
+  }
+
+  .sidebar-group__title {
+    flex: 1;
+  }
+
+  .sidebar-group__chevron {
+    width: 7px;
+    height: 7px;
+    border-right: 1.8px solid var(--color-text-secondary);
+    border-bottom: 1.8px solid var(--color-text-secondary);
+    transform: rotate(-45deg);
+    transition: transform 0.16s ease;
+  }
+
+  .sidebar-group[open] .sidebar-group__chevron {
+    transform: rotate(45deg);
+  }
+
+  .sidebar-group__list {
+    display: grid;
+    gap: 3px;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: var(--radius-xs);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sidebar-link__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sl-accent);
+    opacity: 0.72;
+    flex-shrink: 0;
+  }
+
+  .sidebar-link__label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-link:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+  }
+
+  .sidebar-link.is-active {
+    background: var(--sl-tint);
+    color: var(--sl-accent);
+    font-weight: 800;
+    box-shadow: inset 3px 0 0 var(--sl-accent);
+  }
+
+  .sidebar-link.is-active .sidebar-link__dot {
+    opacity: 1;
+  }
+
+  .sidebar-link__badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-yellow);
+    color: var(--color-deep-sea);
+  }
+
+  .atlas-sidebar__callout {
+    margin-top: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-deep-sea);
+    color: #FFFFFF;
+    display: grid;
+    gap: 6px;
+  }
+
+  .atlas-sidebar__callout-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--color-yellow);
+    letter-spacing: 0.06em;
+  }
+
+  .atlas-sidebar__callout p {
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.5;
+  }
+
+  .atlas-sidebar__callout a {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: #9ED0FF;
+  }
+
+  .atlas-sidebar__callout a:hover {
+    text-decoration: underline;
+  }
+</style>

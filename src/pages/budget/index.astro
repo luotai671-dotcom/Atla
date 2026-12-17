@@ -1,0 +1,31 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import BrandCard from '@components/brand/BrandCard.astro';
+import CompareMatrix from '@components/content/CompareMatrix.astro';
+import { getBrandsByTier } from '@data/brands';
+
+const budgetBrands = getBrandsByTier('budget');
+---
+
+<CategoryLayout
+  title="便宜机场专题 — 10 至 25 元高性价比日常方案精选"
+  description="聚焦月付 10–25 元实用价位段，从三网兼容、1x 倍率透明度和晚高峰可用率筛选高性价比机场方案。"
+  theme="budget"
+  eyebrow="便宜机场 · 活力橙系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '便宜机场' }]}
+  stats={[
+    { label: '主流月付区间', value: '¥9.9–¥25' },
+    { label: '计费透明度', value: '1x 主流标准' },
+    { label: '核心传输', value: 'BGP 多线中转' },
+    { label: '推荐周期', value: '月付 / 季付' },
+  ]}
+>
+  <div class="grid-2" style="margin-bottom: var(--space-8);">
+    {budgetBrands.map((brand) => (
+      <BrandCard brand={brand} />
+    ))}
+  </div>
+
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">便宜档位核心指标对比</h2>
+  <CompareMatrix brands={budgetBrands} />
+</CategoryLayout>

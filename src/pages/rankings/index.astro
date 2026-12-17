@@ -1,0 +1,43 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import RankingTable from '@components/brand/RankingTable.astro';
+import StatCard from '@components/ui/StatCard.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { BRANDS } from '@data/brands';
+import { FAQ_ITEMS } from '@data/faq';
+---
+
+<CategoryLayout
+  title="机场排行榜 — 综合实力、专线稳定与性价比榜单"
+  description="基于三网晚高峰探针采样与五维评分模型整理的机场综合排行榜，支持按主力专线、便宜高性价比与免费/一元试错维度筛选。"
+  theme="rankings"
+  eyebrow="排行榜 · 蓝色系"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场排行榜' }]}
+  stats={[
+    { label: '收录评测样本', value: `${BRANDS.length} 家` },
+    { label: '综合榜首', value: '闪电鼠 9.4 分' },
+    { label: '采样窗口', value: '20:00–23:00' },
+    { label: '评分维度', value: '5 项加权' },
+  ]}
+  faqItems={FAQ_ITEMS.slice(0, 3)}
+>
+  <div class="grid-4" style="margin-bottom: var(--space-8);">
+    <StatCard label="主力专线优选" value="闪电鼠" detail="IEPL 双线入口 · 29ms 均延" theme="rankings" />
+    <StatCard label="技术开发优选" value="海风边缘" detail="IPLC + Anycast · 8.9 分" theme="tech" />
+    <StatCard label="便宜月付优选" value="星途云" detail="¥12/月 · 1x 标准倍率" theme="budget" />
+    <StatCard label="低门槛试错样本" value="微光一元站" detail="¥1/月备用观察" theme="oneyuan" />
+  </div>
+
+  <RankingTable brands={BRANDS} idPrefix="rankings-hub" />
+
+  <div style="margin-top: var(--space-8);">
+    <RiskCallout
+      title="阅读排行榜时请勿忽略的三个前提"
+      points={[
+        '榜单排名服务于不同预算层级：日常高频办公建议看主力专线榜，临时轻度查询再考虑一元或免费样本。',
+        '所有价格与带宽参数均可能随运营商成本波动，订阅前请在品牌档案页核对最新限制条款。',
+        '切勿因为单一高分截图一次性锁定多年付大额套餐，优先从月付或季付开始验证本地宽带兼容性。',
+      ]}
+    />
+  </div>
+</CategoryLayout>

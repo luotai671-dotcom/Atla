@@ -1,0 +1,127 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import { getSectionTheme } from '@utils/theme';
+import Badge from '@components/ui/Badge.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  theme: SectionThemeKey;
+  badgeText: string;
+  metaText?: string;
+  tags?: string[];
+}
+
+const { title, description, href, theme, badgeText, metaText, tags = [] } = Astro.props;
+const meta = getSectionTheme(theme);
+---
+
+<article class="topic-card atlas-card atlas-card--interactive" style={`--tc-accent: ${meta.accent}; --tc-tint: ${meta.tint};`}>
+  <a class="topic-card__cover" href={href} aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 360 150" width="360" height="150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="150" fill={meta.tint} />
+      <path d="M0 30H360M0 60H360M0 90H360M0 120H360M60 0V150M120 0V150M180 0V150M240 0V150M300 0V150" stroke={meta.accent} stroke-opacity="0.14" stroke-width="1" />
+      <path d="M26 116C98 62 184 98 268 42C298 22 325 22 342 30" stroke={meta.accent} stroke-width="3" stroke-linecap="round" />
+      <circle cx="84" cy="84" r="6" fill="#FFFFFF" stroke={meta.accent} stroke-width="3" />
+      <circle cx="212" cy="70" r="6" fill="#FFFFFF" stroke={meta.accent} stroke-width="3" />
+      <circle cx="310" cy="27" r="7" fill="#F3C75B" stroke="#173B63" stroke-width="2" />
+      <rect x="20" y="18" width="92" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.92" />
+      <circle cx="34" cy="30" r="4" fill={meta.accent} />
+    </svg>
+  </a>
+
+  <div class="topic-card__body">
+    <div class="topic-card__meta">
+      <Badge theme={theme} variant="tint">{badgeText}</Badge>
+      {metaText && <span class="topic-card__time">{metaText}</span>}
+    </div>
+
+    <h3 class="topic-card__title">
+      <a href={href}>{title}</a>
+    </h3>
+
+    <p class="topic-card__desc">{description}</p>
+
+    {tags.length > 0 && (
+      <div class="topic-card__tags">
+        {tags.slice(0, 3).map((tag) => (
+          <span>#{tag}</span>
+        ))}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .topic-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topic-card__cover {
+    display: block;
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+
+  .topic-card__cover svg {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .topic-card:hover .topic-card__cover svg {
+    transform: scale(1.03);
+  }
+
+  .topic-card__body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .topic-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .topic-card__time {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .topic-card__title {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--color-deep-sea);
+    margin-top: 2px;
+  }
+
+  .topic-card__title a:hover {
+    color: var(--tc-accent);
+  }
+
+  .topic-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .topic-card__tags {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+</style>

@@ -1,0 +1,166 @@
+---
+import type { SectionThemeKey } from '@utils/theme';
+import { getSectionTheme } from '@utils/theme';
+import type { BreadcrumbItem } from '@components/layout/Breadcrumb.astro';
+import type { FaqItem } from '@data/faq';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/layout/Breadcrumb.astro';
+import Badge from '@components/ui/Badge.astro';
+import FAQ from '@components/content/FAQ.astro';
+
+interface StatPill {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  theme: SectionThemeKey;
+  eyebrow: string;
+  breadcrumbs: BreadcrumbItem[];
+  stats?: StatPill[];
+  faqItems?: FaqItem[];
+}
+
+const { title, description, theme, eyebrow, breadcrumbs, stats = [], faqItems = [] } = Astro.props;
+const meta = getSectionTheme(theme);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="cat-page" data-theme={theme}>
+    <section class="cat-hero" style={`background: ${meta.gradient};`}>
+      <div class="atlas-container">
+        <div class="cat-hero__bc">
+          <Breadcrumb items={breadcrumbs} onDark={true} />
+        </div>
+
+        <div class="cat-hero__body">
+          <div class="cat-hero__copy">
+            <Badge theme={theme} variant="yellow" size="md">{eyebrow}</Badge>
+            <h1 class="cat-hero__title">{title}</h1>
+            <p class="cat-hero__desc">{description}</p>
+          </div>
+
+          {stats.length > 0 && (
+            <div class="cat-hero__stats">
+              {stats.map((stat) => (
+                <div class="cat-stat">
+                  <span>{stat.label}</span>
+                  <strong>{stat.value}</strong>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <div class="atlas-container atlas-section">
+      <slot />
+
+      {faqItems.length > 0 && (
+        <section class="cat-faq">
+          <h2 class="cat-faq__heading">栏目常见问题</h2>
+          <FAQ items={faqItems} />
+        </section>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .cat-hero {
+    color: #FFFFFF;
+    padding-block: var(--space-8) var(--space-10);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+
+  .cat-hero .atlas-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cat-hero__bc {
+    margin-bottom: var(--space-4);
+  }
+
+  .cat-hero__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  @media (min-width: 960px) {
+    .cat-hero__body {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .cat-hero__title {
+    margin-top: var(--space-3);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .cat-hero__desc {
+    margin-top: var(--space-3);
+    font-size: var(--text-base);
+    color: rgba(255, 255, 255, 0.88);
+    line-height: var(--leading-relaxed);
+    max-width: 680px;
+  }
+
+  .cat-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .cat-stat {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+  }
+
+  .cat-stat span {
+    display: block;
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .cat-stat strong {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .cat-faq {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cat-faq__heading {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-5);
+  }
+</style>
