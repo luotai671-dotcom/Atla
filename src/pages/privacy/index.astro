@@ -1,0 +1,81 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { SITE_CONFIG } from '@data/site';
+---
+
+<CategoryLayout
+  title="隐私政策 — 静态站架构、本地存储与外部链接说明"
+  description="机场 Atlas（AIRPORT ATLAS）关于无用户账号体系、零个人敏感数据收集、本地检索运行方式与第三方站点隐私边界的正式说明。"
+  theme="wiki"
+  eyebrow="隐私政策 · PRIVACY"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '隐私政策' }]}
+  stats={[
+    { label: '站点形态', value: '纯静态生成' },
+    { label: '账号体系', value: '无需注册登录' },
+    { label: '站内搜索', value: '本地 Pagefind' },
+    { label: '更新日期', value: '2026-12-18' },
+  ]}
+>
+  <article class="atlas-card legal-doc">
+    <div class="prose">
+      <h2>一、网站运行架构与信息收集边界</h2>
+      <p>
+        {SITE_CONFIG.name}（{SITE_CONFIG.englishName}，域名 <code>jichangatlas.shop</code>）是一座采用静态网站生成（Static Site Generation）构建的机场信息研究与技术文档门户。本站不设立用户注册、登录、评论后台或服务器端个人数据库，也不会主动收集、存储或出售访客的姓名、手机号码、支付凭据或真实身份信息。
+      </p>
+
+      <h2>二、站内搜索与浏览器本地偏好（LocalStorage）</h2>
+      <p>
+        全站检索功能（<code>Ctrl + K</code> 或顶部搜索框）基于静态构建的 Pagefind 索引片段及本地静态检索索引在访客浏览器端完成匹配，查询关键词不会上传至本站自建分析后台。此外，为了改善浏览体验，前端脚本仅在您的本地浏览器 <code>localStorage</code> 中读写非识别性的界面偏好（例如桌面端左侧导航栏的展开或折叠状态）；您可以随时通过浏览器“清除站点数据”移除上述本地状态。
+      </p>
+
+      <h2>三、网络访问日志与静态托管基础设施</h2>
+      <p>
+        当您通过 HTTPS 协议访问本站时，域名解析服务商、CDN 节点或静态托管基础设施可能会出于抗 DDoS 防护与请求路由的常规运维需要，在短期安全日志中记录标准网络请求元数据（例如请求时间戳、状态码、User-Agent 与传输层连接信息）。该类基础设施日志由对应托管服务方按其安全合规标准管理，{SITE_CONFIG.name} 编辑部不利用其进行跨站用户画像追踪。
+      </p>
+
+      <h2>四、第三方外部链接与商业推广入口</h2>
+      <p>
+        本站品牌档案页、评测页及客户端教程页包含指向 23 家机场品牌官方网站的推广外链以及第三方开源软件仓库链接（如 GitHub Release、App Store 或开发者官方主页）。一旦您点击此类外链离开本站，目标网站的数据收集行为、Cookie 策略、账单结算及账户服务即受目标服务商各自的隐私条款约束，与本站完全独立。在访问外部注册页前，请务必核对浏览器地址栏域名真实性，切勿在不熟悉的网页轻信来源不明的私钥或高敏身份信息提交要求。
+      </p>
+
+      <h2>五、未包含的追踪行为声明</h2>
+      <ul>
+        <li>本站不嵌入第三方弹窗广告联盟脚本或浏览器指纹采集脚本。</li>
+        <li>本站不销售、出租或与第三方营销机构共享任何访客个人资料。</li>
+        <li>所有决策计算工具（如价格计算器、流量估算器、品牌对比器）均在浏览器本地即时演算，不向远端回传表单输入内容。</li>
+      </ul>
+
+      <h2>六、政策修订与编辑部联络方式</h2>
+      <p>
+        若未来因站点功能演进或法律法规更新而调整本隐私政策，我们将在本页面同步更新条款文本与修订日期。如您对本站数据边界、静态内容修正或外链核验有任何疑问，可通过编辑部联系邮箱与我们沟通：<code>{SITE_CONFIG.editorialEmail}</code>。
+      </p>
+    </div>
+
+    <div class="legal-doc__actions">
+      <a class="btn btn--primary" href="/disclaimer/">查看合规声明与推广披露 →</a>
+      <a class="btn btn--outline" href="/risk-alerts/">浏览风险预警中心</a>
+      <a class="btn btn--outline" href="/">返回首页</a>
+    </div>
+  </article>
+</CategoryLayout>
+
+<style>
+  .legal-doc {
+    padding: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .legal-doc {
+      padding: var(--space-8);
+    }
+  }
+
+  .legal-doc__actions {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

@@ -157,8 +157,25 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
           </div>
         </div>
 
-        <aside>
-          <ArticleTOC headings={headings} />
+        <aside class="review-aside">
+          <div class="review-aside__sticky">
+            <ArticleTOC headings={headings} />
+            <div class="review-aside__card atlas-card" aria-label="相关档案与对比">
+              <div class="review-aside__head">
+                <span class="review-aside__dot" aria-hidden="true"></span>
+                <span>相关档案与工具</span>
+              </div>
+              <ul class="review-aside__list">
+                <li><a href={`/brands/${brandSlug}/`}>{brandName} 完整参数档案 →</a></li>
+                {brandSlug !== 'shandianshu' && (
+                  <li><a href="/reviews/shandianshu-review/">#1 闪电鼠深度评测（主推） →</a></li>
+                )}
+                <li><a href="/compare/">23 家品牌多维横向对比 →</a></li>
+                <li><a href="/rankings/">固定榜单总览（#1–#23） →</a></li>
+                <li><a href="/tutorials/">六大系统客户端教程 →</a></li>
+              </ul>
+            </div>
+          </div>
         </aside>
       </div>
 
@@ -298,5 +315,78 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .review-aside__sticky {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 1024px) {
+    .review-aside__sticky {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-5));
+      max-height: calc(100vh - var(--header-height) - 32px);
+      overflow-y: auto;
+    }
+
+    .review-aside__sticky :global(.article-toc) {
+      position: static;
+      top: auto;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .review-aside__card {
+      display: none;
+    }
+  }
+
+  .review-aside__card {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .review-aside__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-3);
+  }
+
+  .review-aside__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-purple);
+    flex-shrink: 0;
+  }
+
+  .review-aside__list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .review-aside__list a {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-deep-sea);
+    padding: 7px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .review-aside__list a:hover {
+    border-color: var(--color-brand-blue);
+    color: var(--color-brand-blue);
   }
 </style>

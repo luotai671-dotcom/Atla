@@ -44,6 +44,8 @@ const canonicalUrl = buildCanonicalUrl(currentPath);
 const websiteSchema = buildWebsiteJsonLd();
 const orgSchema = buildOrganizationJsonLd();
 const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || SITE_CONFIG.verification.google;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION || SITE_CONFIG.verification.bing;
 ---
 
 <!doctype html>
@@ -55,6 +57,10 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.name} RSS 订阅`} href={`${SITE_CONFIG.url}/rss.xml`} />
+    <!-- Search engine verification hooks: configure PUBLIC_GOOGLE_SITE_VERIFICATION / PUBLIC_BING_SITE_VERIFICATION or SITE_CONFIG.verification -->
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

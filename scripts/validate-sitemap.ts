@@ -90,6 +90,8 @@ if (!fs.existsSync(sitemapPath)) {
     '/compare/',
     '/risk-alerts/',
     '/faq/',
+    '/privacy/',
+    '/disclaimer/',
   ];
   for (const hub of requiredHubs) {
     const expected = `https://jichangatlas.shop${hub}`;

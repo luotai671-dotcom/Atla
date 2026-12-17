@@ -46,6 +46,8 @@ const REQUIRED_ROUTES = [
   '/compare/',
   '/risk-alerts/',
   '/faq/',
+  '/privacy/',
+  '/disclaimer/',
 ];
 
 const REQUIRED_ASSETS = [
@@ -57,6 +59,7 @@ const REQUIRED_ASSETS = [
   'logo.svg',
   'robots.txt',
   'sitemap.xml',
+  'rss.xml',
   'llms.txt',
   'llms-full.txt',
   'search-index.json',

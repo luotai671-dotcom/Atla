@@ -47,10 +47,13 @@ const PROBE_URLS = [
   '/compare/',
   '/risk-alerts/',
   '/faq/',
+  '/privacy/',
+  '/disclaimer/',
   '/favicon.svg',
   '/logo.svg',
   '/robots.txt',
   '/sitemap.xml',
+  '/rss.xml',
   '/llms.txt',
   '/llms-full.txt',
   '/search-index.json',
@@ -77,6 +80,9 @@ const BROWSER_ROUTES = [
   '/guides/2027-airport-recommend/',
   '/tech/clash-compatibility-guide/',
   '/os/windows/',
+  '/tutorials/clash-verge-quickstart/',
+  '/privacy/',
+  '/disclaimer/',
 ];
 
 function sleep(ms) {
@@ -450,6 +456,48 @@ async function run() {
       throw new Error(`Brands hub search or CouponCopy failed: ${JSON.stringify(brandsCheck)}`);
     }
     console.log(`BRANDS & COUPON PASSED: ${JSON.stringify(brandsCheck)}`);
+
+    // 5. Tutorial right-rail related articles, TOC anchor scroll, RSS link & Footer legal links
+    await cdp.send('Page.navigate', { url: `${BASE_URL}/tutorials/clash-verge-quickstart/` });
+    await sleep(800);
+    const tutorialCheck = await cdp.eval(`(async () => {
+      const asideRelatedWidth = Math.round(document.querySelector('.aside-related')?.getBoundingClientRect().width || 0);
+      const mobileRelatedDisplay = getComputedStyle(document.querySelector('.article-related-mobile')).display;
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      const secondLink = tocLinks[1] || tocLinks[0];
+      const slug = secondLink?.getAttribute('data-toc-link') || '';
+      const targetEl = slug ? document.getElementById(slug) : null;
+      secondLink?.click();
+      await new Promise(r => setTimeout(r, 300));
+      const scrolledY = Math.round(window.scrollY);
+      const hasRss = Boolean(document.querySelector('head link[rel="alternate"][type="application/rss+xml"]'));
+      const hasPrivacy = Boolean(document.querySelector('footer a[href="/privacy/"]'));
+      const hasDisclaimer = Boolean(document.querySelector('footer a[href="/disclaimer/"]'));
+      return {
+        asideRelatedWidth,
+        mobileRelatedDisplay,
+        tocCount: tocLinks.length,
+        hasTarget: Boolean(targetEl),
+        scrolledY,
+        hasRss,
+        hasPrivacy,
+        hasDisclaimer,
+      };
+    })()`);
+
+    if (
+      tutorialCheck.asideRelatedWidth <= 200 ||
+      tutorialCheck.mobileRelatedDisplay !== 'none' ||
+      tutorialCheck.tocCount < 1 ||
+      !tutorialCheck.hasTarget ||
+      tutorialCheck.scrolledY <= 0 ||
+      !tutorialCheck.hasRss ||
+      !tutorialCheck.hasPrivacy ||
+      !tutorialCheck.hasDisclaimer
+    ) {
+      throw new Error(`Tutorial right-rail / TOC / RSS / Footer legal check failed: ${JSON.stringify(tutorialCheck)}`);
+    }
+    console.log(`TUTORIAL RAIL & TOC PASSED: ${JSON.stringify(tutorialCheck)}`);
     console.log('ALL RUNTIME VERIFICATION CHECKS PASSED.');
   } finally {
     try { cdp?.close(); } catch {}

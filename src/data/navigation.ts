@@ -90,7 +90,7 @@ export const MEGA_MENU_SECTIONS: Record<string, MegaSection> = {
     ],
     spotlight: {
       title: '闪电鼠 · AIRPORT ATLAS 年度主推',
-      desc: '在固定排序版本 stage02-v1 中稳居第 1 名，支持一键直达官网并完整保留邀请码 m28TvPVX。',
+      desc: '在固定排序版本 stage02-v1 中稳居第 1 名，支持通过站内按钮一键直达官网并自动绑定官方邀请参数。',
       href: '/brands/shandianshu/',
       cta: '进入闪电鼠档案',
     },

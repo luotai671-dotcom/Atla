@@ -38,7 +38,11 @@ import BrandLogoMark from '@components/brand/BrandLogoMark.astro';
         © {new Date().getFullYear()} {SITE_CONFIG.name}（{SITE_CONFIG.englishName} · jichangatlas.shop）。{AFFILIATE_DISCLOSURE}
       </p>
       <p class="site-footer__contact">
-        编辑部联系：{SITE_CONFIG.editorialEmail}
+        <a href="/disclaimer/">合规声明</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacy/">隐私政策</a>
+        <span aria-hidden="true">·</span>
+        <span>编辑部联系：{SITE_CONFIG.editorialEmail}</span>
       </p>
     </div>
   </div>
@@ -125,8 +129,26 @@ import BrandLogoMark from '@components/brand/BrandLogoMark.astro';
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: var(--space-3);
     font-size: var(--text-xs);
     color: rgba(255, 255, 255, 0.64);
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .site-footer__contact a {
+    color: rgba(255, 255, 255, 0.84);
+    font-weight: 700;
+    transition: color 0.15s ease;
+  }
+
+  .site-footer__contact a:hover {
+    color: var(--color-yellow);
   }
 </style>

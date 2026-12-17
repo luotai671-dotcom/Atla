@@ -14,6 +14,7 @@ export const GET: APIRoute = async () => {
     `- Domain: ${SITE_CONFIG.url}`,
     `- Ranking Lock: ${RANKING_MANIFEST.shuffleVersion} (seed: ${RANKING_MANIFEST.seed})`,
     `- Full Machine-Readable Catalog: ${SITE_CONFIG.url}/llms-full.txt`,
+    `- RSS Feed: ${SITE_CONFIG.url}/rss.xml`,
     `- XML Sitemap: ${SITE_CONFIG.url}/sitemap.xml`,
     '',
     '## Core Sections',
@@ -43,6 +44,8 @@ export const GET: APIRoute = async () => {
     `- [多维品牌对比](${SITE_CONFIG.url}/compare/)`,
     `- [风险提醒与避坑](${SITE_CONFIG.url}/risk-alerts/)`,
     `- [常见问题 FAQ](${SITE_CONFIG.url}/faq/)`,
+    `- [隐私政策](${SITE_CONFIG.url}/privacy/)`,
+    `- [合规声明与推广披露](${SITE_CONFIG.url}/disclaimer/)`,
     '',
     '## Top Ranked Highlights (Locked Order)',
     ...topFive.map(

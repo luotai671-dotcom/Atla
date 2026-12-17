@@ -9,6 +9,10 @@ export const SITE_CONFIG = {
   description:
     '机场 Atlas（AIRPORT ATLAS）致力于构建客观可复核的全球机场线路图鉴与专业评测媒体，覆盖全天候测速实验室、榜单排行、价格套餐分析与六端使用手册。',
   editorialEmail: 'editorial@jichangatlas.shop',
+  verification: {
+    google: '',
+    bing: '',
+  },
   coverSpec: {
     ratio: '16:9 / 1200×675',
     style: '石墨黑与琥珀金航空图鉴矢量插画：经纬航迹坐标 + 暖沙底纹 + 栏目色带徽章',

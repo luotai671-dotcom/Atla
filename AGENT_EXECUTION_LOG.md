@@ -66,3 +66,15 @@
   - `ai-tools/` 新增 `6` 篇深度专文 + `/ai-tools/[slug].astro` 动态详情页：`chatgpt`、`claude`、`gemini`、`cursor`、`github-copilot`、`perplexity`。
 - **六大系统手册增强 & 发现同步**：为 `/os/{windows,macos,linux,ios,android,ipados}/` 补全客户端协议矩阵、YAML/CLI 配置骨架与排错对照表；同步扩展 `src/data/keywords.ts` 至 `146` 条映射，以及 `/sitemap.xml`、`/llms-full.txt`、`/search-index.json`、`/tags/` 与 `/latest/`。
 - **全量构建与验收**：清理重建产出 `519` 个静态 HTML（Pagefind `518` 页 / `48,568` 词，`SYNC-ROOT-ENTRY PASSED`）；`npm run check`（`99` 文件 `0` 错误）、7 项静态校验脚本（`120` 篇最大相似度 `8.15%`、`723` 个直达推广锚点、`0` `/go/`、`518` 条 Sitemap URL）与 `npm run verify:runtime`（`46` 端点 `200 OK`、双端 `19` 路由零溢出零异常）全过；生成 `AGENT_CONTENT_EXPANSION_REPORT.md` 并完成本地 Git 提交。
+
+---
+
+## 2026-12-18 — 第三阶段最终 SEO/GEO、合规页面、右栏布局与全站验收
+
+- **零可见推广 URL 泄露治理**：修改 `BrandSpecsTable.astro`（改为“官方访问入口 / 立即访问官网（已绑定官方邀请码）”）、清理 `22` 篇评测 MDX 中残留 `?code=` / 注册路由直出文本、清理 `src/data/navigation.ts` 与 `src/pages/hot-search/index.astro` 中裸邀请码文本，底层 `href` 完整保留 `23/23` 官方链接与大小写邀请码。
+- **RSS 订阅源与站长验证接口**：新增 `src/pages/rss.xml.ts`（输出 `120` 篇全量 RSS 2.0）；在 `src/data/site.ts` 与 `BaseLayout.astro` 增加 `rss+xml` 声明及 Google Search Console (`google-site-verification`) / Bing Webmaster Tools (`msvalidate.01`) 验证钩子（未编造假验证码）。
+- **合规页面与页脚完善**：新建 `/privacy/`（隐私政策）与 `/disclaimer/`（合规声明与推广披露），在 `Footer.astro` 底部增加直达链接并保持严禁暴露 `sitemap` 入口；同步更新 `sitemap.xml.ts`、`llms.txt.ts`、`validate-sitemap.ts`、`verify-site.mjs`、`runtime-verify.mjs`。
+- **桌面端右侧 Sticky 关联栏**：重构 `ArticleLayout.astro` 与 `ReviewLayout.astro`，将相关阅读/教程卡片与快捷档案入口置入桌面端（`>=1024px`）Sticky 右栏，隐藏桌面端底部重复模块并保留移动端底部展示。
+- **全量构建与验收通过**：干净构建 `521` HTML（Pagefind `520` 页 / `48,878` 词）、`astro check` `0` 错误、7 项静态校验（`120` 篇相似度 `7.81%`、`725` 直达推广锚点、`520` 条 Sitemap URL）、`0` 可见 AFF 泄露、`0` 失效锚点、`120` 项 `rss.xml`，以及 Edge CDP 运行时验证（`49` 端点 `200 OK`、双端 `22` 路由、教程右栏与 TOC 点击滚动实测）全部通过；输出 `AGENT_FINAL_AUDIT_REPORT.md` 并执行本地 Git 提交（跳过远程推送）。
+
+**STAGE_03_FINAL_AUDIT_COMPLETE**

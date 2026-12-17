@@ -46,11 +46,11 @@ const pendingLabel = '待原始资料导入（null）';
         <td>{service.protocol ?? pendingLabel}</td>
       </tr>
       <tr>
-        <th>原始推广 URL</th>
+        <th>官方访问入口</th>
         <td>
           {service.homepage ? (
             <a href={service.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={service.id}>
-              {service.homepage}
+              立即访问官网（已绑定官方邀请码）
             </a>
           ) : (
             <span class="specs-muted">{pendingLabel}</span>
