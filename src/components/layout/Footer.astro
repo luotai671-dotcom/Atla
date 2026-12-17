@@ -1,6 +1,6 @@
 ---
 import { FOOTER_COLUMNS } from '@data/navigation';
-import { SITE_CONFIG } from '@data/site';
+import { AFFILIATE_DISCLOSURE, SITE_CONFIG } from '@data/site';
 import BrandLogoMark from '@components/brand/BrandLogoMark.astro';
 ---
 
@@ -35,7 +35,7 @@ import BrandLogoMark from '@components/brand/BrandLogoMark.astro';
 
     <div class="site-footer__bottom">
       <p>
-        © {new Date().getFullYear()} {SITE_CONFIG.name}（{SITE_CONFIG.englishName} · jichangatlas.shop）。本站内容仅用于网络技术研究、线路性能观察与合规科普参考。
+        © {new Date().getFullYear()} {SITE_CONFIG.name}（{SITE_CONFIG.englishName} · jichangatlas.shop）。{AFFILIATE_DISCLOSURE}
       </p>
       <p class="site-footer__contact">
         编辑部联系：{SITE_CONFIG.editorialEmail}

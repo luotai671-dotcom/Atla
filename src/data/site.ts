@@ -1,3 +1,6 @@
+export const AFFILIATE_DISCLOSURE =
+  '本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。';
+
 export const SITE_CONFIG = {
   name: '机场 Atlas',
   englishName: 'JICHANG ATLAS',

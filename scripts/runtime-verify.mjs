@@ -22,7 +22,6 @@ const PROBE_URLS = [
   '/brands/shandianshu/',
   '/brands/dalaoyun/',
   '/brands/jilianyun/',
-  '/go/shandianshu/',
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
   '/tutorials/shadowrocket-guide/',
@@ -63,7 +62,6 @@ const BROWSER_ROUTES = [
   '/guides/',
   '/tools/',
   '/tags/',
-  '/go/shandianshu/',
 ];
 
 function sleep(ms) {
@@ -316,8 +314,25 @@ async function run() {
       faqSecond?.querySelector('summary')?.click();
       const faqOpened = Boolean(faqSecond?.open);
 
-      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, searchHits, faqBefore, faqOpened };
+      // F. Direct affiliate link check (no /go/ interstitials, exact shandianshu code m28TvPVX)
+      const goLinkCount = document.querySelectorAll('a[href*="/go/"]').length;
+      const shandianLink = document.querySelector('a[data-affiliate-id="shandianshu"]');
+      const shandianHref = shandianLink?.getAttribute('href') || '';
+      const shandianTarget = shandianLink?.getAttribute('target') || '';
+      const shandianRel = shandianLink?.getAttribute('rel') || '';
+
+      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, searchHits, faqBefore, faqOpened, goLinkCount, shandianHref, shandianTarget, shandianRel };
     })()`);
+
+    if (desktopInteractive.goLinkCount !== 0) {
+      throw new Error(`Found residual /go/ links on homepage: ${desktopInteractive.goLinkCount}`);
+    }
+    if (desktopInteractive.shandianHref !== 'https://chenpin.shandianshuaff.com/#/?code=m28TvPVX') {
+      throw new Error(`shandianshu direct affiliate URL mismatch: ${desktopInteractive.shandianHref}`);
+    }
+    if (desktopInteractive.shandianTarget !== '_blank' || !desktopInteractive.shandianRel.includes('sponsored') || !desktopInteractive.shandianRel.includes('nofollow')) {
+      throw new Error(`shandianshu affiliate attrs invalid: ${JSON.stringify(desktopInteractive)}`);
+    }
 
     if (!desktopInteractive.collapsed || !desktopInteractive.expanded) {
       throw new Error(`Sidebar collapse toggle failed: ${JSON.stringify(desktopInteractive)}`);

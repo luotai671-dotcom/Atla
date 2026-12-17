@@ -37,3 +37,12 @@
 - **交付报告与本地 Git**：生成 `AGENT_STAGE_03_REPORT.md` 与 `AGENT_FINAL_REPORT.md`，更新 `.ag-task.json` 至 `STAGE_03_COMPLETE`；按用户指示跳过远程推送，仅执行本地 Git 提交。
 
 **STAGE_03_COMPLETE**
+
+---
+
+## 2026-12-18 — 取消 `/go/` 推广中转页并全面切换为官网直达外链
+
+- **架构清理**：彻底删除 `src/pages/go/[slug].astro` 中转提示路由与 `public/robots.txt` 中的 `Disallow: /go/`；移除 `AffiliateLinkButton` 的 `useGoRoute` 属性；新增 `src/components/brand/BrandDirectLink.astro` 与全站共享披露常量 `AFFILIATE_DISCLOSURE`。
+- **全站 CTA 切换**：统一改造品牌卡片、排行榜、对比矩阵、决策工具（预算直选/多条件筛选/交互式横向对比）、评测页头、品牌档案页、首页闪电鼠主推区、页脚以及全部 `23` 篇品牌深度评测 MDX，点击“立即访问官网”直接新标签打开 `services.json` 原始 `homepage`（`target="_blank" rel="nofollow sponsored noopener noreferrer"`），完整保留闪电鼠 `m28TvPVX` 及全部 23 家邀请码与 Hash，并就近保留合规推广披露。
+- **全量构建与验收**：清理重建产出 `425` 个静态 HTML 页面（`dist/go` 不存在）；`npm run check`（`90` 文件 `0` 错误）、`validate-brands.ts --strict-source`、`validate:ranking`、`validate:content`（`101` 篇最大相似度 `8.15%`）、`validate:links`（`308` 个直达推广锚点、23/23 覆盖、`0` `/go/` 链接）、`validate:sitemap`（`424` URL）、`validate:seo`、`verify`（`73` 路由）及 `verify:runtime`（Edge 无头双端实测）全部退出码 `0`。
+- **交付归档**：生成 `AGENT_DIRECT_LINK_REPORT.md` 并更新 `.ag-task.json`。

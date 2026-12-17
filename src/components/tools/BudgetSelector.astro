@@ -57,14 +57,17 @@ const services = getOrderedServices();
         <div class="budget-item__right">
           <span class="budget-price">¥{s.priceStart}/{s.billingUnit}</span>
           {s.coupon && <code class="budget-coupon">{s.coupon}</code>}
-          <a
-            class="btn btn--outline"
-            href={`/go/${s.id}/`}
-            target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
-          >
-            推广直达 ↗
-          </a>
+          {s.homepage && (
+            <a
+              class="btn btn--outline"
+              href={s.homepage}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              data-affiliate-id={s.id}
+            >
+              立即访问官网
+            </a>
+          )}
         </div>
       </div>
     ))}

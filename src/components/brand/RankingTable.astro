@@ -140,15 +140,14 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
                   {service.homepage ? (
                     <a
                       class="rank-link rank-link--gold"
-                      href={`/go/${service.id}/`}
+                      href={service.homepage}
                       target="_blank"
                       rel="nofollow sponsored noopener noreferrer"
+                      data-affiliate-id={service.id}
                     >
-                      推广 ↗
+                      立即访问官网
                     </a>
-                  ) : (
-                    <a class="rank-link rank-link--muted" href={`/go/${service.id}/`}>跳转页</a>
-                  )}
+                  ) : null}
                 </div>
               </td>
             </tr>
@@ -157,6 +156,9 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
       </tbody>
     </table>
   </div>
+  <p class="ranking-disclosure" style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary);">
+    本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。
+  </p>
 </div>
 
 <script>

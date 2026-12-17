@@ -96,11 +96,16 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
         <p class="review-hero__desc">{description}</p>
 
         {service && (
-          <div class="review-hero__bar">
-            <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />
-            <CouponCopy coupon={service.coupon} brandName={service.name} />
-            <AffiliateLinkButton service={service} useGoRoute={true} variant={service.isFeatured ? 'yellow' : 'primary'} />
-          </div>
+          <>
+            <div class="review-hero__bar">
+              <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />
+              <CouponCopy coupon={service.coupon} brandName={service.name} />
+              <AffiliateLinkButton service={service} variant={service.isFeatured ? 'yellow' : 'primary'} />
+            </div>
+            <p style="margin-top: var(--space-3); font-size: var(--text-xs); color: rgba(255, 255, 255, 0.78);">
+              本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。
+            </p>
+          </>
         )}
       </div>
     </header>

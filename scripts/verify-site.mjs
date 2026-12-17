@@ -14,7 +14,6 @@ const REQUIRED_ROUTES = [
   ...services.map((s) => `/reviews/${s.id}-review/`),
   '/brands/',
   ...services.map((s) => `/brands/${s.id}/`),
-  ...services.map((s) => `/go/${s.id}/`),
   '/tutorials/',
   '/tutorials/clash-verge-quickstart/',
   '/tutorials/shadowrocket-guide/',

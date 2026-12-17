@@ -178,7 +178,7 @@ const knowledgeEntries = [
           </div>
           <h2 class="spotlight-box__title">{shandianshu.name}（ID：{shandianshu.id}）</h2>
           <p class="spotlight-box__desc">
-            {shandianshu.description ?? '在机场 Atlas 第二阶段排名规则中固定位列第 1 名并赋予主推视觉标识。已同步建设独立品牌详情页、优惠码组件、评测研究框架及 /go/shandianshu/ 商业披露跳转通道。'}
+            {shandianshu.description ?? '在机场 Atlas 第二阶段排名规则中固定位列第 1 名并赋予主推视觉标识。已同步建设独立品牌详情页、优惠码组件、评测研究框架与官网直达推广链接。'}
           </p>
 
           <div class="spotlight-box__meta">
@@ -189,7 +189,7 @@ const knowledgeEntries = [
           <div class="spotlight-box__actions">
             <a class="btn btn--yellow" href={`/brands/${shandianshu.id}/`}>进入闪电鼠品牌档案 →</a>
             <a class="btn btn--ghost-light" href="/reviews/shandianshu-review/">查看评测研究框架</a>
-            <AffiliateLinkButton service={shandianshu} useGoRoute={true} variant="outline" />
+            <AffiliateLinkButton service={shandianshu} variant="outline" showDisclosure={true} />
           </div>
         </div>
 

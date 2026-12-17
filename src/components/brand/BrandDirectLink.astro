@@ -1,0 +1,24 @@
+---
+import { getServiceById } from '@data/brands';
+
+interface Props {
+  id: string;
+  label?: string;
+}
+
+const { id, label = '立即访问官网' } = Astro.props;
+const service = getServiceById(id);
+---
+
+{service?.homepage ? (
+  <a
+    href={service.homepage}
+    target="_blank"
+    rel="nofollow sponsored noopener noreferrer"
+    data-affiliate-id={service.id}
+  >
+    {label}
+  </a>
+) : (
+  <span>暂无官方链接</span>
+)}

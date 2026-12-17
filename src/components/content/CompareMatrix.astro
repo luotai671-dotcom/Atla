@@ -60,15 +60,20 @@ const { services } = Astro.props;
         ))}
       </tr>
       <tr>
-        <th>推广链接状态</th>
+        <th>官网直达</th>
         {services.map((s) => (
           <td>
             {s.homepage ? (
-              <a href={`/go/${s.id}/`} target="_blank" rel="nofollow sponsored noopener noreferrer">
-                跳转推广页 ↗
+              <a
+                href={s.homepage}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                data-affiliate-id={s.id}
+              >
+                立即访问官网
               </a>
             ) : (
-              '待导入真实推广 URL'
+              '待补充官方链接'
             )}
           </td>
         ))}
@@ -81,6 +86,9 @@ const { services } = Astro.props;
       </tr>
     </tbody>
   </table>
+  <p style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary);">
+    本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。
+  </p>
 </div>
 
 <style>

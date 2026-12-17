@@ -73,7 +73,7 @@ const reviewSlug = getReviewSlugForBrand(service.id);
           </div>
 
           <div class="brand-hero__actions">
-            <AffiliateLinkButton service={service} useGoRoute={true} />
+            <AffiliateLinkButton service={service} showDisclosure={true} />
             {reviewSlug && (
               <a class="btn btn--ghost-light" href={`/reviews/${reviewSlug}/`}>查看 {service.name} 评测档案</a>
             )}
@@ -101,9 +101,11 @@ const reviewSlug = getReviewSlugForBrand(service.id);
     <div class="grid-2" style="margin-top: var(--space-6);">
       <section class="atlas-card" style="padding: var(--space-6); border-top: 4px solid var(--color-brand-blue);">
         <h2 class="brand-section-title">商业披露与非官方声明</h2>
-        <p class="brand-disclosure-text">{service.affiliateDisclosure}</p>
+        <p class="brand-disclosure-text">
+          本站部分链接包含推广关系，用户通过相关链接注册可能为本站带来佣金。本站与所推荐品牌保持独立编辑评价。（{service.affiliateDisclosure}）
+        </p>
         <div style="margin-top: var(--space-4);">
-          <AffiliateLinkButton service={service} useGoRoute={true} showDisclosure={false} />
+          <AffiliateLinkButton service={service} showDisclosure={false} />
         </div>
       </section>
 

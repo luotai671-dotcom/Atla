@@ -85,17 +85,16 @@ const filterGroup = getFilterGroupByRank(service.rank);
     {service.homepage ? (
       <a
         class="btn btn--yellow brand-card__btn"
-        href={`/go/${service.id}/`}
+        href={service.homepage}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
+        data-affiliate-id={service.id}
       >
-        推广访问 ↗
+        立即访问官网
       </a>
     ) : reviewSlug ? (
       <a class="btn btn--outline brand-card__btn" href={`/reviews/${reviewSlug}/`}>研究框架</a>
-    ) : (
-      <a class="btn btn--outline brand-card__btn" href={`/go/${service.id}/`}>跳转页状态</a>
-    )}
+    ) : null}
   </div>
 </article>
 

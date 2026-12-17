@@ -164,5 +164,12 @@
     "stage03UxAndTools": "done",
     "stage03ContentBatches": "done",
     "stage03FinalVerification": "done"
+  },
+  "directAffiliateLinks": {
+    "enabled": true,
+    "goRedirectRemoved": true,
+    "verifiedBrands": 23,
+    "disclosurePreserved": true,
+    "updatedAt": "2026-12-18T00:42:00+08:00"
   }
 }

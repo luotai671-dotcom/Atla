@@ -29,9 +29,6 @@ if (!fs.existsSync(robotsPath)) {
   if (!robots.includes('Sitemap: https://jichangatlas.shop/sitemap.xml')) {
     errors.push('dist/robots.txt does not point to https://jichangatlas.shop/sitemap.xml');
   }
-  if (!robots.includes('Disallow: /go/')) {
-    errors.push('dist/robots.txt should disallow /go/');
-  }
 }
 
 const llmsPath = path.join(DIST, 'llms.txt');
@@ -52,7 +49,7 @@ const schemaTypesSeen = new Set<string>();
 for (const file of htmlFiles) {
   const rel = path.relative(DIST, file).replaceAll('\\', '/');
   const html = fs.readFileSync(file, 'utf8');
-  const isNoindex = rel === '404.html' || rel.startsWith('go/');
+  const isNoindex = rel === '404.html';
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   const title = titleMatch?.[1].trim() || '';

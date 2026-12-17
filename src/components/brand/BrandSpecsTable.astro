@@ -49,7 +49,7 @@ const pendingLabel = '待原始资料导入（null）';
         <th>原始推广 URL</th>
         <td>
           {service.homepage ? (
-            <a href={service.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer">
+            <a href={service.homepage} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id={service.id}>
               {service.homepage}
             </a>
           ) : (

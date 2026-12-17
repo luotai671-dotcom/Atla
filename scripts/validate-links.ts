@@ -45,27 +45,16 @@ if (!fs.existsSync(DIST)) {
 
 const htmlFiles = collectHtmlFiles(DIST);
 let affiliateAnchorsChecked = 0;
+const seenBrandsWithDirectLink = new Set<string>();
 
-// 1. Verify all 23 /go/[id]/index.html and /brands/[id]/index.html routes exist
+// 1. Verify /go/ redirect directory does NOT exist and all 23 /brands/[id]/index.html routes exist
+if (fs.existsSync(path.join(DIST, 'go'))) {
+  errors.push('Forbidden /go/ redirect directory still exists in dist/go');
+}
 for (const s of services) {
   const brandPage = path.join(DIST, 'brands', s.id, 'index.html');
-  const goPage = path.join(DIST, 'go', s.id, 'index.html');
   if (!fs.existsSync(brandPage)) {
     errors.push(`Missing brand page: /brands/${s.id}/index.html`);
-  }
-  if (!fs.existsSync(goPage)) {
-    errors.push(`Missing redirect page: /go/${s.id}/index.html`);
-  } else {
-    const goHtml = fs.readFileSync(goPage, 'utf8');
-    if (!/<meta\s+name="robots"\s+content="noindex,\s*nofollow"/i.test(goHtml)) {
-      errors.push(`/go/${s.id}/ must declare noindex, nofollow`);
-    }
-    if (!goHtml.includes('非品牌官方') && !goHtml.includes('不冒充')) {
-      errors.push(`/go/${s.id}/ is missing non-official disclaimer`);
-    }
-    if (s.homepage !== null && !goHtml.includes(`href="${s.homepage}"`)) {
-      errors.push(`/go/${s.id}/ does not preserve verbatim homepage URL "${s.homepage}"`);
-    }
   }
 }
 
@@ -82,6 +71,10 @@ for (const file of htmlFiles) {
     if (!hrefMatch) continue;
     const href = hrefMatch[1];
 
+    if (/\/go\//i.test(href)) {
+      errors.push(`Forbidden /go/ link found in ${rel}: ${href}`);
+    }
+
     // Check internal links
     if (href.startsWith('/') && !href.startsWith('//')) {
       const cleanPath = href.split('#')[0].split('?')[0];
@@ -90,7 +83,7 @@ for (const file of htmlFiles) {
       }
     }
 
-    // Check affiliate links marked with data-affiliate-id or target="_blank"
+    // Check affiliate links marked with data-affiliate-id
     const affIdMatch = attrs.match(/\bdata-affiliate-id="([^"]+)"/i);
     if (affIdMatch) {
       affiliateAnchorsChecked++;
@@ -108,12 +101,24 @@ for (const file of htmlFiles) {
             errors.push(`Affiliate link for ${svc.id} in ${rel} missing rel token "${requiredToken}"`);
           }
         }
-        if (svc.homepage && href !== svc.homepage && href !== `/go/${svc.id}/`) {
-          errors.push(`Affiliate link mismatch for ${svc.id} in ${rel}: got "${href}"`);
+        if (svc.homepage && href !== svc.homepage) {
+          errors.push(`Affiliate link mismatch for ${svc.id} in ${rel}: expected "${svc.homepage}", got "${href}"`);
+        } else if (svc.homepage && href === svc.homepage) {
+          seenBrandsWithDirectLink.add(svc.id);
         }
       }
     }
   }
+}
+
+for (const s of services) {
+  if (s.homepage && !seenBrandsWithDirectLink.has(s.id)) {
+    errors.push(`Brand ${s.id} (${s.name}) missing direct official homepage link in built HTML`);
+  }
+}
+const shandianshu = serviceMap.get('shandianshu');
+if (!shandianshu?.homepage?.includes('m28TvPVX')) {
+  errors.push('shandianshu homepage invite code m28TvPVX check failed');
 }
 
 const populatedUrls = services.filter((s) => s.homepage !== null).length;
@@ -125,5 +130,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VALIDATE-LINKS PASSED: ${htmlFiles.length} HTML files scanned, 23 /brands/ and 23 /go/ routes verified, 0 broken internal links, ${affiliateAnchorsChecked} affiliate anchors validated (${populatedUrls}/23 raw promo URLs populated).`
+  `VALIDATE-LINKS PASSED: ${htmlFiles.length} HTML files scanned, 0 /go/ redirect pages, 23/23 brands covered with direct verbatim URLs, 0 broken internal links, ${affiliateAnchorsChecked} affiliate anchors validated (${populatedUrls}/23 raw promo URLs populated).`
 );

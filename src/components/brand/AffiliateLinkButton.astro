@@ -1,9 +1,9 @@
 ---
 import type { ServiceBrand } from '@data/brands';
+import { AFFILIATE_DISCLOSURE } from '@data/site';
 
 interface Props {
   service: ServiceBrand;
-  useGoRoute?: boolean;
   label?: string;
   variant?: 'primary' | 'yellow' | 'outline';
   showDisclosure?: boolean;
@@ -11,20 +11,15 @@ interface Props {
 
 const {
   service,
-  useGoRoute = false,
   label,
   variant = service.isFeatured ? 'yellow' : 'primary',
   showDisclosure = false,
 } = Astro.props;
 
 const hasDirectUrl = Boolean(service.homepage);
-const targetHref = hasDirectUrl
-  ? useGoRoute
-    ? `/go/${service.id}/`
-    : service.homepage!
-  : `/brands/${service.id}/`;
+const targetHref = hasDirectUrl ? service.homepage! : `/brands/${service.id}/`;
 const buttonText =
-  label || (hasDirectUrl ? `前往 ${service.name}（推广链接）` : `查看 ${service.name} 档案`);
+  label || (hasDirectUrl ? '立即访问官网' : `查看 ${service.name} 档案`);
 ---
 
 <div class="aff-wrap">
@@ -36,21 +31,21 @@ const buttonText =
       rel="nofollow sponsored noopener noreferrer"
       data-affiliate-id={service.id}
     >
-      {buttonText} ↗
+      {buttonText}
     </a>
   ) : (
     <div class="aff-pending">
       <a class="btn btn--outline aff-btn" href={`/brands/${service.id}/`}>
         {buttonText}
       </a>
-      <span class="aff-pending__note" title={service.affiliateDisclosure}>
-        推广地址待原始资料导入（非品牌官方）
+      <span class="aff-pending__note" title={AFFILIATE_DISCLOSURE}>
+        官网推广链接待补充
       </span>
     </div>
   )}
 
   {showDisclosure && (
-    <p class="aff-disclosure">{service.affiliateDisclosure}</p>
+    <p class="aff-disclosure">{AFFILIATE_DISCLOSURE}</p>
   )}
 </div>
 

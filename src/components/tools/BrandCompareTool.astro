@@ -13,6 +13,7 @@ const serialized = JSON.stringify(
     coupon: s.coupon,
     lineType: s.lineType,
     protocol: s.protocol,
+    homepage: s.homepage,
   }))
 );
 ---
@@ -57,6 +58,7 @@ const serialized = JSON.stringify(
       coupon: string | null;
       lineType: string | null;
       protocol: string | null;
+      homepage: string | null;
     }>;
     const byId = new Map(services.map((s) => [s.id, s]));
 
@@ -96,11 +98,12 @@ const serialized = JSON.stringify(
               ${chosen.map((c) => `<td>${c.protocol || 'VLESS'}</td>`).join('')}
             </tr>
             <tr>
-              <th>推广访问</th>
+              <th>官网直达</th>
               ${chosen
-                .map(
-                  (c) =>
-                    `<td><a href="/go/${c.id}/" target="_blank" rel="nofollow sponsored noopener noreferrer">跳转推广页 ↗</a></td>`
+                .map((c) =>
+                  c.homepage
+                    ? `<td><a href="${c.homepage}" target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-id="${c.id}">立即访问官网</a></td>`
+                    : '<td>待补充</td>'
                 )
                 .join('')}
             </tr>
