@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist && node scripts/sync-root-entry.mjs",
     "preview": "astro preview",
     "verify": "node scripts/verify-site.mjs",
     "verify:runtime": "node scripts/runtime-verify.mjs",

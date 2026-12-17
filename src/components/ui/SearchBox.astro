@@ -75,6 +75,10 @@ const { compact = false } = Astro.props;
 
   async function ensureSearchEngine() {
     if (pagefindApi || fallbackIndex) return;
+    if (window.location.protocol === 'file:') {
+      fallbackIndex = [];
+      return;
+    }
     try {
       const pfUrl = '/pagefind/pagefind.js';
       const mod = await import(/* @vite-ignore */ pfUrl);
@@ -99,6 +103,11 @@ const { compact = false } = Astro.props;
   function renderResults(items: Array<{ title: string; url: string; excerpt: string; category?: string }>) {
     if (!resultsEl) return;
     if (items.length === 0) {
+      if (window.location.protocol === 'file:') {
+        resultsEl.innerHTML =
+          '<p class="search-modal__empty">本地直接双击（file://）预览受浏览器安全限制无法加载 Pagefind 搜索索引；请运行 npm run preview 或部署到 HTTP/HTTPS 服务器后使用全站搜索。</p>';
+        return;
+      }
       resultsEl.innerHTML = '<p class="search-modal__empty">未找到匹配条目，可尝试搜索“闪电鼠”“IEPL”或“排行榜”。</p>';
       return;
     }

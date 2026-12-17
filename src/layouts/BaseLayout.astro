@@ -32,6 +32,10 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const normalizedPath = currentPath.replace(/^\/|\/$/g, '');
+const segments = normalizedPath ? normalizedPath.split('/') : [];
+const fileBaseDepth = normalizedPath === '404.html' ? 0 : segments.length;
+const fileRootPrefix = fileBaseDepth === 0 ? './' : '../'.repeat(fileBaseDepth);
 const pageTitle = formatPageTitle(title);
 const canonicalUrl = buildCanonicalUrl(currentPath);
 const websiteSchema = buildWebsiteJsonLd();
@@ -40,7 +44,7 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-atlas-file-root={fileRootPrefix}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,6 +54,62 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        if (window.location.protocol !== 'file:') return;
+        var root = document.documentElement.getAttribute('data-atlas-file-root') || './';
+        var icon = document.querySelector('link[rel="icon"]');
+        if (icon) icon.setAttribute('href', root + 'favicon.svg');
+
+        function toFileUrl(raw) {
+          if (!raw || raw.charAt(0) !== '/' || raw.slice(0, 2) === '//') return raw;
+          var hashIdx = raw.indexOf('#');
+          var withoutHash = hashIdx === -1 ? raw : raw.slice(0, hashIdx);
+          var hash = hashIdx === -1 ? '' : raw.slice(hashIdx);
+          var queryIdx = withoutHash.indexOf('?');
+          var pathOnly = queryIdx === -1 ? withoutHash : withoutHash.slice(0, queryIdx);
+          var query = queryIdx === -1 ? '' : withoutHash.slice(queryIdx);
+          var rel = pathOnly.replace(/^\/+/, '');
+          if (!rel) return root + 'index.html' + query + hash;
+          if (rel.slice(-1) === '/') return root + rel + 'index.html' + query + hash;
+          var lastSeg = rel.split('/').pop() || '';
+          if (lastSeg.indexOf('.') === -1) return root + rel + '/index.html' + query + hash;
+          return root + rel + query + hash;
+        }
+
+        function rewriteAnchors(scope) {
+          var links = (scope || document).querySelectorAll('a[href^="/"]');
+          for (var i = 0; i < links.length; i++) {
+            var raw = links[i].getAttribute('href');
+            if (raw && raw.slice(0, 2) !== '//') {
+              links[i].setAttribute('href', toFileUrl(raw));
+            }
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () {
+            rewriteAnchors(document);
+          });
+        } else {
+          rewriteAnchors(document);
+        }
+
+        document.addEventListener(
+          'click',
+          function (e) {
+            var target = e.target;
+            var anchor = target && target.closest ? target.closest('a[href]') : null;
+            if (!anchor) return;
+            var raw = anchor.getAttribute('href');
+            if (raw && raw.charAt(0) === '/' && raw.slice(0, 2) !== '//') {
+              anchor.setAttribute('href', toFileUrl(raw));
+            }
+          },
+          true
+        );
+      })();
+    </script>
     <meta name="theme-color" content="#173B63" />
 
     <meta property="og:locale" content="zh_CN" />

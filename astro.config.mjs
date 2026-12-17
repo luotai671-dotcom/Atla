@@ -8,5 +8,6 @@ export default defineConfig({
   integrations: [mdx()],
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
 });
