@@ -21,3 +21,7 @@
 - **[23:37]** 修复 `CategoryLayout` 头部插槽透传后，双次独立构建验证 `DOUBLE_BUILD_RANKING_MATCH=True`；全部 5 项 TypeScript 校验脚本（`validate-brands.ts`, `validate-ranking.ts`, `validate-links.ts`, `validate-sitemap.ts`, `validate-seo.ts`）与 `npm run verify` 全部通过。
 - **[23:38]** 运行 `npm run verify:runtime` 完成 31 端点 HTTP `200 OK` 探测与 Edge 无头浏览器双端（`1440×900` / `390×844`）及全部交互验证。
 - **[23:42]** 生成 [AGENT_STAGE_02_REPORT.md](file:///c:/Users/ASUS/Desktop/12.11%20机场%20Atlas/AGENT_STAGE_02_REPORT.md) 并更新任务追踪状态为 `STAGE_02_PARTIAL_AWAITING_BRAND_SOURCE_DATA`。
+- **[23:47]** 获取用户提供的完整 23 家真实推广 URL、Hash、大小写邀请码、优惠码、起步价与线路协议，原样导入 [src/data/services.json](file:///c:/Users/ASUS/Desktop/12.11%20机场%20Atlas/src/data/services.json)（严格保持 `rankings.json` 固定排序不变）。
+- **[23:48]** 运行 `validate-brands.ts --strict-source` 及全套校验脚本（`validate:ranking`, `validate:links`, `validate:sitemap`, `validate:seo`, `verify`）全部通过，正式达成第二阶段验收。
+
+**STAGE_02_DATA_SEO_COMPLETE**

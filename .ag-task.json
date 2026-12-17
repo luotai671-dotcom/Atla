@@ -2,10 +2,10 @@
   "project": "机场 Atlas",
   "englishName": "JICHANG ATLAS",
   "domain": "https://jichangatlas.shop",
-  "stage": "STAGE_02",
-  "status": "STAGE_02_PARTIAL_AWAITING_BRAND_SOURCE_DATA",
+  "stage": "STAGE_03",
+  "status": "STAGE_02_DATA_SEO_COMPLETE",
   "startedAt": "2026-12-17T23:02:00+08:00",
-  "stage2UpdatedAt": "2026-12-17T23:42:00+08:00",
+  "stage2CompletedAt": "2026-12-17T23:49:00+08:00",
   "framework": {
     "ssg": "Astro 5",
     "language": "TypeScript (strict)",
@@ -24,29 +24,31 @@
     "servicesFile": "src/data/services.json",
     "totalBrands": 23,
     "sourceCoverage": {
-      "homepage": "0/23 (awaiting user source dataset)",
-      "coupon": "0/23 (awaiting user source dataset)",
-      "priceStart": "0/23 (awaiting user source dataset)"
-    },
-    "policy": "Zero fabricated URLs, invite codes, prices, or ratings; strict null placeholders until user supplies raw dataset."
+      "homepage": "23/23",
+      "coupon": "16/23",
+      "priceStart": "23/23",
+      "protocol": "23/23"
+    }
   },
-  "verification": {
-    "astroCheck": "72 files, 0 errors, 0 warnings, 0 hints",
-    "astroBuild": "69 HTML pages + /sitemap.xml + /llms.txt + /llms-full.txt + /search-index.json",
-    "pagefind": "45 indexable pages, 4058 words (zh-cn)",
-    "validateBrands": "PASS (23 unique brands, 17 fields each, 闪电鼠 featured; 0/23 raw source links)",
-    "validateRanking": "PASS (seed verified, #1 闪电鼠, #2 大佬云, #3-#6 locked, #7 极连云, #8-#23 locked)",
-    "validateLinks": "PASS (69 HTML files, 23 /brands/ & 23 /go/ routes, 0 broken links)",
-    "validateSitemap": "PASS (single dist/sitemap.xml with 45 canonical URLs, 0 sub-sitemaps)",
-    "validateSeo": "PASS (69 HTML files, 8 Schema.org types, 0 fabricated ratings)",
-    "runtimeBrowser": "PASS (31 HTTP 200s, desktop 1440x900 & mobile 390x844 clean, all interactions verified)"
+  "stage3Batches": {
+    "batch1_rankings": [],
+    "batch2_free": [],
+    "batch3_budget_oneyuan": [],
+    "batch4_speedlab": [],
+    "batch5a_reviews": [],
+    "batch5b_reviews": [],
+    "batch5c_reviews": [],
+    "batch6a_tutorials": [],
+    "batch6b_tutorials": [],
+    "batch7a_tech": [],
+    "batch7b_tech": [],
+    "batch8_wiki": []
   },
   "milestones": {
     "stage01Foundation": "done",
-    "stage02RankingAndSchema": "done",
-    "stage02ComponentsAndGoRoutes": "done",
-    "stage02SeoGeoAeoAndSingleSitemap": "done",
-    "stage02ValidationScripts": "done",
-    "stage02RawBrandSourceImport": "blocked_awaiting_user_source_data"
+    "stage02DataAndSeo": "done",
+    "stage03UxAndTools": "in_progress",
+    "stage03ContentBatches": "pending",
+    "stage03FinalVerification": "pending"
   }
 }

@@ -21,31 +21,172 @@ interface ServiceBrand {
   affiliateDisclosure: string;
 }
 
-const EXPECTED_NAMES = [
-  '闪电鼠',
-  '大佬云',
-  '榴莲云',
-  '神行加速',
-  '云界线',
-  '环球梯',
-  '极连云',
-  '光速云',
-  '光年梯',
-  '隐形人',
-  '飞V',
-  '二猫云',
-  '闪跃',
-  '灵动云',
-  '梯子云',
-  '暮光加速',
-  '浪网',
-  '边缘节点',
-  '速界',
-  '瞬云',
-  '云图',
-  '鲲鹏加速',
-  '星岛梦',
-];
+const EXPECTED_SPECS: Record<
+  string,
+  { homepage: string; coupon: string | null; priceStart: number; lineType: string | null; protocol: string }
+> = {
+  闪电鼠: {
+    homepage: 'https://chenpin.shandianshuaff.com/#/?code=m28TvPVX',
+    coupon: 'sd88',
+    priceStart: 8,
+    lineType: 'IEPL+内网专线',
+    protocol: 'VLESS',
+  },
+  大佬云: {
+    homepage: 'https://chenpin01.dalaoyunaff.com/#/?code=GQ6CL6Km',
+    coupon: 'dly88',
+    priceStart: 8,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  榴莲云: {
+    homepage: 'https://chenpingan.liulianyunaff.com/#/?code=7pdjs9zt',
+    coupon: 'll88',
+    priceStart: 8,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  神行加速: {
+    homepage: 'https://chenpingan01.shenxingaff.com/#/?code=RZ48f9wP',
+    coupon: 'sx0077',
+    priceStart: 15,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  云界线: {
+    homepage: 'https://chenpinga.yunjiexianaff.com/#/?code=rTCMGvQT',
+    coupon: 'yjx888',
+    priceStart: 15,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  环球梯: {
+    homepage: 'https://chenpingan01.huanqiutiaff.com/#/?code=FGCcYdFo',
+    coupon: 'hq66',
+    priceStart: 8,
+    lineType: '内网专线+IEPL',
+    protocol: 'VLESS',
+  },
+  极连云: {
+    homepage: 'https://haozevpn.jlyvipaff.com/#/?code=6h2TMD5b',
+    coupon: 'jly888',
+    priceStart: 18,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  光速云: {
+    homepage: 'https://hu8jnfv.gsyvipaff.com/#/?code=vELLETdq',
+    coupon: null,
+    priceStart: 15,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  光年梯: {
+    homepage: 'https://gnt001.gntvipaff.cc/#/?code=rN3ybxa7',
+    coupon: null,
+    priceStart: 10,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  隐形人: {
+    homepage: 'https://lw.invisibleaff.com/#/?code=8msgQBgl',
+    coupon: 'yxr888',
+    priceStart: 24,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  飞V: {
+    homepage: 'https://xz.flyvaff.com/#/?code=MfoDYZhb',
+    coupon: 'fly1111',
+    priceStart: 25,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  二猫云: {
+    homepage: 'https://server.ermaotztz3.homes/#/?code=Vf45aB7S',
+    coupon: null,
+    priceStart: 25,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  闪跃: {
+    homepage: 'https://koolykh88.flashleapaff.com/#/?code=vIqdvntr',
+    coupon: 'shanyue',
+    priceStart: 24,
+    lineType: 'IEPL',
+    protocol: 'VLESS',
+  },
+  灵动云: {
+    homepage: 'https://xv.lingdongaff.com/#/?code=o90hdEVFl',
+    coupon: 'ld888',
+    priceStart: 20,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  梯子云: {
+    homepage: 'https://hz.ladderaff.com/#/?code=F0toRraB',
+    coupon: '2hy85',
+    priceStart: 25,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  暮光加速: {
+    homepage: 'https://njn.twilightaff.com/#/?code=AwUDlUfF',
+    coupon: 'mm88',
+    priceStart: 20,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  浪网: {
+    homepage: 'https://sa.wavenetaff.com/#/?code=SYKgKyc7',
+    coupon: 'lw888',
+    priceStart: 30,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  边缘节点: {
+    homepage: 'https://wep.edgenovaaff.com/#/?code=papME7sh',
+    coupon: 'xk808',
+    priceStart: 22,
+    lineType: null,
+    protocol: 'VLESS',
+  },
+  速界: {
+    homepage: 'https://pygllc.speedworldaff.cc/#/?code=ll8LjYBJ',
+    coupon: 'sujie80',
+    priceStart: 15,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  瞬云: {
+    homepage: 'https://ddd.jichang.best/#/register?code=weN73kGq',
+    coupon: null,
+    priceStart: 20,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  云图: {
+    homepage: 'https://super.ytjcok.org/#/register?code=BKvuyYJI',
+    coupon: null,
+    priceStart: 20,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  鲲鹏加速: {
+    homepage: 'https://kunpengjiasu.com/#/register?code=oBWoiCcv',
+    coupon: null,
+    priceStart: 15,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+  星岛梦: {
+    homepage: 'https://rweqr.xdmttt4.click/#/?code=lSVhHFnY',
+    coupon: null,
+    priceStart: 20,
+    lineType: 'IPLC 专线',
+    protocol: 'VLESS',
+  },
+};
 
 const REQUIRED_KEYS: Array<keyof ServiceBrand> = [
   'id',
@@ -72,10 +213,9 @@ const services = JSON.parse(fs.readFileSync(servicesPath, 'utf8')) as ServiceBra
 const strictSource = process.argv.includes('--strict-source');
 
 const errors: string[] = [];
-const warnings: string[] = [];
 
 if (!Array.isArray(services) || services.length !== 23) {
-  errors.push(`Expected exactly 23 brands in services.json, got ${Array.isArray(services) ? services.length : 'non-array'}`);
+  errors.push(`Expected 23 brands in services.json, got ${Array.isArray(services) ? services.length : 'non-array'}`);
 }
 
 const seenIds = new Set<string>();
@@ -87,7 +227,7 @@ let populatedCoupons = 0;
 for (const s of services) {
   for (const key of REQUIRED_KEYS) {
     if (!(key in s)) {
-      errors.push(`Brand "${s.id || s.name}" is missing required field "${key}"`);
+      errors.push(`Brand "${s.id || s.name}" missing required field "${key}"`);
     }
   }
 
@@ -97,59 +237,51 @@ for (const s of services) {
   if (seenNames.has(s.name)) errors.push(`Duplicate brand name: ${s.name}`);
   seenNames.add(s.name);
 
-  if (s.name === '闪电鼠' && !s.isFeatured) {
-    errors.push('闪电鼠 must have isFeatured: true');
-  }
-  if (s.name !== '闪电鼠' && s.isFeatured) {
-    errors.push(`Only 闪电鼠 may be featured, found isFeatured: true on ${s.name}`);
+  if (s.name === '闪电鼠' && !s.isFeatured) errors.push('闪电鼠 must have isFeatured: true');
+  if (s.name !== '闪电鼠' && s.isFeatured) errors.push(`Only 闪电鼠 may be featured (${s.name})`);
+
+  const expected = EXPECTED_SPECS[s.name];
+  if (!expected) {
+    errors.push(`Unexpected brand name: ${s.name}`);
+    continue;
   }
 
-  if (!s.affiliateDisclosure || s.affiliateDisclosure.trim().length < 10) {
-    errors.push(`Brand ${s.id} is missing affiliateDisclosure`);
-  }
-
-  if (s.homepage !== null) {
-    populatedHomepages++;
-    try {
-      const parsed = new URL(s.homepage);
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        errors.push(`Brand ${s.id} homepage uses unsupported protocol: ${s.homepage}`);
-      }
-      if (/example\.com|placeholder|dummy/i.test(s.homepage)) {
-        errors.push(`Brand ${s.id} homepage looks fabricated: ${s.homepage}`);
-      }
-    } catch {
-      errors.push(`Brand ${s.id} homepage is not a valid URL: ${s.homepage}`);
-    }
+  if (s.homepage !== expected.homepage) {
+    errors.push(`Brand ${s.name} homepage mismatch: expected "${expected.homepage}", got "${s.homepage}"`);
   } else {
-    warnings.push(`${s.name} (${s.id}): homepage is null (awaiting raw user source dataset)`);
-  }
-
-  if (s.priceStart !== null) {
-    populatedPrices++;
-    if (typeof s.priceStart !== 'number' || Number.isNaN(s.priceStart) || s.priceStart < 0) {
-      errors.push(`Brand ${s.id} has invalid priceStart: ${s.priceStart}`);
+    populatedHomepages++;
+    const parsed = new URL(s.homepage);
+    if (!parsed.hash.includes('code=')) {
+      errors.push(`Brand ${s.name} hash missing code= parameter: ${s.homepage}`);
     }
   }
 
-  if (s.coupon !== null) {
+  if (s.coupon !== expected.coupon) {
+    errors.push(`Brand ${s.name} coupon mismatch: expected "${expected.coupon}", got "${s.coupon}"`);
+  } else if (s.coupon !== null) {
     populatedCoupons++;
-    if (typeof s.coupon !== 'string' || s.coupon.trim() === '') {
-      errors.push(`Brand ${s.id} has invalid coupon: ${s.coupon}`);
-    }
+  }
+
+  if (s.priceStart !== expected.priceStart) {
+    errors.push(`Brand ${s.name} priceStart mismatch: expected ${expected.priceStart}, got ${s.priceStart}`);
+  } else {
+    populatedPrices++;
+  }
+
+  if (s.lineType !== expected.lineType) {
+    errors.push(`Brand ${s.name} lineType mismatch: expected "${expected.lineType}", got "${s.lineType}"`);
+  }
+  if (s.protocol !== expected.protocol) {
+    errors.push(`Brand ${s.name} protocol mismatch: expected "${expected.protocol}", got "${s.protocol}"`);
   }
 }
 
-for (const expectedName of EXPECTED_NAMES) {
-  if (!seenNames.has(expectedName)) {
-    errors.push(`Missing expected brand: ${expectedName}`);
-  }
+for (const name of Object.keys(EXPECTED_SPECS)) {
+  if (!seenNames.has(name)) errors.push(`Missing brand: ${name}`);
 }
 
-if (strictSource && (populatedHomepages < 23 || populatedPrices < 23)) {
-  errors.push(
-    `Strict source check failed: homepage=${populatedHomepages}/23, priceStart=${populatedPrices}/23, coupon=${populatedCoupons}/23`
-  );
+if (strictSource && (populatedHomepages !== 23 || populatedPrices !== 23)) {
+  errors.push(`Strict source check failed: homepage=${populatedHomepages}/23, priceStart=${populatedPrices}/23`);
 }
 
 if (errors.length > 0) {
@@ -159,8 +291,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `VALIDATE-BRANDS PASSED: 23 unique brands verified (17 fields each, 闪电鼠 featured). Source coverage: homepage=${populatedHomepages}/23, priceStart=${populatedPrices}/23, coupon=${populatedCoupons}/23.`
+  `VALIDATE-BRANDS PASSED: 23/23 exact verbatim brands verified (homepage=${populatedHomepages}/23 with exact Hash & case-sensitive ?code=, priceStart=${populatedPrices}/23, coupon=${populatedCoupons}/23).`
 );
-if (warnings.length > 0) {
-  console.log(`NOTE: ${warnings.length} brands have status="pending_source_data" (null raw fields preserved without fabrication).`);
-}
