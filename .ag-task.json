@@ -212,5 +212,18 @@
     "rightRailRelatedSticky": true,
     "directLinksPreserved": true,
     "gitPushed": false
+  },
+  "deFixedRanking": {
+    "status": "DE_FIXED_RANKING_COMPLETE",
+    "completedAt": "2026-12-18T01:42:00+08:00",
+    "totalHtmlPages": 520,
+    "sitemapUrls": 519,
+    "totalMdxArticles": 120,
+    "maxPairwiseSimilarity": "7.96%",
+    "visibleFixedRankingLeaks": 0,
+    "affiliateAnchorsValidated": 724,
+    "runtimeIeplFilterRows": 11,
+    "urlsAndBrandDataPreserved": true,
+    "gitPushed": false
   }
 }

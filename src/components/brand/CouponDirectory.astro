@@ -13,7 +13,6 @@ const noCouponBrands = services.filter((s) => !s.coupon);
     <table class="coupon-dir-table">
       <thead>
         <tr>
-          <th>排位</th>
           <th>品牌名称</th>
           <th>起步月付</th>
           <th>线路架构</th>
@@ -24,7 +23,6 @@ const noCouponBrands = services.filter((s) => !s.coupon);
       <tbody>
         {couponBrands.map((s) => (
           <tr>
-            <td><strong>#{s.rank}</strong></td>
             <td><a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a></td>
             <td>¥{s.priceStart ?? '-'}/{s.billingUnit ?? '月'}</td>
             <td>{s.lineType ?? '待核实'}</td>

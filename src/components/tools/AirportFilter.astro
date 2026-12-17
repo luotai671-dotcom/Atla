@@ -8,7 +8,7 @@ const services = getOrderedServices();
   <div class="tool-card__head">
     <span class="tool-badge">工具 06</span>
     <h3>23 品牌多条件高级筛选器</h3>
-    <p>组合排位梯队、价格区间、专线类型与关键词，快速定位符合需求的品牌详情与评测入口。</p>
+    <p>组合线路类型、价格区间、优惠码与关键词，快速定位符合需求的品牌详情与评测入口。</p>
   </div>
 
   <div class="af-controls">
@@ -18,12 +18,12 @@ const services = getOrderedServices();
     </label>
 
     <label class="tool-field">
-      <span>排序梯队</span>
+      <span>线路与优惠筛选</span>
       <select data-af-tier>
-        <option value="all">全部席位 (#1–#23)</option>
-        <option value="top6">前 6 头部梯队 (#1–#6)</option>
-        <option value="fixed7">第 7 名固定席位 (#7)</option>
-        <option value="ext">第 8–23 名扩展图鉴</option>
+        <option value="all">全部品牌 (23)</option>
+        <option value="iepl">IEPL / 内网专线</option>
+        <option value="iplc">IPLC 专线</option>
+        <option value="coupon">含公开优惠码</option>
       </select>
     </label>
 
@@ -47,11 +47,11 @@ const services = getOrderedServices();
         data-af-item
         data-name={s.name.toLowerCase()}
         data-id={s.id}
-        data-rank={s.rank}
+        data-line={(s.lineType || '').toLowerCase()}
+        data-coupon={s.coupon ? '1' : '0'}
         data-price={s.priceStart ?? 0}
       >
         <div class="af-card__top">
-          <span class="af-rank">#{s.rank}</span>
           <a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a>
           <span class="af-price">¥{s.priceStart}/月</span>
         </div>
@@ -90,15 +90,16 @@ const services = getOrderedServices();
       items.forEach((el) => {
         const name = el.dataset.name || '';
         const id = el.dataset.id || '';
-        const rank = Number(el.dataset.rank || 99);
+        const line = el.dataset.line || '';
+        const hasCoupon = el.dataset.coupon === '1';
         const price = Number(el.dataset.price || 0);
 
         const okQ = !q || name.includes(q) || id.includes(q);
         const okTier =
           tier === 'all' ||
-          (tier === 'top6' && rank <= 6) ||
-          (tier === 'fixed7' && rank === 7) ||
-          (tier === 'ext' && rank >= 8);
+          (tier === 'iepl' && (line.includes('iepl') || line.includes('内网'))) ||
+          (tier === 'iplc' && line.includes('iplc')) ||
+          (tier === 'coupon' && hasCoupon);
         const okPrice =
           priceBand === 'all' ||
           (priceBand === 'low' && price <= 15) ||
@@ -197,16 +198,6 @@ const services = getOrderedServices();
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-
-  .af-rank {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--color-deep-sea);
-    color: #FFFFFF;
   }
 
   .af-price {

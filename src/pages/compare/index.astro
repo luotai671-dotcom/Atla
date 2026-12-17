@@ -5,27 +5,28 @@ import RiskCallout from '@components/ui/RiskCallout.astro';
 import { getOrderedServices } from '@data/brands';
 
 const services = getOrderedServices();
-const topCompare = services.slice(0, 7);
+const ieplBrands = services.filter((s) => (s.lineType || '').toLowerCase().includes('iepl') || (s.lineType || '').includes('内网'));
+const otherBrands = services.filter((s) => !((s.lineType || '').toLowerCase().includes('iepl') || (s.lineType || '').includes('内网')));
 ---
 
 <CategoryLayout
   title="机场品牌多维对比中心 — 23 家档案核心参数同屏对照"
-  description="直接读取 services.json 与 rankings.json 数据层，横向对比各品牌固定排名、价格、线路类型、协议与优惠码状态。"
+  description="直接读取 services.json 数据层，按专线架构分组横向对比各品牌起步价格、线路类型、协议支持与优惠码状态。"
   theme="compare"
   eyebrow="品牌比较 · 多维矩阵"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌比较' }]}
   stats={[
     { label: '全库样本数', value: `${services.length} 家` },
-    { label: '本页首屏对照', value: '前 7 名席位' },
-    { label: '第 1 名主推', value: '闪电鼠' },
-    { label: '排序数据源', value: 'rankings.json' },
+    { label: 'IEPL / 内网阵营', value: `${ieplBrands.length} 家` },
+    { label: 'IPLC 及其他线路', value: `${otherBrands.length} 家` },
+    { label: '数据来源', value: '统一真实档案库' },
   ]}
 >
-  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">头部 #1–#7 固定梯队横向对比</h2>
-  <CompareMatrix services={topCompare} />
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">IEPL / 内网专线品牌横向对比（{ieplBrands.length} 家）</h2>
+  <CompareMatrix services={ieplBrands} />
 
-  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin: var(--space-10) 0 var(--space-4);">#8–#23 扩展图鉴横向对照</h2>
-  <CompareMatrix services={services.slice(7)} />
+  <h2 style="font-size: var(--text-2xl); color: var(--color-deep-sea); margin: var(--space-10) 0 var(--space-4);">IPLC 专线及其他品牌横向对照（{otherBrands.length} 家）</h2>
+  <CompareMatrix services={otherBrands} />
 
   <div style="margin-top: var(--space-8);">
     <RiskCallout

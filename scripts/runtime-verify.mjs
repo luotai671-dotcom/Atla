@@ -313,9 +313,9 @@ async function run() {
       window.__atlasMega?.closeMega();
       const megaClosed = Boolean(document.getElementById('atlas-mega-layer')?.hidden);
 
-      // C. RankingTable filter tab & search
-      const tier36Tab = document.querySelector('[data-ranking-root="home-ranking"] [data-filter="tier36"]');
-      tier36Tab?.click();
+      // C. RankingTable filter tab & search (objective attribute filters)
+      const ieplTab = document.querySelector('[data-ranking-root="home-ranking"] [data-filter="iepl"]');
+      ieplTab?.click();
       const visibleRows = Array.from(document.querySelectorAll('[data-ranking-root="home-ranking"] tbody tr'))
         .filter(r => !r.hidden).length;
       document.querySelector('[data-ranking-root="home-ranking"] [data-filter="all"]')?.click();
@@ -498,6 +498,19 @@ async function run() {
       throw new Error(`Tutorial right-rail / TOC / RSS / Footer legal check failed: ${JSON.stringify(tutorialCheck)}`);
     }
     console.log(`TUTORIAL RAIL & TOC PASSED: ${JSON.stringify(tutorialCheck)}`);
+
+    // 6. Verify de-fixed-ranking visible text on core pages
+    const forbiddenPattern = /固定第|固定排|固定席|固定池|4家定序|四强定序|十六家定序|年度主推|头部固定|永久主推|固定推荐|submittedRank|stage02-v1|jichang-atlas-stage02-seed|随机种子锁定|榜眼|固定榜|锁定排位|LOCKED RANK/;
+    for (const checkRoute of ['/', '/rankings/', '/brands/', '/brands/shandianshu/', '/reviews/shandianshu-review/']) {
+      await cdp.send('Page.navigate', { url: `${BASE_URL}${checkRoute}` });
+      await sleep(500);
+      const bodyText = await cdp.eval(`document.body.innerText`);
+      const hit = bodyText.match(forbiddenPattern);
+      if (hit) {
+        throw new Error(`Found forbidden fixed-ranking text "${hit[0]}" on visible ${checkRoute}`);
+      }
+    }
+    console.log('DE-FIXED-RANKING VISIBLE CHECK PASSED across core routes.');
     console.log('ALL RUNTIME VERIFICATION CHECKS PASSED.');
   } finally {
     try { cdp?.close(); } catch {}

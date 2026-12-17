@@ -90,7 +90,7 @@ WantedBy=multi-user.target
 
 ## 与常见机场协议的调优技巧
 
-针对机场 Atlas 数据库收录的 23 家均支持 **`VLESS`** 协议的品牌（例如榜首 [闪电鼠](/brands/shandianshu/) 或 [鲲鹏加速](/brands/kunpengjiasu/)），在纯 Mihomo 核心上可以重点开启两项优化：
+针对机场 Atlas 数据库收录的 23 家均支持 **`VLESS`** 协议的品牌（例如 [闪电鼠](/brands/shandianshu/)、[鲲鹏加速](/brands/kunpengjiasu/) 等），在纯 Mihomo 核心上可以重点开启两项优化：
 1. **统一开启 `unified-delay: true`**：去除底层握手干扰，让 Web 面板展示出的测试毫秒数更贴近真实页面响应速度。
 2. **使用 `.mrs` 二进制规则集**：替代庞大的文本域名列表，大幅压低低配 NAS 或 256MB 内存轻量路由器上的内存峰值占用。
 

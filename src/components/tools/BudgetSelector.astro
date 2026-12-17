@@ -48,7 +48,6 @@ const services = getOrderedServices();
         data-has-coupon={s.coupon ? '1' : '0'}
       >
         <div class="budget-item__left">
-          <span class="budget-rank">#{s.rank}</span>
           <div>
             <a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a>
             <small>{s.lineType || '未标注线路'} · {s.protocol || 'VLESS'}</small>

@@ -78,3 +78,14 @@
 - **全量构建与验收通过**：干净构建 `521` HTML（Pagefind `520` 页 / `48,878` 词）、`astro check` `0` 错误、7 项静态校验（`120` 篇相似度 `7.81%`、`725` 直达推广锚点、`520` 条 Sitemap URL）、`0` 可见 AFF 泄露、`0` 失效锚点、`120` 项 `rss.xml`，以及 Edge CDP 运行时验证（`49` 端点 `200 OK`、双端 `22` 路由、教程右栏与 TOC 点击滚动实测）全部通过；输出 `AGENT_FINAL_AUDIT_REPORT.md` 并执行本地 Git 提交（跳过远程推送）。
 
 **STAGE_03_FINAL_AUDIT_COMPLETE**
+
+---
+
+## 2026-12-18 — 全站机场品牌展示去固定排名化改造
+
+- **数据层与导航文案去排位化**：清理 `src/data/services.json` 的 23 条展示简介与固定标签（原样保留 `id`、`name`、`rank`、`submittedRank`、`isFeatured`、`homepage`、邀请码、优惠码、起步价与线路/协议）、`src/data/brands.ts`、`src/data/faq.ts`、`src/data/navigation.ts`。
+- **组件与页面视觉结构重构**：删除 `BrandCard`、`RankingTable`（移除 `.ranking-meta-strip` 与“固定排名/席位层级”两列，改为 7 列结构 + 按 IEPL/IPLC/预算/优惠码客观筛选）、`RightSidebar`（移除 `#X` 序号与“Top 5 固定席位”，改为“热门品牌速览 + 线路标签”）、`BrandSpecsTable`、`CompareMatrix`、`CouponDirectory`、4 个工具组件及 `/brands/[slug]/`、`/rankings/`、`/brands/`、`/compare/`、首页 `/` 等页面的固定排名/主推席位标签与序号；将 `/rankings/` 的 4 张固定排名统计卡重做为 `IEPL/内网专线`、`IPLC专线`、`月付起步区间`、`含优惠码品牌` 4 张客观分布统计卡。
+- **MDX 与索引同步清理**：重写 `guides/airport-ranking-guide.mdx` 并清理 15 篇指南、23 篇品牌评测、2 篇教程与 2 篇技术文中的固定排位与 `#1–#23` 席位表述（0 删除文章、0 修改既有 URL）；同步更新 `llms.txt`、`llms-full.txt`、`search-index.json` 与 `/disclaimer/`。
+- **全量验证与本地提交**：干净构建 `520` 个 HTML 页面（Pagefind `519` 页 / `48,365` 词）、`astro check` `0` 错误、520 页可见固定排名词/序号扫描 `0` 命中、7 项静态校验（`120` 篇相似度 `7.96%`、`724` 推广锚点、`519` 条 Sitemap URL）与 Edge CDP 运行时验证（`49` 端点 `200 OK`、双端 `22` 路由零溢出零异常、11 行 IEPL 客观筛选与核心路由可见文本断言）全部通过，完成本地 Git 提交（未推送远端）。
+
+**DE_FIXED_RANKING_COMPLETE**

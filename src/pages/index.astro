@@ -15,7 +15,7 @@ import CompareMatrix from '@components/content/CompareMatrix.astro';
 import FAQ from '@components/content/FAQ.astro';
 
 import { SITE_CONFIG } from '@data/site';
-import { getOrderedServices, getFeaturedService, RANKING_MANIFEST } from '@data/brands';
+import { getOrderedServices, getFeaturedService } from '@data/brands';
 import { SPEEDLAB_METRICS, SPEEDLAB_PROBES } from '@data/speedlab';
 import { FAQ_ITEMS } from '@data/faq';
 import { AI_TOOLS } from '@data/aiTools';
@@ -39,7 +39,7 @@ const knowledgeEntries = [
 
 <BaseLayout
   title={SITE_CONFIG.name}
-  description="机场 Atlas（AIRPORT ATLAS）— 全球地图图鉴、23 家机场信息研究、固定排行榜与独立评测媒体，覆盖闪电鼠主推档案、测速实验室、六端软件手册与 AI 工具导航。"
+  description="机场 Atlas（AIRPORT ATLAS）— 全球地图图鉴、23 家机场信息研究、综合对比榜单与独立评测媒体，覆盖闪电鼠品牌档案、测速实验室、六端软件手册与 AI 工具导航。"
 >
   <!-- 1. 品牌 Hero -->
   <section class="hero-band">
@@ -48,33 +48,33 @@ const knowledgeEntries = [
         <div class="hero-copy">
           <div class="hero-pills">
             <Badge theme="rankings" variant="yellow" size="md">AIRPORT ATLAS · 全球线路图鉴</Badge>
-            <span class="hero-pill-live">● 23 家品牌固定排序已锁定（{RANKING_MANIFEST.shuffleVersion}）</span>
+            <span class="hero-pill-live">● 23 家品牌真实参数档案库</span>
           </div>
           <h1 class="hero-title">
             以全球图鉴视角，研究每一条跨境网络专线
           </h1>
           <p class="hero-desc">
-            {SITE_CONFIG.tagline}。全站由单一结构化品牌库与固定排位引擎驱动，完整呈现 23 家品牌官网直达入口、真实邀请码、六端教程与避坑规则。
+            {SITE_CONFIG.tagline}。全站由单一结构化品牌库驱动，完整呈现 23 家品牌真实起步价、线路架构、优惠码、官网直达入口、六端教程与避坑规则。
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--yellow" href="/rankings/">浏览 23 家固定榜单 →</a>
-            <a class="btn btn--ghost-light" href="/brands/shandianshu/">主推榜首：闪电鼠档案</a>
+            <a class="btn btn--yellow" href="/rankings/">浏览 23 家综合榜单 →</a>
+            <a class="btn btn--ghost-light" href="/brands/shandianshu/">精选档案：闪电鼠</a>
             <button type="button" class="btn btn--ghost-light" data-open-search>全站搜索 (Ctrl+K)</button>
           </div>
 
           <div class="hero-kpis">
             <div class="hero-kpi">
               <strong>23 家</strong>
-              <span>固定排序品牌数据库</span>
+              <span>结构化品牌数据库</span>
             </div>
             <div class="hero-kpi">
-              <strong>#1 闪电鼠</strong>
-              <span>年度主推固定榜首</span>
+              <strong>120 篇</strong>
+              <span>原创评测与技术文档</span>
             </div>
             <div class="hero-kpi">
               <strong>官网直达</strong>
-              <span>全站保留真实邀请码</span>
+              <span>全站保留真实邀请参数</span>
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@ const knowledgeEntries = [
           <div class="hero-map-card">
             <div class="hero-map-card__top">
               <span>ATLAS GLOBAL ROUTE MAP</span>
-              <span class="hero-map-card__tag">23 BRANDS · LOCKED RANK</span>
+              <span class="hero-map-card__tag">23 BRANDS · VERIFIED DATA</span>
             </div>
             <svg
               role="img"
@@ -158,8 +158,8 @@ const knowledgeEntries = [
       <div class="atlas-band atlas-band--tinted" data-theme="rankings">
         <SectionHeader
           eyebrow="榜单排行 · 琥珀金"
-          title="23 家机场固定综合排行榜"
-          description="严格锁定 #1 闪电鼠、#2 大佬云、#3–#6 四强定序、#7 极连云、#8–#23 十六家定序；支持按席位筛选与实时检索。"
+          title="23 家机场综合对比榜单"
+          description="按 IEPL / IPLC 专线类型、月付起步预算与公开优惠码实时筛选全部 23 家收录品牌。"
           theme="rankings"
           ctaLabel="进入完整排行榜页"
           ctaHref="/rankings/"
@@ -169,18 +169,18 @@ const knowledgeEntries = [
     </div>
   </section>
 
-  <!-- 4. 闪电鼠主推品牌展示区域 -->
+  <!-- 4. 闪电鼠专题展示区域 -->
   <section class="atlas-section" id="spotlight-shandianshu">
     <div class="atlas-container">
       <div class="spotlight-box">
         <div class="spotlight-box__left">
           <div class="spotlight-box__badges">
-            <Badge theme="brands" variant="yellow" size="md">ATLAS 固定榜首 · 年度主推品牌</Badge>
-            <Badge theme="rankings" variant="solid" size="md">排名 #{shandianshu.rank}</Badge>
+            <Badge theme="brands" variant="yellow" size="md">编辑精选 · 专题档案</Badge>
+            <Badge theme="rankings" variant="solid" size="md">{shandianshu.lineType ?? 'IEPL+内网专线'}</Badge>
           </div>
           <h2 class="spotlight-box__title">{shandianshu.name}（ID：{shandianshu.id}）</h2>
           <p class="spotlight-box__desc">
-            {shandianshu.description ?? '在机场 Atlas 第二阶段排名规则中固定位列第 1 名并赋予主推视觉标识。已同步建设独立品牌详情页、优惠码组件、评测研究框架与官网直达推广链接。'}
+            {shandianshu.description ?? '闪电鼠为机场 Atlas 编辑精选收录品牌，参考起步价 8 元/月，采用 IEPL+内网专线架构并支持 VLESS 协议，站内提供独立参数档案、优惠码复制与官网直达入口。'}
           </p>
 
           <div class="spotlight-box__meta">
@@ -197,12 +197,12 @@ const knowledgeEntries = [
 
         <div class="spotlight-box__right">
           <div class="spotlight-stat">
-            <span>固定排位 / 提交序号</span>
-            <strong>#{shandianshu.rank} / submitted #{shandianshu.submittedRank}</strong>
+            <span>参考起步价 / 周期</span>
+            <strong>¥{shandianshu.priceStart ?? '-'} / {shandianshu.billingUnit ?? '月'}</strong>
           </div>
           <div class="spotlight-stat">
-            <span>主推标识（isFeatured）</span>
-            <strong>{shandianshu.isFeatured ? 'true（主推标杆）' : 'false'}</strong>
+            <span>档案核验状态</span>
+            <strong>{shandianshu.status === 'pending_source_data' ? '待补充资料' : '已核验原始参数'}</strong>
           </div>
           <div class="spotlight-stat">
             <span>线路架构类型</span>
@@ -284,7 +284,7 @@ const knowledgeEntries = [
             <article class="guide-mini atlas-card">
               <Badge theme="budget" variant="solid">预算筛选逻辑</Badge>
               <h3>真实价格由 services.json 统一驱动</h3>
-              <p>导入 23 家品牌原始月付起步价后，符合平价区间的品牌将按固定排序自动聚合到此专题中。</p>
+              <p>基于 23 家品牌真实月付起步价，符合平价区间的品牌已在平价专题与筛选器中集中聚合对比。</p>
               <a class="guide-mini__link" href="/brands/">先查看全部 23 家品牌档案 →</a>
             </article>
           </div>
@@ -300,7 +300,7 @@ const knowledgeEntries = [
         <SectionHeader
           eyebrow="深度评测 · 紫色系"
           title="机场评测研究档案"
-          description="坚持不虚构任何未实测评分，优先为固定榜首闪电鼠与榜眼大佬云建立独立研究框架。"
+          description="坚持不虚构任何未实测评分，为收录的 23 家机场品牌建立独立档案、价格拆解与注意事项清单。"
           theme="reviews"
           ctaLabel="查看全部评测档案"
           ctaHref="/reviews/"
@@ -327,8 +327,8 @@ const knowledgeEntries = [
     <div class="atlas-container">
       <SectionHeader
         eyebrow="品牌数据库 · 23 家全库"
-        title="机场 Atlas 品牌图鉴库（前 6 名预览）"
-        description="统一读取自 src/data/services.json 与 rankings.json，支持查看全部 23 家独立详情页。"
+        title="机场 Atlas 品牌图鉴库（精选预览）"
+        description="统一读取自 src/data/services.json，支持查看全部 23 家独立详情页并按专线与预算筛选。"
         theme="brands"
         ctaLabel="查看全部 23 家品牌"
         ctaHref="/brands/"
@@ -474,7 +474,7 @@ const knowledgeEntries = [
           <h3>近期热搜词 & 最新文章流</h3>
           <div class="home-pill-row">
             <a class="home-chip" href="/hot-search/">IEPL 专线对比</a>
-            <a class="home-chip" href="/hot-search/">闪电鼠 #1</a>
+            <a class="home-chip" href="/hot-search/">闪电鼠档案</a>
             <a class="home-chip" href="/hot-search/">VLESS Reality</a>
             <a class="home-chip" href="/hot-search/">订阅失败排查</a>
             <a class="home-chip" href="/tools/">价格计算器</a>
@@ -494,8 +494,8 @@ const knowledgeEntries = [
     <div class="atlas-container">
       <SectionHeader
         eyebrow="品牌比较 · 多维矩阵"
-        title="头部品牌核心字段横向对比"
-        description="从 services.json 直接读取前 4 名固定排位品牌的价格、线路、协议、优惠码与披露状态。"
+        title="热门品牌核心字段横向对比"
+        description="从 services.json 直接读取热门收录品牌的价格、线路、协议、优惠码与披露状态。"
         theme="compare"
         ctaLabel="对比全部 23 家品牌"
         ctaHref="/compare/"
@@ -509,8 +509,8 @@ const knowledgeEntries = [
     <div class="atlas-container">
       <SectionHeader
         eyebrow="FAQ · 常见问题"
-        title="选型、排序规则与客户端高频疑问解答"
-        description="汇总机场固定排名机制、线路区别、安全边界与客户端选型的核心解答。"
+        title="选型、筛选方法与客户端高频疑问解答"
+        description="汇总机场筛选方法、专线架构区别、安全边界与客户端选型的核心解答。"
         theme="faq"
         ctaLabel="查看全部 FAQ"
         ctaHref="/faq/"

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE_CONFIG } from '@data/site';
-import { getOrderedServices, RANKING_MANIFEST } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 import { FAQ_ITEMS } from '@data/faq';
 
 export const GET: APIRoute = async () => {
@@ -20,16 +20,16 @@ export const GET: APIRoute = async () => {
     '',
     `Canonical Origin: ${SITE_CONFIG.url}`,
     `Tagline: ${SITE_CONFIG.tagline}`,
-    `Ranking Version: ${RANKING_MANIFEST.shuffleVersion} | Seed: ${RANKING_MANIFEST.seed} | Locked: ${RANKING_MANIFEST.locked}`,
+    `Catalog Coverage: 23 Airport Brands & 120 Original Technical/Review Articles`,
     '',
-    '## 1. Locked 23-Brand Directory (from src/data/services.json & src/data/rankings.json)',
+    '## 1. 23-Brand Directory (from src/data/services.json)',
     '',
     ...services.map((s) => {
       const price = s.priceStart !== null ? `¥${s.priceStart}/${s.billingUnit ?? '周期'}` : 'null (pending_source_data)';
       return [
-        `### #${s.rank} ${s.name} (${s.id})`,
+        `### ${s.name} (${s.id})`,
         `- URL: ${SITE_CONFIG.url}/brands/${s.id}/`,
-        `- Submitted Rank: #${s.submittedRank} | Featured: ${s.isFeatured}`,
+        `- Featured Pick: ${s.isFeatured}`,
         `- Price Start: ${price}`,
         `- Line Type: ${s.lineType ?? 'null'} | Protocol: ${s.protocol ?? 'null'}`,
         `- Coupon: ${s.coupon ?? 'null'} | Homepage URL: ${s.homepage ?? 'null'}`,

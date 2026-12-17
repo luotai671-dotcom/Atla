@@ -10,7 +10,7 @@ import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
 import {
   getOrderedServices,
   getBrandThemeByRank,
-  getRankingTierLabel,
+  getBrandLineBadge,
   getReviewSlugForBrand,
   type ServiceBrand,
 } from '@data/brands';
@@ -37,13 +37,13 @@ interface Props {
 const { service, prevBrand, nextBrand } = Astro.props;
 const theme = getBrandThemeByRank(service.rank);
 const meta = getSectionTheme(theme);
-const tierLabel = getRankingTierLabel(service.rank);
+const lineBadge = getBrandLineBadge(service);
 const reviewSlug = getReviewSlugForBrand(service.id);
 ---
 
 <BaseLayout
-  title={`${service.name}（排名 #${service.rank}）品牌档案、价格与推广信息`}
-  description={`机场 Atlas 独立品牌档案：${service.name}（ID: ${service.id}），固定排名 #${service.rank}（${tierLabel}），展示参数表、优惠码与商业披露信息。`}
+  title={`${service.name} 品牌档案、价格与线路信息`}
+  description={`机场 Atlas 独立品牌档案：${service.name}（ID: ${service.id}），展示真实起步价、${service.lineType ?? '专线'}架构、优惠码与商业披露信息。`}
 >
   <section class="brand-hero" style={`background: ${meta.gradient};`}>
     <div class="atlas-container">
@@ -51,7 +51,7 @@ const reviewSlug = getReviewSlugForBrand(service.id);
         items={[
           { label: '首页', href: '/' },
           { label: '品牌数据库', href: '/brands/' },
-          { label: `#${service.rank} ${service.name}` },
+          { label: service.name },
         ]}
         onDark={true}
       />
@@ -59,12 +59,13 @@ const reviewSlug = getReviewSlugForBrand(service.id);
       <div class="brand-hero__grid">
         <div>
           <div class="brand-hero__badges">
-            <Badge theme={theme} variant="yellow" size="md">{tierLabel}</Badge>
-            <span class="brand-hero__rank">固定排名 #{service.rank} · 提交序号 #{service.submittedRank}</span>
+            <Badge theme={theme} variant="yellow" size="md">{lineBadge}</Badge>
+            {service.isFeatured && <Badge theme="brands" variant="solid" size="md">编辑精选</Badge>}
+            <span class="brand-hero__rank">档案编号：{service.id} · {service.protocol ?? 'VLESS'}</span>
           </div>
           <h1 class="brand-hero__title">{service.name}</h1>
           <p class="brand-hero__summary">
-            {service.description ?? `已列入机场 Atlas 第二阶段 23 家固定排名档案库（ID：${service.id}）。为确保数据真实可核验，原始价格、线路架构、协议栈与推广 URL 将在源数据表补全后自动同步展示，不编造任何未提供参数。`}
+            {service.description ?? `已列入机场 Atlas 品牌档案库（ID：${service.id}）。为确保数据真实可核验，价格、线路架构、协议栈与推广链接均源自实名收集资料，不编造任何未提供参数。`}
           </p>
 
           <div class="brand-hero__meta-pills">
@@ -77,15 +78,15 @@ const reviewSlug = getReviewSlugForBrand(service.id);
             {reviewSlug && (
               <a class="btn btn--ghost-light" href={`/reviews/${reviewSlug}/`}>查看 {service.name} 评测档案</a>
             )}
-            <a class="btn btn--ghost-light" href="/rankings/">返回 23 家固定排行榜</a>
+            <a class="btn btn--ghost-light" href="/rankings/">返回 23 家综合榜单</a>
           </div>
         </div>
 
         <div class="brand-rank-card">
-          <span class="brand-rank-card__label">ATLAS 锁定排位</span>
-          <strong class="brand-rank-card__num">#{service.rank}</strong>
+          <span class="brand-rank-card__label">参考月付起步价</span>
+          <strong class="brand-rank-card__num">¥{service.priceStart ?? '-'}</strong>
           <span class="brand-rank-card__sub">
-            {service.isFeatured ? '年度主推品牌（Featured）' : '固定排序序列成员'}
+            {service.lineType ?? '线路待核实'} · {service.coupon ? `优惠码 ${service.coupon}` : '暂无公开优惠码'}
           </span>
         </div>
       </div>
@@ -122,10 +123,10 @@ const reviewSlug = getReviewSlugForBrand(service.id);
       />
     </div>
 
-    <nav class="brand-pager" aria-label="相邻排名品牌切换">
+    <nav class="brand-pager" aria-label="相邻品牌切换">
       {prevBrand ? (
         <a class="atlas-card atlas-card--interactive brand-pager__link" href={`/brands/${prevBrand.id}/`}>
-          <span>← 上一名（#{prevBrand.rank}）</span>
+          <span>← 上一个品牌</span>
           <strong>{prevBrand.name}</strong>
         </a>
       ) : (
@@ -134,7 +135,7 @@ const reviewSlug = getReviewSlugForBrand(service.id);
 
       {nextBrand && (
         <a class="atlas-card atlas-card--interactive brand-pager__link brand-pager__link--next" href={`/brands/${nextBrand.id}/`}>
-          <span>下一名（#{nextBrand.rank}） →</span>
+          <span>下一个品牌 →</span>
           <strong>{nextBrand.name}</strong>
         </a>
       )}

@@ -1,10 +1,8 @@
 ---
 import {
   type ServiceBrand,
-  RANKING_MANIFEST,
   getBrandThemeByRank,
-  getFilterGroupByRank,
-  getRankingTierLabel,
+  getBrandLineBadge,
   getReviewSlugForBrand,
 } from '@data/brands';
 import Badge from '@components/ui/Badge.astro';
@@ -34,28 +32,28 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
   {(showFilters || showSearch) && (
     <div class="ranking-toolbar">
       {showFilters && (
-        <div class="ranking-widget__tabs" role="tablist" aria-label="排行榜固定席位筛选">
+        <div class="ranking-widget__tabs" role="tablist" aria-label="按线路与预算筛选品牌">
           <button type="button" class="ranking-tab is-active" data-filter="all" role="tab" aria-selected="true">
             全部 ({displayList.length})
           </button>
-          <button type="button" class="ranking-tab" data-filter="top2" role="tab" aria-selected="false">
-            主推与前二 (#1–#2)
+          <button type="button" class="ranking-tab" data-filter="iepl" role="tab" aria-selected="false">
+            IEPL / 内网专线
           </button>
-          <button type="button" class="ranking-tab" data-filter="tier36" role="tab" aria-selected="false">
-            核心梯队 (#3–#6)
+          <button type="button" class="ranking-tab" data-filter="iplc" role="tab" aria-selected="false">
+            IPLC 专线
           </button>
-          <button type="button" class="ranking-tab" data-filter="fixed7" role="tab" aria-selected="false">
-            固定第 7 名 (#7)
+          <button type="button" class="ranking-tab" data-filter="budget" role="tab" aria-selected="false">
+            15 元以内
           </button>
-          <button type="button" class="ranking-tab" data-filter="tier823" role="tab" aria-selected="false">
-            扩展图鉴 (#8–#23)
+          <button type="button" class="ranking-tab" data-filter="coupon" role="tab" aria-selected="false">
+            含优惠码
           </button>
         </div>
       )}
 
       {showSearch && (
         <div class="ranking-search">
-          <label class="sr-only" for={`${idPrefix}-search`}>按名称筛选排行榜</label>
+          <label class="sr-only" for={`${idPrefix}-search`}>按名称筛选品牌列表</label>
           <input
             id={`${idPrefix}-search`}
             type="search"
@@ -67,21 +65,14 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
     </div>
   )}
 
-  <div class="ranking-meta-strip">
-    <span>固定排序版本：<code>{RANKING_MANIFEST.shuffleVersion}</code></span>
-    <span>随机种子锁定：<code>{RANKING_MANIFEST.seed}</code></span>
-    <span>严格顺序：#1 闪电鼠 · #2 大佬云 · #3–#6 四强定序 · #7 极连云 · #8–#23 十六家定序</span>
-  </div>
-
   <div class="table-scroll">
     <table class="ranking-table">
       <thead>
         <tr>
-          <th>固定排名</th>
           <th>机场品牌</th>
-          <th>席位层级</th>
+          <th>线路架构</th>
+          <th>传输协议</th>
           <th>起步价格</th>
-          <th>线路 / 协议</th>
           <th>优惠码</th>
           <th>数据状态</th>
           <th>操作入口</th>
@@ -90,38 +81,35 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
       <tbody>
         {displayList.map((service) => {
           const theme = getBrandThemeByRank(service.rank);
-          const tierLabel = getRankingTierLabel(service.rank);
-          const filterGroup = getFilterGroupByRank(service.rank);
+          const lineBadge = getBrandLineBadge(service);
           const reviewSlug = getReviewSlugForBrand(service.id);
           return (
             <tr
               data-rank={service.rank}
               data-brand-id={service.id}
               data-brand-name={service.name}
-              data-group={filterGroup}
+              data-line={(service.lineType || '').toLowerCase()}
+              data-price={String(service.priceStart ?? 999)}
+              data-coupon={service.coupon ? '1' : '0'}
               class={service.isFeatured ? 'is-featured-row' : ''}
             >
-              <td data-label="固定排名">
-                <span class={`rank-num ${service.rank === 1 ? 'rank-num--gold' : service.rank <= 7 ? 'rank-num--top' : ''}`}>
-                  #{service.rank}
-                </span>
-              </td>
               <td data-label="机场品牌">
                 <a class="rank-brand" href={`/brands/${service.id}/`}>
-                  <strong>{service.name}</strong>
-                  <span>{service.id} · 提交 #{service.submittedRank}</span>
+                  <strong>
+                    {service.name}
+                    {service.isFeatured && <span class="rank-featured-pill">精选</span>}
+                  </strong>
+                  <span>{service.id}</span>
                 </a>
               </td>
-              <td data-label="席位层级">
-                <Badge theme={theme} variant={service.isFeatured ? 'yellow' : 'tint'}>{tierLabel}</Badge>
+              <td data-label="线路架构">
+                <Badge theme={theme} variant={service.isFeatured ? 'yellow' : 'tint'}>{lineBadge}</Badge>
+              </td>
+              <td data-label="传输协议" class="rank-route">
+                {service.protocol ?? '待核实'}
               </td>
               <td data-label="起步价格">
                 <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} />
-              </td>
-              <td data-label="线路 / 协议" class="rank-route">
-                {service.lineType || service.protocol
-                  ? `${service.lineType ?? '待定'} · ${service.protocol ?? '待定'}`
-                  : '待原始数据导入'}
               </td>
               <td data-label="优惠码">
                 <CouponCopy coupon={service.coupon} brandName={service.name} />
@@ -171,10 +159,17 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
     function applyFilters() {
       const q = (searchInput?.value || '').trim().toLowerCase();
       rows.forEach((row) => {
-        const group = row.dataset.group || '';
+        const line = row.dataset.line || '';
+        const price = Number(row.dataset.price || 999);
+        const hasCoupon = row.dataset.coupon === '1';
         const name = (row.dataset.brandName || '').toLowerCase();
         const id = (row.dataset.brandId || '').toLowerCase();
-        const matchGroup = activeFilter === 'all' || group === activeFilter;
+        const matchGroup =
+          activeFilter === 'all' ||
+          (activeFilter === 'iepl' && (line.includes('iepl') || line.includes('内网'))) ||
+          (activeFilter === 'iplc' && line.includes('iplc')) ||
+          (activeFilter === 'budget' && price > 0 && price <= 15) ||
+          (activeFilter === 'coupon' && hasCoupon);
         const matchQuery = !q || name.includes(q) || id.includes(q);
         row.hidden = !(matchGroup && matchQuery);
       });
@@ -244,24 +239,6 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
     min-width: 210px;
   }
 
-  .ranking-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    font-size: 0.72rem;
-    color: var(--color-text-secondary);
-    margin-bottom: var(--space-3);
-  }
-
-  .ranking-meta-strip code {
-    font-family: var(--font-mono);
-    background: var(--color-surface);
-    padding: 1px 6px;
-    border-radius: 4px;
-    border: 1px solid var(--color-border);
-    color: var(--color-deep-sea);
-  }
-
   .ranking-table {
     width: 100%;
     border-collapse: collapse;
@@ -289,34 +266,23 @@ const displayList = typeof limit === 'number' ? services.slice(0, limit) : servi
   }
 
   .ranking-table tbody tr.is-featured-row {
-    background: #F5F9FF;
+    background: #FBF6EA;
   }
 
   .ranking-table tbody tr:hover {
-    background: #F2F7FE;
+    background: #F5EFE2;
   }
 
-  .rank-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 38px;
-    padding: 3px 8px;
-    border-radius: var(--radius-xs);
-    font-family: var(--font-mono);
-    font-weight: 800;
-    background: var(--color-surface-muted);
-    color: var(--color-text-secondary);
-  }
-
-  .rank-num--top {
-    background: var(--color-deep-sea);
-    color: #FFFFFF;
-  }
-
-  .rank-num--gold {
+  .rank-featured-pill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
     background: var(--color-yellow);
-    color: var(--color-deep-sea);
+    color: #1C1D22;
+    font-size: 0.68rem;
+    font-weight: 800;
+    vertical-align: middle;
   }
 
   .rank-brand {

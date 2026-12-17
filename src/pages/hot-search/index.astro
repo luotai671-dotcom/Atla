@@ -8,7 +8,7 @@ const services = getOrderedServices();
 const hotTopics = [
   {
     rank: 1,
-    keyword: '闪电鼠（#1 年度主推）',
+    keyword: '闪电鼠品牌档案',
     category: '品牌档案',
     heat: '高热度',
     href: '/brands/shandianshu/',
@@ -24,11 +24,11 @@ const hotTopics = [
   },
   {
     rank: 3,
-    keyword: '机场推荐与固定榜单',
+    keyword: '机场推荐与综合榜单',
     category: '榜单选型',
     heat: '必读榜单',
     href: '/rankings/',
-    desc: '查阅 23 家固定排位顺序、起步价矩阵、优惠码一键复制与官网直达入口。',
+    desc: '查阅 23 家品牌起步价矩阵、专线类型筛选、优惠码一键复制与官网直达入口。',
   },
   {
     rank: 4,
@@ -130,7 +130,7 @@ const hotTopics = [
     {hotTopics.map((item) => (
       <article class="atlas-card atlas-card--interactive hot-item">
         <div class="hot-item__top">
-          <span class={`hot-num ${item.rank <= 3 ? 'is-top' : ''}`}>#{String(item.rank).padStart(2, '0')}</span>
+          <span class={`hot-num ${item.rank <= 3 ? 'is-top' : ''}`}>{String(item.rank).padStart(2, '0')}</span>
           <span class="hot-cat">{item.category}</span>
           <span class="hot-heat">{item.heat}</span>
         </div>
@@ -146,7 +146,7 @@ const hotTopics = [
     <div class="grid-3">
       <TopicCard
         title="23 家机场品牌名录"
-        description="支持按排位梯队筛选、关键字搜索与一键复制真实优惠码。"
+        description="支持按专线架构与价格筛选、关键字搜索与一键复制真实优惠码。"
         href="/brands/"
         theme="brands"
         badgeText="品牌库"

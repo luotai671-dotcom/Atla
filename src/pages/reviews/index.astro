@@ -21,7 +21,7 @@ const reviews = (await getCollection('reviews')).sort(
   stats={[
     { label: '已建立评测档案', value: `${reviews.length} 篇` },
     { label: '评测原则', value: '不虚构评分' },
-    { label: '头部重点', value: '#1 闪电鼠 / #2 大佬云' },
+    { label: '覆盖范围', value: '23 家收录品牌' },
     { label: '核验口径', value: '待核实标注规范' },
   ]}
 >
@@ -33,7 +33,7 @@ const reviews = (await getCollection('reviews')).sort(
           description={review.data.description}
           href={`/reviews/${review.id}/`}
           theme="reviews"
-          badgeText={typeof review.data.overallScore === 'number' ? `综合 ${review.data.overallScore.toFixed(1)} 分` : `#${rankBySlug.get(review.data.brandSlug) ?? '-'} 深度评测`}
+          badgeText={typeof review.data.overallScore === 'number' ? `综合 ${review.data.overallScore.toFixed(1)} 分` : '深度评测'}
           metaText={`更新 ${review.data.updatedDate}`}
           tags={[review.data.brandName, review.data.readingTime]}
         />

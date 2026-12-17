@@ -25,7 +25,7 @@ const clientData = services.map((s) => ({
       <select data-pc-brand>
         {clientData.map((b) => (
           <option value={b.id} data-price={b.priceStart} data-coupon={b.coupon || ''}>
-            #{b.rank} {b.name}（¥{b.priceStart}/月{b.coupon ? ` · 优惠码 ${b.coupon}` : ''}）
+            {b.name}（¥{b.priceStart}/月{b.coupon ? ` · 优惠码 ${b.coupon}` : ''}）
           </option>
         ))}
         <option value="custom" data-price="15" data-coupon="">自定义月付价格</option>

@@ -15,9 +15,9 @@ export const GET: APIRoute = async () => {
 
   const docs = [
     {
-      title: '机场排行榜 — 23 家固定排名与分层席位榜单',
+      title: '机场排行榜 — 23 家品牌综合对比与筛选榜单',
       url: '/rankings/',
-      description: '基于固定随机种子锁定的 23 家机场品牌综合排行榜。',
+      description: '汇总 23 家机场品牌的专线类型、月付起步价、协议支持与优惠码实时筛选清单。',
       category: '排行榜',
       keywords: '排行 榜单 23家 闪电鼠 大佬云 极连云',
     },
@@ -141,9 +141,9 @@ export const GET: APIRoute = async () => {
       keywords: 'iPadOS教程 iPad Shadowrocket Stash Karing',
     },
     ...services.map((s) => ({
-      title: `#${s.rank} ${s.name}（${s.id}）品牌档案`,
+      title: `${s.name}（${s.id}）品牌档案`,
       url: `/brands/${s.id}/`,
-      description: s.description ?? `固定排名 #${s.rank} 机场品牌图鉴档案（${s.tags.join(' · ')}）。`,
+      description: s.description ?? `${s.name} 机场品牌图鉴档案（${s.tags.join(' · ')}）。`,
       category: '品牌档案',
       keywords: `${s.name} ${s.id} ${s.tags.join(' ')} ${s.lineType ?? ''} ${s.protocol ?? ''}`,
     })),

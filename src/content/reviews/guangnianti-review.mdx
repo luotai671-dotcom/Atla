@@ -1,10 +1,10 @@
 ---
-title: "光年梯评测 2026：固定 #13 10元档 IEPL 极简入门方案深度解析"
-description: "拆解光年梯（guangnianti）在 #13 席位下的全库唯一 ¥10/月起步定价、无优惠码直售定位、IEPL 架构与 VLESS 协议生态，标明待核实项目。"
+title: "光年梯评测 2026：10元档 IEPL 极简入门方案与直售模式深度解析"
+description: "拆解光年梯（guangnianti）全库唯一的 ¥10/月起步定价、无优惠码直售定位、IEPL 架构与 VLESS 协议生态，标明待核实项目。"
 brandSlug: "guangnianti"
 brandName: "光年梯"
 primaryKeyword: "光年梯评测"
-directAnswer: "光年梯固定位居机场 Atlas 第 13 名，是全库 23 家品牌中唯一把月付起步价定在整数 ¥10/月的选手。已核实字段为无优惠码（null）、IEPL 专线架构及 VLESS 协议支持；实测晚高峰速率、节点总量与解锁情况当前标为待核实。"
+directAnswer: "光年梯是全库 23 家品牌中唯一把月付起步价定在整数 ¥10/月的选手。已核实字段为无优惠码（null）、IEPL 专线架构及 VLESS 协议支持；实测晚高峰速率、节点总量与解锁情况当前标为待核实。"
 publishDate: "2026-12-17"
 updatedDate: "2026-12-17"
 overallScore: null
@@ -24,16 +24,16 @@ faq:
   - question: "光年梯没有优惠码，长期买会吃亏吗？"
     answer: "光年梯基准价本身已经低至 ¥10/月，比很多需要先输优惠码才能打折到十几元的套餐还要直白，只要续费保持稳定十元起售就不算吃亏。"
   - question: "光年梯和 8 元起步的闪电鼠、大佬云相比有什么区别？"
-    answer: "排位上闪电鼠（#1）和大佬云（#2）属于固定头部前二且起步低 2 元（带优惠码），光年梯处于 #13 席位且是无券直售；具体自家宽带跑起来谁更快，建议分别月付对比。"
+    answer: "门槛上闪电鼠和大佬云均起步低 2 元且附带优惠码，光年梯则采用 ¥10/月 无券直售策略且标注 IEPL；具体自家宽带跑起来谁更快，建议各自按月付实测对比。"
   - question: "光年梯能用 FlClash 或 Sing-box 导入吗？"
     answer: "可以。VLESS 协议已被目前主流的 FlClash、Clash Verge Rev、sing-box 与 Shadowrocket 原生支持。"
 ---
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
-## 十元整数标杆：#13 席位下的光年梯轮廓
+## 十元整数标杆：极简 IEPL 定位轮廓
 
-在梳理机场 Atlas 收录的 23 家真实服务商价格阶梯时，**光年梯**（品牌 ID：`guangnianti`，原始提交序 `#9`，固定排位 `#13`）呈现出一种极具辨识度的存在感——它是全库中唯一一个把入门月付精准锚定在 **¥10/月** 的品牌。往上一步，是头部几家 ¥8/月 带优惠码的入门 IEPL；往下一步，则直接跳到了 ¥15/月 起的第二大密集价格带。
+在梳理机场 Atlas 收录的 23 家真实服务商价格阶梯时，**光年梯**（品牌 ID：`guangnianti`）呈现出一种极具辨识度的存在感——它是全库中唯一一个把入门月付精准锚定在 **¥10/月** 的品牌。往下一档，是多家 ¥8/月 带优惠码的入门 IEPL；往下一步，则直接跳到了 ¥15/月 起的第二大密集价格带。
 
 更难得的是，哪怕定价仅仅停留在十元整数关口，光年梯在底层标注上依然保持了 **`IEPL`** 跨境内网专线与 **`VLESS`** 现代协议配置，且没有用复杂的满减券和首月套路干扰视线。对于喜欢干脆利落十元搞定首月试验的读者，光年梯很值得花几分钟读透它的档案细节。
 
@@ -42,8 +42,8 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 下表严格同步自 `src/data/services.json`，没有任何杜撰修饰：
 
 | 核验维度 | 光年梯登记事实 | 消费决策要点 |
-| --- | --- | --- |
-| 品牌 ID / 中文名 | `guangnianti` / 光年梯 | 固定排行榜 `#13`（`submittedRank: 9`） |
+| --- | --- |
+| 品牌 ID / 中文名 | `guangnianti` / 光年梯 | 全库唯一 ¥10 档 IEPL 品牌 |
 | 基准月付起步价 | **¥10 / 月** | 全库唯一 ¥10 整数门槛 |
 | 优惠码状态 | 无（`null`） | 无券直售，不玩首月折后次月涨价套路 |
 | 跨境线路标注 | `IEPL` | 国际以太网专线传输标识 |
@@ -64,7 +64,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 光年梯标准化的 **`VLESS`** 协议，让全平台终端都能用上免费开源且高度可控的客户端软件：
 
 | 设备类型 | 推荐客户端 | 实用调优提示 |
-| --- | --- | --- |
+| --- | --- |
 | Windows / macOS | [Clash Verge Rev](/tutorials/clash-verge-quickstart/) / [FlClash](/tutorials/flclash-guide/) | 使用默认 `Rule` 模式分流国内网盘与系统更新流量 |
 | Android 手机 | [v2rayNG](/tutorials/v2rayng-guide/) / [Hiddify](/tutorials/hiddify-guide/) | 勾选“绕过局域网及中国大陆地址”节省宝贵流量 |
 | iOS / iPad | [Shadowrocket](/tutorials/shadowrocket-guide/) / [Karing](/tutorials/karing-guide/) | 开启后台自动节点测速间隔设长至 600 秒减少耗电 |
@@ -73,7 +73,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 ## 信息透明边界与待核实清单
 
 机场 Atlas 坚持只呈现经受得住复查的真实资料，明确划定光年梯的信息状态：
-- **已验证并锁定**：排位 `#13`、月付 ¥10 起步、无优惠码、`IEPL` 传输属性、`VLESS` 协议、已绑定原始邀请参数的直达入口与商业披露声明。
+- **已验证并锁定**：月付 ¥10 起步、无优惠码、`IEPL` 传输属性、`VLESS` 协议、已绑定原始邀请参数的直达入口与商业披露声明。
 - **尚未核实保留项**：具体部署的落地国家列表、电信/联通/移动晚高峰平均吞吐与丢包方差、流媒体平台解锁实测比例、最大并发设备数限制以及工单处理时效。
 
 ## 适用人群与实操建议
@@ -91,22 +91,22 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
 - 全库唯一 **¥10/月** 起步门槛，明码直售且极低试错压力；
 - 在十元低门槛上依然标注采用 `IEPL` 专线与 `VLESS` 现代协议；
-- 原始提交序 `#9` 位列前十边缘，具备稳定的档案追踪结构。
+- 结构化的全库唯一整数十元直售档位，档案核对清晰。
 
 ### 局限与注意事项
 
 - 暂无优惠码支持，无法享受折上折优惠；
 - 具体流量 GB 上限、倍率细节与三网晚高峰实测流速尚待核实。
 
-## 8–15 元入门 IEPL 梯队横向对照
+## 8–15 元入门 IEPL 品牌横向对照
 
-| 品牌 | 固定排位 | 起步月付 | 优惠码 | 线路类型 | 对比侧重观察 |
-| --- | --- | --- | --- | --- | --- |
-| [闪电鼠](/brands/shandianshu/) | #1 | ¥8/月 | `sd88` | IEPL+内网专线 | 年度主推榜首，起步少 2 元且配优惠码 |
-| [大佬云](/brands/dalaoyun/) | #2 | ¥8/月 | `dly88` | IEPL | 固定榜眼，同样 8 元配优惠码 |
-| [榴莲云](/brands/liulianyun/) | #4 | ¥8/月 | `ll88` | IEPL | 头部前四名里的 8 元 IEPL 选择 |
-| **光年梯** | **#13** | **¥10/月** | 无 | **IEPL** | 全库唯一 ¥10 整数无券直售 IEPL 选手 |
-| [神行加速](/brands/shenxingjiasu/) | #3 | ¥15/月 | `sx0077` | IEPL | 15 元档头部代表，比光年梯高 5 元起步 |
+| 品牌 | 起步月付 | 优惠码 | 线路类型 | 对比侧重观察 |
+| --- | --- | --- | --- | --- |
+| [闪电鼠](/brands/shandianshu/) | ¥8/月 | `sd88` | IEPL+内网专线 | 同样主打低门槛，起步少 2 元且配 sd88 优惠码 |
+| [大佬云](/brands/dalaoyun/) | ¥8/月 | `dly88` | IEPL | 8 元标准 IEPL 品牌，配 dly88 优惠码 |
+| [榴莲云](/brands/liulianyun/) | ¥8/月 | `ll88` | IEPL | 同样采用 8 元 IEPL 门槛与 ll88 优惠码 |
+| **光年梯** | **¥10/月** | 无 | **IEPL** | 全库唯一 ¥10 整数无券直售 IEPL 选手 |
+| [神行加速](/brands/shenxingjiasu/) | ¥15/月 | `sx0077` | IEPL | 15 元 IEPL 品牌，比光年梯高 5 元起步 |
 
 ## 编辑结论
 

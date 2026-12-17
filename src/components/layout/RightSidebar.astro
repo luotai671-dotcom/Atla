@@ -34,7 +34,7 @@ const osShortcuts = [
   <div class="right-rail__inner">
     <section class="rail-card rail-card--featured">
       <div class="rail-card__head">
-        <span class="rail-pill">#1 主推推荐</span>
+        <span class="rail-pill">编辑精选</span>
         <strong>{featured.name}</strong>
       </div>
       <p class="rail-card__meta">
@@ -52,15 +52,15 @@ const osShortcuts = [
 
     <section class="rail-card">
       <div class="rail-card__title-row">
-        <h3>Top 5 固定席位</h3>
-        <a href="/rankings/">全榜 23 →</a>
+        <h3>热门品牌速览</h3>
+        <a href="/rankings/">全部 23 →</a>
       </div>
       <ul class="rail-rank-list">
         {topFive.map((s) => (
           <li>
             <a href={`/brands/${s.id}/`}>
-              <span class={`rail-num ${s.rank === 1 ? 'is-top' : ''}`}>#{s.rank}</span>
               <span class="rail-name">{s.name}</span>
+              <span class="rail-line">{s.lineType ?? '专线'}</span>
               <span class="rail-price">¥{s.priceStart ?? '-'}/月</span>
             </a>
           </li>
@@ -232,15 +232,13 @@ const osShortcuts = [
     background: var(--color-tint-blue);
   }
 
-  .rail-num {
-    font-family: var(--font-mono);
-    font-weight: 800;
-    color: var(--color-plum-gray);
-    min-width: 24px;
-  }
-
-  .rail-num.is-top {
-    color: #B4750C;
+  .rail-line {
+    font-size: 0.68rem;
+    color: var(--color-text-secondary);
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--color-surface-muted);
+    white-space: nowrap;
   }
 
   .rail-name {

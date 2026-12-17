@@ -1,18 +1,17 @@
 ---
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import { AFFILIATE_DISCLOSURE, SITE_CONFIG } from '@data/site';
-import { RANKING_MANIFEST } from '@data/brands';
 ---
 
 <CategoryLayout
-  title="合规声明与推广披露 — 编辑独立性、排名规则与免责条款"
-  description="机场 Atlas 关于商业推广关系披露、23 家品牌固定排名机制、待核实信息标注规范、优惠码时效性与合法合规使用边界的正式声明。"
+  title="合规声明与推广披露 — 编辑独立性、展示原则与免责条款"
+  description="机场 Atlas 关于商业推广关系披露、23 家品牌客观展示原则、待核实信息标注规范、优惠码时效性与合法合规使用边界的正式声明。"
   theme="risk"
   eyebrow="合规声明 · DISCLAIMER"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '合规声明' }]}
   stats={[
     { label: '收编品牌', value: '23 家原始资料' },
-    { label: '排序机制', value: '确定性种子锁定' },
+    { label: '筛选方式', value: '按客观参数筛选' },
     { label: '核实准则', value: '不虚构测速结论' },
     { label: '修订日期', value: '2026-12-18' },
   ]}
@@ -32,9 +31,9 @@ import { RANKING_MANIFEST } from '@data/brands';
         然而，我们明确承诺：任何商业推广入口的存在均不改变内容团队对技术原理、消费风险（包括低价超售、年付跑路、协议兼容性及实测空缺）的如实披露；本站绝不将推广合作伪装成官方权威背书或无利益关联的第三方认证机构。
       </p>
 
-      <h2>二、23 家品牌数据库与固定排名规则</h2>
+      <h2>二、23 家品牌数据库与客观展示原则</h2>
       <p>
-        全站 23 家品牌基础信息统一读取自结构化数据源 <code>src/data/services.json</code>，包含起步价格、优惠码（16 家已提供、其余标注 <code>null</code>）、线路架构、协议支持与原始推广参数。排行榜顺序依据锁定清单（版本 <code>{RANKING_MANIFEST.shuffleVersion}</code>，种子 <code>{RANKING_MANIFEST.seed}</code>）在首次生成时固化，保证主推席位（#1 闪电鼠）、#2 大佬云、#3–#6 区间、#7 极连云与 #8–#23 区间的次序在各栏目、页面与构建版本中严格一致，不会因单次刷新或临时竞价而随意改动排序。
+        全站 23 家品牌基础信息统一读取自结构化数据源 <code>src/data/services.json</code>，涵盖起步价格、优惠码（16 家已提供、其余标注 <code>null</code>）、IEPL/IPLC 线路架构、VLESS 协议支持与原始推广参数。页面提供按专线类型、月付预算与优惠码维度的实时筛选和横向对比功能，不以单一页面展示次序替代用户自己的实测判断。
       </p>
 
       <h2>三、实测数据规范与“待核实”透明原则</h2>
@@ -61,7 +60,7 @@ import { RANKING_MANIFEST } from '@data/brands';
     <div class="legal-doc__actions">
       <a class="btn btn--primary" href="/privacy/">阅读隐私政策 →</a>
       <a class="btn btn--outline" href="/brands/">查看 23 家品牌名录</a>
-      <a class="btn btn--outline" href="/rankings/">返回固定排行榜</a>
+      <a class="btn btn--outline" href="/rankings/">返回综合对比榜单</a>
     </div>
   </article>
 </CategoryLayout>

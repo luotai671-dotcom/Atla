@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '@data/site';
-import { getOrderedServices, RANKING_MANIFEST } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
@@ -12,14 +12,14 @@ export const GET: APIRoute = async () => {
     `> ${SITE_CONFIG.description}`,
     '',
     `- Domain: ${SITE_CONFIG.url}`,
-    `- Ranking Lock: ${RANKING_MANIFEST.shuffleVersion} (seed: ${RANKING_MANIFEST.seed})`,
+    `- Catalog Size: 23 Verified Airport Brands & 120 Original Articles`,
     `- Full Machine-Readable Catalog: ${SITE_CONFIG.url}/llms-full.txt`,
     `- RSS Feed: ${SITE_CONFIG.url}/rss.xml`,
     `- XML Sitemap: ${SITE_CONFIG.url}/sitemap.xml`,
     '',
     '## Core Sections',
     `- [门户首页](${SITE_CONFIG.url}/)`,
-    `- [23 家机场固定排行榜](${SITE_CONFIG.url}/rankings/)`,
+    `- [23 家机场综合对比榜单](${SITE_CONFIG.url}/rankings/)`,
     `- [品牌数据库（23 家）](${SITE_CONFIG.url}/brands/)`,
     `- [免费机场专题](${SITE_CONFIG.url}/free/)`,
     `- [便宜机场专题](${SITE_CONFIG.url}/budget/)`,
@@ -47,10 +47,10 @@ export const GET: APIRoute = async () => {
     `- [隐私政策](${SITE_CONFIG.url}/privacy/)`,
     `- [合规声明与推广披露](${SITE_CONFIG.url}/disclaimer/)`,
     '',
-    '## Top Ranked Highlights (Locked Order)',
+    '## Featured & Popular Brands',
     ...topFive.map(
       (s) =>
-        `- #${s.rank} [${s.name}](${SITE_CONFIG.url}/brands/${s.id}/) (${s.isFeatured ? 'Featured' : 'Ranked'}, status=${s.status})`
+        `- [${s.name}](${SITE_CONFIG.url}/brands/${s.id}/) (${s.lineType ?? 'N/A'}, ¥${s.priceStart ?? '-'}/${s.billingUnit ?? '月'}, status=${s.status})`
     ),
     '',
   ];

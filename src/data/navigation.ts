@@ -63,8 +63,8 @@ export const PRIMARY_NAV: NavItem[] = [
 export const MEGA_MENU_SECTIONS: Record<string, MegaSection> = {
   rankings: {
     id: 'rankings',
-    title: '全球图鉴席位与 23 家品牌名录',
-    subtitle: '基于固定随机种子锁定的 1–23 名榜单、品牌资料库与同屏对比矩阵',
+    title: '全球图鉴与 23 家品牌名录',
+    subtitle: '汇集 23 家机场品牌真实起步价、专线架构、协议支持与同屏对比矩阵',
     theme: 'rankings',
     hubHref: '/rankings/',
     hubLabel: '查看 23 家完整榜单',
@@ -72,25 +72,25 @@ export const MEGA_MENU_SECTIONS: Record<string, MegaSection> = {
       {
         heading: '榜单与多维比较',
         links: [
-          { label: '席位排行与对比', href: '/rankings/', desc: '#1 闪电鼠 · #2 大佬云 · #3–#6 定序 · #7 极连云 · #8–#23', badge: 'TOP 23' },
+          { label: '综合排行与对比', href: '/rankings/', desc: '按 IEPL/IPLC 专线、月付预算与优惠码筛选全部 23 家品牌', badge: '23 家' },
           { label: '精选与选型指南', href: '/guides/airport-recommend/', desc: '按场景、宽带环境与预算挑选适合线路' },
           { label: '品牌横向对比矩阵', href: '/compare/', desc: '价格、专线类型、协议与优惠码同屏对比' },
           { label: '风险与合规警示', href: '/risk-alerts/', desc: '识别低价过载、虚假专线与超长年付风险' },
         ],
       },
       {
-        heading: '名录与主推档案',
+        heading: '名录与热门档案',
         links: [
-          { label: '品牌名录全库（23 家）', href: '/brands/', desc: '支持席位筛选、关键词搜索与优惠码一键复制' },
-          { label: '闪电鼠（#1 主推）', href: '/brands/shandianshu/', desc: '固定榜首主推品牌独立详情页', badge: '主推' },
-          { label: '大佬云（#2 固定榜眼）', href: '/brands/dalaoyun/', desc: '固定第 2 名头部品牌档案' },
-          { label: '极连云（#7 固定席位）', href: '/brands/jilianyun/', desc: '固定第 7 名品牌档案' },
+          { label: '品牌名录全库（23 家）', href: '/brands/', desc: '支持按线路与价格筛选、关键词搜索与优惠码一键复制' },
+          { label: '闪电鼠', href: '/brands/shandianshu/', desc: 'IEPL+内网专线 · 8 元/月起品牌详情页', badge: '精选' },
+          { label: '大佬云', href: '/brands/dalaoyun/', desc: 'IEPL 专线 · 8 元/月起品牌档案' },
+          { label: '极连云', href: '/brands/jilianyun/', desc: 'IEPL 专线 · 18 元/月起品牌档案' },
         ],
       },
     ],
     spotlight: {
-      title: '闪电鼠 · AIRPORT ATLAS 年度主推',
-      desc: '在固定排序版本 stage02-v1 中稳居第 1 名，支持通过站内按钮一键直达官网并自动绑定官方邀请参数。',
+      title: '闪电鼠 · 精选品牌档案',
+      desc: '采用 IEPL+内网专线架构并支持 VLESS 协议，8 元/月起且附带公开优惠码，点击可直达官网查看套餐。',
       href: '/brands/shandianshu/',
       cta: '进入闪电鼠档案',
     },
@@ -138,8 +138,8 @@ export const MEGA_MENU_SECTIONS: Record<string, MegaSection> = {
         heading: '评测档案与榜单',
         links: [
           { label: '独立评测库（23 篇）', href: '/reviews/', desc: '覆盖全站 23 家品牌的独立拆解与优缺点清单', badge: '23 篇' },
-          { label: '闪电鼠深度评测', href: '/reviews/shandianshu-review/', desc: '固定 #1 主推品牌的套餐、协议与核验档案', badge: 'TOP 1' },
-          { label: '大佬云深度评测', href: '/reviews/dalaoyun-review/', desc: '固定 #2 榜眼品牌的构架与注意事项拆解' },
+          { label: '闪电鼠深度评测', href: '/reviews/shandianshu-review/', desc: '8 元/月 IEPL+内网专线套餐、协议与核验档案' },
+          { label: '大佬云深度评测', href: '/reviews/dalaoyun-review/', desc: '8 元/月 IEPL 专线架构、优惠码与注意事项拆解' },
         ],
       },
       {
@@ -206,7 +206,7 @@ export const SIDEBAR_GROUPS: SidebarGroup[] = [
       { label: '图鉴首页', href: '/', theme: 'rankings' },
       { label: '精选与选型', href: '/guides/airport-recommend/', theme: 'rankings' },
       { label: '品牌名录', href: '/brands/', theme: 'brands', badge: '23' },
-      { label: '席位排行与对比', href: '/rankings/', theme: 'rankings' },
+      { label: '综合排行与对比', href: '/rankings/', theme: 'rankings' },
       { label: '独立评测库', href: '/reviews/', theme: 'reviews' },
       { label: '套餐价格分析', href: '/budget/', theme: 'budget' },
       { label: '选购与入门指南', href: '/wiki/plan-selection-guide/', theme: 'wiki' },
@@ -260,9 +260,9 @@ export const FOOTER_COLUMNS = [
   {
     title: '图鉴与榜单',
     links: [
-      { label: '席位排行与对比', href: '/rankings/' },
+      { label: '综合排行与对比', href: '/rankings/' },
       { label: '品牌名录（23 家）', href: '/brands/' },
-      { label: '闪电鼠主推档案', href: '/brands/shandianshu/' },
+      { label: '闪电鼠品牌档案', href: '/brands/shandianshu/' },
       { label: '多维对比矩阵', href: '/compare/' },
     ],
   },

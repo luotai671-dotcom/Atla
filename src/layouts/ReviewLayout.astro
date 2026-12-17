@@ -86,7 +86,7 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
         <Breadcrumb items={breadcrumbs} onDark={true} />
         <div class="review-hero__meta">
           <Badge theme="reviews" variant="yellow" size="md">
-            深度评测 · #{service?.rank ?? '-'} {brandName}
+            深度评测 · {brandName}
           </Badge>
           <span>发布：{publishDate}</span>
           <span>最近更新：{updatedDate}</span>
@@ -168,10 +168,10 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
               <ul class="review-aside__list">
                 <li><a href={`/brands/${brandSlug}/`}>{brandName} 完整参数档案 →</a></li>
                 {brandSlug !== 'shandianshu' && (
-                  <li><a href="/reviews/shandianshu-review/">#1 闪电鼠深度评测（主推） →</a></li>
+                  <li><a href="/reviews/shandianshu-review/">闪电鼠深度评测档案 →</a></li>
                 )}
                 <li><a href="/compare/">23 家品牌多维横向对比 →</a></li>
-                <li><a href="/rankings/">固定榜单总览（#1–#23） →</a></li>
+                <li><a href="/rankings/">综合榜单总览（23 家） →</a></li>
                 <li><a href="/tutorials/">六大系统客户端教程 →</a></li>
               </ul>
             </div>

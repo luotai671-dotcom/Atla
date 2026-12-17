@@ -1,17 +1,17 @@
 ---
-title: "星岛梦评测 2026：固定 #9 20元档 IPLC 专线透明定价分析"
-description: "拆解星岛梦（xingdaomeng）在 #9 固定排位下的 ¥20/月直售定价、无优惠码策略、IPLC 专线架构与 VLESS 协议生态，并明确待核实边界。"
+title: "星岛梦评测 2026：20元档 IPLC 专线直售与无券透明定价分析"
+description: "拆解星岛梦（xingdaomeng）的 ¥20/月直售定价、无优惠码策略、IPLC 专线架构与 VLESS 协议生态，并明确待核实边界。"
 brandSlug: "xingdaomeng"
 brandName: "星岛梦"
 primaryKeyword: "星岛梦评测"
-directAnswer: "星岛梦在机场 Atlas 固定榜单中位列第 9 名。已确认真实字段为月付起步价 ¥20、当前无公开优惠码（null）、线路类型 IPLC 专线、传输协议 VLESS；多地区晚高峰测速表现、节点数及流媒体兼容性目前标为待核实。"
+directAnswer: "星岛梦已确认真实字段为月付起步价 ¥20、当前无公开优惠码（null）、线路类型 IPLC 专线、传输协议 VLESS；多地区晚高峰测速表现、节点数及流媒体兼容性目前标为待核实。"
 publishDate: "2026-12-17"
 updatedDate: "2026-12-17"
 overallScore: null
 verdict: "星岛梦没有套路性的折扣码宣传，直接以 ¥20/月 统一价格切入 IPLC 专线 + VLESS 轨道，适合反感复杂首单促销算计、习惯标准月付明码标价的稳健型用户考察。"
 readingTime: "9 分钟"
 pros:
-  - "位居第 8–23 名扩展图鉴靠前席位（#9），档案完整度高"
+  - "坚持无套路原价直售与 IPLC 专线 + VLESS 组合，参数简洁"
   - "明码标价 ¥20/月，省去研究首月折后价与续费暴涨的精力成本"
   - "具备 IPLC 专线与现代 VLESS 协议双支撑，全平台开源客户端兼容"
 cons:
@@ -31,9 +31,9 @@ faq:
 
 import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
-## 榜单 #9 定位与“直售明价”思路
+## 20 元 IPLC“直售明价”定位
 
-在机场 Atlas 全库 23 家服务商之中，共有 7 家品牌没有设置花哨的折扣促销代码，直接采用标准原价起售——位列固定排名第 9 名的 **星岛梦**（品牌 ID：`xingdaomeng`，原始提交序号 `#23`，由固定种子定序为 `#9`）便是这一阵营的典型代表。
+在机场 Atlas 全库 23 家服务商之中，共有 7 家品牌没有设置花哨的折扣促销代码，直接采用标准原价起售——**星岛梦**（品牌 ID：`xingdaomeng`）便是 20 元 IPLC 直售阵营的代表之一。
 
 许多成熟的网络用户在踩过几次“首月打三折、第二个月续费直接翻倍”的文字套路后，反而更加欣赏这种直接亮出 **¥20/月** 基准线、标明 **`IPLC 专线`** 与 **`VLESS`** 协议的直爽路线。本篇深度解析将站在实事求是的角度，带您拆解星岛梦的已知参数、软件配置链路以及必须自行验明的待核实指标。
 
@@ -42,8 +42,8 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 以下表格记录全部来自 `src/data/services.json` 的真实锁定资料，未添加任何推测数据：
 
 | 核验维度 | 星岛梦登记实况 | 消费判断提示 |
-| --- | --- | --- |
-| 品牌 ID / 名称 | `xingdaomeng` / 星岛梦 | 固定榜单 `#9`（提交序 `#23`） |
+| --- | --- |
+| 品牌 ID / 名称 | `xingdaomeng` / 星岛梦 | 20 元直售 IPLC 品牌 |
 | 基准起步月付 | **¥20 / 月** | 处于 IPLC 中段标准价位带 |
 | 公开优惠码 | 无（`null`） | 诚实标明无券直售，不玩首月折算游戏 |
 | 传输线路类型 | `IPLC 专线` | 点对点跨境私用专线架构 |
@@ -64,7 +64,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 依托 **`VLESS`** 协议的标准规范，星岛梦能够在市面上绝大多数开源或正版客户端上顺畅运行，不存在强绑闭源程序的隐私顾虑：
 
 | 客户端平台 | 推荐工具列表 | 部署实用要点 |
-| --- | --- | --- |
+| --- | --- |
 | Windows 桌面 | [Clash Verge Rev](/tutorials/clash-verge-quickstart/) / [v2rayN](/tutorials/v2rayn-guide/) | 命令行开发或玩跨区服务可按需切换 TUN 模式 |
 | macOS 电脑 | [Clash Verge Rev](/tutorials/clash-verge-quickstart/) / [FlClash](/tutorials/flclash-guide/) | 避免电脑系统休眠唤醒后端口占用残留 |
 | iOS / iPad | [Shadowrocket](/tutorials/shadowrocket-guide/) / [Stash](/tutorials/stash-guide/) | 设定分流策略组后减少不必要的国外 DNS 探测 |
@@ -73,7 +73,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 ## 信息透明边界与待核实清单
 
 作为机场 Atlas 编辑部的刚性承诺，我们把已知事实与尚未采集完成的动态信息严格隔离呈现：
-- **已验证并锁定**：星岛梦排名 `#9`、起步月费 ¥20、无优惠码、线路标注 `IPLC 专线`、支持 `VLESS`、真实跳转 URL 与商业披露标识。
+- **已验证并锁定**：星岛梦起步月费 ¥20、无优惠码、线路标注 `IPLC 专线`、支持 `VLESS`、真实跳转 URL 与商业披露标识。
 - **尚未核实保留项**：具体海外节点城市数量、上海/广州/北京三网探针晚高峰吞吐速率、Netflix/Disney+ 原生 IP 解锁比例、单账户允许最大并发设备数以及后台工单响应时效。
 
 ## 适用场景与选购建议
@@ -89,7 +89,7 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 
 ### 核心亮点
 
-- 排名处于扩展图鉴前排（#9），参数字段整洁；
+- 参数字段整洁清晰，无套路明码起售；
 - ¥20/月直售定价配合 `IPLC 专线` 标注，商业逻辑清晰透明；
 - 支持 `VLESS` 协议，开源客户端兼容性没有任何阻碍。
 
@@ -99,19 +99,19 @@ import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
 - 与高价位区间内竞争激烈的另外四家 ¥20 IPLC 品牌相比，在未验证具体实测流速前缺乏直观差异化优势；
 - 真实速率、并发限制与流媒体解锁信息均待核实。
 
-## 20 元 IPLC 梯队横向比对
+## 同价位 20 元 IPLC 品牌横向比对
 
-| 品牌 | 固定排位 | 起步月付 | 优惠码 | 线路类型 | 对比看点 |
-| --- | --- | --- | --- | --- | --- |
-| **星岛梦** | **#9** | **¥20/月** | 无 | **IPLC 专线** | 扩展榜首位 IPLC 无券直售选手 |
-| [鲲鹏加速](/brands/kunpengjiasu/) | #10 | ¥15/月 | 无 | IPLC 专线 | 同为无券直售 IPLC，但起步门槛低了 5 元 |
-| [暮光加速](/brands/muguangjiasu/) | #15 | ¥20/月 | `mm88` | IPLC 专线 | 同价同架构（¥20 IPLC），但额外配有优惠码 mm88 |
-| [瞬云](/brands/shunyun/) | #17 | ¥20/月 | 无 | IPLC 专线 | 同样是 ¥20/月无优惠码 IPLC，且官网使用 `#/register` 入口路径 |
-| [灵动云](/brands/lingdongyun/) | #20 | ¥20/月 | `ld888` | IPLC 专线 | 同为 20 元 IPLC，提供优惠码 ld888 |
+| 品牌 | 起步月付 | 优惠码 | 线路类型 | 对比看点 |
+| --- | --- | --- | --- | --- |
+| **星岛梦** | **¥20/月** | 无 | **IPLC 专线** | ¥20/月 IPLC 无券明码直售代表 |
+| [鲲鹏加速](/brands/kunpengjiasu/) | ¥15/月 | 无 | IPLC 专线 | 同为无券直售 IPLC，但起步门槛低了 5 元 |
+| [暮光加速](/brands/muguangjiasu/) | ¥20/月 | `mm88` | IPLC 专线 | 同价同架构（¥20 IPLC），但额外配有优惠码 mm88 |
+| [瞬云](/brands/shunyun/) | ¥20/月 | 无 | IPLC 专线 | 同样是 ¥20/月无优惠码 IPLC，且官网使用 `#/register` 入口路径 |
+| [灵动云](/brands/lingdongyun/) | ¥20/月 | `ld888` | IPLC 专线 | 同为 20 元 IPLC，提供优惠码 ld888 |
 
 ## 编辑结论
 
-**星岛梦**（`xingdaomeng`）用极其简洁的档案配置在机场 Atlas 第 9 席位站稳脚跟：**¥20/月明码起步、`IPLC 专线` 架构、`VLESS` 协议、不依赖促销优惠码**。尽管现阶段它的动态速率与流媒体解锁清单仍需待实验室后续探针核实，但对于看重专线成本逻辑、希望避开复杂折算陷阱的 20 元预算档消费者来说，把星岛梦列入首月实测备选非常合理。购买前可借助 [23 品牌交互对比工具](/tools/) 将它与同价位带有优惠码的品牌并排核对一次。
+**星岛梦**（`xingdaomeng`）用简洁明了的参数设定服务于实用主义用户：**¥20/月明码起步、`IPLC 专线` 架构、`VLESS` 协议、不依赖促销优惠码**。尽管现阶段它的动态速率与流媒体解锁清单仍需待实验室后续探针核实，但对于看重专线成本逻辑、希望避开复杂折算陷阱的 20 元预算档消费者来说，把星岛梦列入首月实测备选非常合理。购买前可借助 [23 品牌交互对比工具](/tools/) 将它与同价位带有优惠码的品牌并排核对一次。
 
 ## 相关站内入口
 

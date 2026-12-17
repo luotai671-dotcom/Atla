@@ -1,5 +1,5 @@
 ---
-import { type ServiceBrand, getBrandThemeByRank, getRankingTierLabel } from '@data/brands';
+import { type ServiceBrand, getBrandThemeByRank, getBrandLineBadge } from '@data/brands';
 import Badge from '@components/ui/Badge.astro';
 import PriceTag from '@components/brand/PriceTag.astro';
 import CouponCopy from '@components/brand/CouponCopy.astro';
@@ -19,9 +19,9 @@ const { services } = Astro.props;
         {services.map((s) => (
           <th>
             <div class="compare-head">
-              <a href={`/brands/${s.id}/`}>#{s.rank} {s.name}</a>
+              <a href={`/brands/${s.id}/`}>{s.name}</a>
               <Badge theme={getBrandThemeByRank(s.rank)} variant={s.isFeatured ? 'yellow' : 'tint'}>
-                {getRankingTierLabel(s.rank)}
+                {getBrandLineBadge(s)}
               </Badge>
             </div>
           </th>
@@ -29,12 +29,6 @@ const { services } = Astro.props;
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <th>固定排名 / 提交序号</th>
-        {services.map((s) => (
-          <td class="compare-mono">#{s.rank} / submitted #{s.submittedRank}</td>
-        ))}
-      </tr>
       <tr>
         <th>起步价格</th>
         {services.map((s) => (

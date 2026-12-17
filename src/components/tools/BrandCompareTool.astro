@@ -6,8 +6,6 @@ const serialized = JSON.stringify(
   services.map((s) => ({
     id: s.id,
     name: s.name,
-    rank: s.rank,
-    submittedRank: s.submittedRank,
     priceStart: s.priceStart,
     billingUnit: s.billingUnit,
     coupon: s.coupon,
@@ -22,17 +20,17 @@ const serialized = JSON.stringify(
   <div class="tool-card__head">
     <span class="tool-badge">工具 04</span>
     <h3>23 品牌交互式横向对比工具</h3>
-    <p>自由选择 2 至 4 个品牌，即时生成固定排位、真实起步价、线路架构、协议与优惠码对比表。</p>
+    <p>自由选择 2 至 4 个品牌，即时生成起步价、线路架构、传输协议与优惠码对比表。</p>
   </div>
 
   <div class="compare-selectors">
     {[0, 1, 2].map((slotIdx) => (
       <label class="tool-field">
-        <span>对比栏位 #{slotIdx + 1}</span>
+        <span>对比品牌 {slotIdx + 1}</span>
         <select data-ct-select={slotIdx}>
           {services.map((s, idx) => (
             <option value={s.id} selected={idx === slotIdx}>
-              #{s.rank} {s.name}（¥{s.priceStart}/{s.billingUnit}）
+              {s.name}（¥{s.priceStart}/{s.billingUnit}）
             </option>
           ))}
         </select>
@@ -51,8 +49,6 @@ const serialized = JSON.stringify(
     const services = JSON.parse(wrap.dataset.servicesJson || '[]') as Array<{
       id: string;
       name: string;
-      rank: number;
-      submittedRank: number;
       priceStart: number | null;
       billingUnit: string | null;
       coupon: string | null;
@@ -73,14 +69,10 @@ const serialized = JSON.stringify(
           <thead>
             <tr>
               <th>对比项目</th>
-              ${chosen.map((c) => `<th><a href="/brands/${c.id}/">#${c.rank} ${c.name}</a></th>`).join('')}
+              ${chosen.map((c) => `<th><a href="/brands/${c.id}/">${c.name}</a></th>`).join('')}
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th>固定排名 / 原始序</th>
-              ${chosen.map((c) => `<td>#${c.rank} / submitted #${c.submittedRank}</td>`).join('')}
-            </tr>
             <tr>
               <th>起步价格</th>
               ${chosen.map((c) => `<td><strong>¥${c.priceStart}/${c.billingUnit || '月'}</strong></td>`).join('')}

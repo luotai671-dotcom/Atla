@@ -19,13 +19,6 @@ const pendingLabel = '待原始资料导入（null）';
         <td><code>{service.id}</code> · <strong>{service.name}</strong></td>
       </tr>
       <tr>
-        <th>固定排名 / 原始序号</th>
-        <td>
-          <strong>#{service.rank}</strong>
-          <span class="specs-sub">（提交序号 submittedRank: #{service.submittedRank}）</span>
-        </td>
-      </tr>
-      <tr>
         <th>起步价格与计费周期</th>
         <td>
           <PriceTag priceStart={service.priceStart} billingUnit={service.billingUnit} size="md" />

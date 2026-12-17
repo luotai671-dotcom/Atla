@@ -67,11 +67,24 @@ export function getFeaturedService(): ServiceBrand {
 }
 
 export function getRankingTierLabel(rank: number): string {
-  if (rank === 1) return '主推 · 榜首';
-  if (rank === 2) return '固定榜眼';
-  if (rank >= 3 && rank <= 6) return '核心梯队 #3–#6';
-  if (rank === 7) return '固定第 7 名';
-  return '图鉴样本 #8–#23';
+  return rank === 1 ? '编辑精选' : '图鉴收录';
+}
+
+export function getBrandLineBadge(service: ServiceBrand): string {
+  if (service.lineType) return service.lineType;
+  if (service.protocol) return `${service.protocol} 协议`;
+  return '图鉴收录';
+}
+
+export function matchesBrandFilter(service: ServiceBrand, filter: string): boolean {
+  const line = (service.lineType || '').toLowerCase();
+  const price = service.priceStart ?? 999;
+  if (filter === 'all') return true;
+  if (filter === 'iepl') return line.includes('iepl') || line.includes('内网');
+  if (filter === 'iplc') return line.includes('iplc');
+  if (filter === 'budget') return price > 0 && price <= 15;
+  if (filter === 'coupon') return Boolean(service.coupon);
+  return true;
 }
 
 export function getBrandThemeByRank(rank: number): SectionThemeKey {

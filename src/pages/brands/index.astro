@@ -1,15 +1,18 @@
 ---
 import CategoryLayout from '@layouts/CategoryLayout.astro';
 import BrandCard from '@components/brand/BrandCard.astro';
-import { getOrderedServices, RANKING_MANIFEST } from '@data/brands';
+import { getOrderedServices } from '@data/brands';
 import { buildItemListJsonLd } from '@utils/seo';
 
 const services = getOrderedServices();
+const ieplCount = services.filter((s) => (s.lineType || '').toLowerCase().includes('iepl') || (s.lineType || '').includes('内网')).length;
+const iplcCount = services.filter((s) => (s.lineType || '').toLowerCase().includes('iplc')).length;
+const couponCount = services.filter((s) => Boolean(s.coupon)).length;
 const itemListSchema = buildItemListJsonLd({
   name: '机场 Atlas 23 家机场品牌数据库',
   pathname: '/brands/',
   items: services.map((s) => ({
-    name: `#${s.rank} ${s.name}`,
+    name: s.name,
     url: `/brands/${s.id}/`,
     position: s.rank,
   })),
@@ -17,36 +20,36 @@ const itemListSchema = buildItemListJsonLd({
 ---
 
 <CategoryLayout
-  title="机场品牌数据库 — 23 家收录品牌图鉴与固定档案"
-  description="统一从 services.json 与 rankings.json 读取的全部 23 个机场品牌档案，支持按席位筛选、关键词搜索与优惠码一键复制。"
+  title="机场品牌数据库 — 23 家收录品牌图鉴与参数档案"
+  description="统一从 services.json 读取的全部 23 个机场品牌档案，支持按线路架构与预算筛选、关键词搜索与优惠码一键复制。"
   theme="brands"
   eyebrow="品牌数据库 · 23 家全库"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌数据库' }]}
   stats={[
     { label: '收录品牌总数', value: `${services.length} 家` },
-    { label: '年度主推 #1', value: '闪电鼠' },
-    { label: '固定排序版本', value: RANKING_MANIFEST.shuffleVersion },
+    { label: 'IEPL / IPLC 专线', value: `${ieplCount} / ${iplcCount} 家` },
+    { label: '含优惠码品牌', value: `${couponCount} 家` },
     { label: '原始资料状态', value: '23 家真实数据已绑定' },
   ]}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
   <div class="brands-toolbar atlas-card" data-brands-toolbar>
-    <div class="brands-filters" role="tablist" aria-label="品牌数据库席位筛选">
+    <div class="brands-filters" role="tablist" aria-label="品牌数据库条件筛选">
       <button type="button" class="ranking-tab is-active" data-brand-filter="all" role="tab" aria-selected="true">
         全部 ({services.length})
       </button>
-      <button type="button" class="ranking-tab" data-brand-filter="top2" role="tab" aria-selected="false">
-        主推与前二 (#1–#2)
+      <button type="button" class="ranking-tab" data-brand-filter="iepl" role="tab" aria-selected="false">
+        IEPL / 内网专线
       </button>
-      <button type="button" class="ranking-tab" data-brand-filter="tier36" role="tab" aria-selected="false">
-        核心梯队 (#3–#6)
+      <button type="button" class="ranking-tab" data-brand-filter="iplc" role="tab" aria-selected="false">
+        IPLC 专线
       </button>
-      <button type="button" class="ranking-tab" data-brand-filter="fixed7" role="tab" aria-selected="false">
-        固定第 7 名 (#7)
+      <button type="button" class="ranking-tab" data-brand-filter="budget" role="tab" aria-selected="false">
+        15 元以内
       </button>
-      <button type="button" class="ranking-tab" data-brand-filter="tier823" role="tab" aria-selected="false">
-        扩展图鉴 (#8–#23)
+      <button type="button" class="ranking-tab" data-brand-filter="coupon" role="tab" aria-selected="false">
+        含优惠码
       </button>
     </div>
 
@@ -84,10 +87,17 @@ const itemListSchema = buildItemListJsonLd({
     let visibleCount = 0;
 
     cards.forEach((card) => {
-      const group = card.dataset.brandGroup || '';
+      const line = card.dataset.brandLine || '';
+      const price = Number(card.dataset.brandPrice || 999);
+      const hasCoupon = card.dataset.brandCoupon === '1';
       const name = (card.dataset.brandName || '').toLowerCase();
       const id = (card.dataset.brandId || '').toLowerCase();
-      const okGroup = activeGroup === 'all' || group === activeGroup;
+      const okGroup =
+        activeGroup === 'all' ||
+        (activeGroup === 'iepl' && (line.includes('iepl') || line.includes('内网'))) ||
+        (activeGroup === 'iplc' && line.includes('iplc')) ||
+        (activeGroup === 'budget' && price > 0 && price <= 15) ||
+        (activeGroup === 'coupon' && hasCoupon);
       const okQuery = !q || name.includes(q) || id.includes(q);
       const show = okGroup && okQuery;
       card.hidden = !show;
