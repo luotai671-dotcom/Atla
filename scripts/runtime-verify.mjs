@@ -36,6 +36,11 @@ const PROBE_URLS = [
   '/guides/airport-recommend/',
   '/tools/',
   '/tags/',
+  '/hot-search/',
+  '/latest/',
+  '/ai-tools/',
+  '/os/windows/',
+  '/os/ios/',
   '/compare/',
   '/risk-alerts/',
   '/faq/',
@@ -62,6 +67,10 @@ const BROWSER_ROUTES = [
   '/guides/',
   '/tools/',
   '/tags/',
+  '/hot-search/',
+  '/latest/',
+  '/ai-tools/',
+  '/os/windows/',
 ];
 
 function sleep(ms) {
@@ -320,12 +329,16 @@ async function run() {
       const shandianHref = shandianLink?.getAttribute('href') || '';
       const shandianTarget = shandianLink?.getAttribute('target') || '';
       const shandianRel = shandianLink?.getAttribute('rel') || '';
+      const rightRailWidth = Math.round(document.querySelector('.atlas-right-rail')?.getBoundingClientRect().width || 0);
 
-      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, searchHits, faqBefore, faqOpened, goLinkCount, shandianHref, shandianTarget, shandianRel };
+      return { collapsed, expanded, megaVisible, megaClosed, visibleRows, searchHits, faqBefore, faqOpened, goLinkCount, shandianHref, shandianTarget, shandianRel, rightRailWidth };
     })()`);
 
     if (desktopInteractive.goLinkCount !== 0) {
       throw new Error(`Found residual /go/ links on homepage: ${desktopInteractive.goLinkCount}`);
+    }
+    if (desktopInteractive.rightRailWidth < 200) {
+      throw new Error(`Expected visible 3-column right rail >= 200px at 1440px, got ${desktopInteractive.rightRailWidth}`);
     }
     if (desktopInteractive.shandianHref !== 'https://chenpin.shandianshuaff.com/#/?code=m28TvPVX') {
       throw new Error(`shandianshu direct affiliate URL mismatch: ${desktopInteractive.shandianHref}`);

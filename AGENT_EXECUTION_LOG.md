@@ -46,3 +46,12 @@
 - **全站 CTA 切换**：统一改造品牌卡片、排行榜、对比矩阵、决策工具（预算直选/多条件筛选/交互式横向对比）、评测页头、品牌档案页、首页闪电鼠主推区、页脚以及全部 `23` 篇品牌深度评测 MDX，点击“立即访问官网”直接新标签打开 `services.json` 原始 `homepage`（`target="_blank" rel="nofollow sponsored noopener noreferrer"`），完整保留闪电鼠 `m28TvPVX` 及全部 23 家邀请码与 Hash，并就近保留合规推广披露。
 - **全量构建与验收**：清理重建产出 `425` 个静态 HTML 页面（`dist/go` 不存在）；`npm run check`（`90` 文件 `0` 错误）、`validate-brands.ts --strict-source`、`validate:ranking`、`validate:content`（`101` 篇最大相似度 `8.15%`）、`validate:links`（`308` 个直达推广锚点、23/23 覆盖、`0` `/go/` 链接）、`validate:sitemap`（`424` URL）、`validate:seo`、`verify`（`73` 路由）及 `verify:runtime`（Edge 无头双端实测）全部退出码 `0`。
 - **交付归档**：生成 `AGENT_DIRECT_LINK_REPORT.md` 并更新 `.ag-task.json`。
+
+---
+
+## 2026-12-18 — 品牌全面重塑为 `AIRPORT ATLAS`（石墨黑/琥珀金三栏架构、5 份 Favicon 与 9 个新专题页）
+
+- **视觉与品牌重塑**：英文标识切换为 `AIRPORT ATLAS`，重绘 `public/logo.svg`、`public/favicon.svg` 及 Edge CDP 栅格化生成的 `favicon-16x16.png`、`favicon-32x32.png`、`apple-touch-icon.png`、`favicon.ico` 共 5 份完整 Favicon；全站色彩体系切换为石墨黑（`#1C1D22`）、琥珀金（`#C98A1C` / `#E5B043`）、暖沙色（`#F5F1EA`）与深紫灰（`#35303F`），`src/` 残留旧蓝与旧英文标识清零。
+- **三栏布局与全新导航**：新增 `RightSidebar.astro`（`>=1360px` 启用三栏布局），左侧栏更新为 4 组 24 项全新命名（图鉴主览、线路与协议、情报与工具、六端使用手册），顶栏精简为 9 项单行导航；保留 `23` 家固定排位、`101` 篇 MDX、官网直达外链（无 `/go/`）及 `file://` 本地浏览兼容。
+- **新增 9 个真实页面**：上线 `/hot-search/`（12 项近期热搜）、`/latest/`（101 篇更新时间流与分类过滤分页）、`/ai-tools/`（18 款常用 AI 工具导航与地区建议）及 `/os/{windows,macos,linux,ios,android,ipados}/` 六大系统使用手册。
+- **全量构建与双栖验收**：清理重建产出 `434` 个 HTML 页面（Pagefind 索引 `433` 页 / `42,584` 词）；`npm run check`（`97` 文件 `0` 错误）、7 项静态校验脚本、`npm run verify:runtime`（43 端点 `200 OK`、双端 16 路由 `0` 溢出、`rightRailWidth: 280`）以及根目录 `file://.../index.html` 无头浏览器截图实测全部通过；生成 `AGENT_REBRAND_REPORT.md` 并完成本地 Git 提交。

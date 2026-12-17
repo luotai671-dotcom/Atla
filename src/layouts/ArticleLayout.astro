@@ -68,7 +68,7 @@ const mappedFaq: FaqItem[] = faqItems.map((f) => ({
 }));
 ---
 
-<BaseLayout title={title} description={description} ogType="article">
+<BaseLayout title={title} description={description} ogType="article" hideRightRail={true}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <ReadingProgress />

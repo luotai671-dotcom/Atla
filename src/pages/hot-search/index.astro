@@ -1,0 +1,277 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+import { getOrderedServices } from '@data/brands';
+
+const services = getOrderedServices();
+
+const hotTopics = [
+  {
+    rank: 1,
+    keyword: '闪电鼠（#1 年度主推）',
+    category: '品牌档案',
+    heat: '高热度',
+    href: '/brands/shandianshu/',
+    desc: 'IEPL+内网专线、VLESS 协议、8 元/月起步，优惠码 sd88，支持直达官网保留邀请码 m28TvPVX。',
+  },
+  {
+    rank: 2,
+    keyword: 'IEPL 与 IPLC 专线区别',
+    category: '网络技术',
+    heat: '核心原理',
+    href: '/tech/iepl-vs-iplc-routes/',
+    desc: '系统拆解二层以太网专线与物理点对点电路的晚高峰丢包、带宽弹性和定价逻辑。',
+  },
+  {
+    rank: 3,
+    keyword: '机场推荐与固定榜单',
+    category: '榜单选型',
+    heat: '必读榜单',
+    href: '/rankings/',
+    desc: '查阅 23 家固定排位顺序、起步价矩阵、优惠码一键复制与官网直达入口。',
+  },
+  {
+    rank: 4,
+    keyword: '免费机场风险与替代方案',
+    category: '特惠观察',
+    heat: '避坑指南',
+    href: '/free/',
+    desc: '揭示免费体验节点限速与隐私边界，附低成本月付试错对照路径。',
+  },
+  {
+    rank: 5,
+    keyword: '一元机场与低价套餐对比',
+    category: '价格分析',
+    heat: '热门搜索',
+    href: '/one-yuan/',
+    desc: '厘清首月促销价、1x 倍率透明度及高倍流量坑位。',
+  },
+  {
+    rank: 6,
+    keyword: 'Clash Verge Rev 入门教程',
+    category: '使用手册',
+    heat: '桌面首选',
+    href: '/tutorials/clash-verge-quickstart/',
+    desc: 'Windows / macOS / Linux 下 Mihomo 核心安装、订阅导入与 TUN 服务配置。',
+  },
+  {
+    rank: 7,
+    keyword: 'Shadowrocket 小火箭 iOS',
+    category: '移动端',
+    heat: 'iOS 高频',
+    href: '/tutorials/shadowrocket-guide/',
+    desc: 'iPhone 与 iPad 端外区下载注意、订阅更新以及按需连接规则配置。',
+  },
+  {
+    rank: 8,
+    keyword: 'VLESS + Reality 传输机制',
+    category: '协议前沿',
+    heat: '技术热点',
+    href: '/tech/vless-reality-protocol/',
+    desc: '无落地证书特征的现代零指纹握手原理与客户端核心版本要求。',
+  },
+  {
+    rank: 9,
+    keyword: '订阅更新失败修复清单',
+    category: '故障排查',
+    heat: '高发排障',
+    href: '/wiki/subscription-failed-fix/',
+    desc: '解决代理套娃超时、YAML 解析报错、UA 识别拦截与 DNS 污染导致无法拉取配置。',
+  },
+  {
+    rank: 10,
+    keyword: 'AI 工具访问地区策略',
+    category: 'AI 工具',
+    heat: 'AI 专题',
+    href: '/ai-tools/',
+    desc: '整理 ChatGPT、Claude、Gemini、Cursor 等 18 款热门 AI 工具与出口地区适配建议。',
+  },
+  {
+    rank: 11,
+    keyword: '代理软件 DNS 与 Fake-IP 故障',
+    category: '故障排查',
+    heat: '排障高频',
+    href: '/wiki/dns-error-fix/',
+    desc: '清理关闭代理后的 198.18.x.x 缓存残留与浏览器 DoH 分流抢占问题。',
+  },
+  {
+    rank: 12,
+    keyword: '机场流量倍率计算工具',
+    category: '决策工具',
+    heat: '实用工具',
+    href: '/tools/',
+    desc: '一站式核算月付/季付/年付折合日均成本、流量倍率消耗与 12 款客户端兼容性。',
+  },
+];
+---
+
+<CategoryLayout
+  title="近期热搜词 — 机场、协议与客户端高频检索直达"
+  description="聚合机场 Atlas 读者高频检索词条，涵盖 23 家榜单、IEPL/IPLC 专线、VLESS Reality、免费与一元观察、六端教程及 AI 工具。"
+  theme="faq"
+  eyebrow="情报与工具 · 近期热搜"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '近期热搜词' }]}
+  stats={[
+    { label: '精选热搜专题', value: `${hotTopics.length} 项` },
+    { label: '覆盖品牌库', value: `${services.length} 家` },
+    { label: '站内索引', value: 'Pagefind 全库' },
+    { label: '全站直达', value: '零断链覆盖' },
+  ]}
+>
+  <div class="atlas-card hot-banner">
+    <div>
+      <h2>站内全库即时检索</h2>
+      <p>点击右侧按钮（或按 <code>Ctrl + K</code>）即可对全站 101 篇教程评测与 23 家品牌进行全文检索。</p>
+    </div>
+    <button type="button" class="btn btn--primary" data-open-search>打开全站搜索 (Ctrl+K)</button>
+  </div>
+
+  <div class="hot-grid">
+    {hotTopics.map((item) => (
+      <article class="atlas-card atlas-card--interactive hot-item">
+        <div class="hot-item__top">
+          <span class={`hot-num ${item.rank <= 3 ? 'is-top' : ''}`}>#{String(item.rank).padStart(2, '0')}</span>
+          <span class="hot-cat">{item.category}</span>
+          <span class="hot-heat">{item.heat}</span>
+        </div>
+        <h3><a href={item.href}>{item.keyword}</a></h3>
+        <p>{item.desc}</p>
+        <a class="hot-item__link" href={item.href}>进入对应专题 →</a>
+      </article>
+    ))}
+  </div>
+
+  <section style="margin-top: var(--space-10);">
+    <h2 style="font-size: var(--text-xl); color: var(--color-deep-sea); margin-bottom: var(--space-4);">关联核心频道入口</h2>
+    <div class="grid-3">
+      <TopicCard
+        title="23 家机场品牌名录"
+        description="支持按排位梯队筛选、关键字搜索与一键复制真实优惠码。"
+        href="/brands/"
+        theme="brands"
+        badgeText="品牌库"
+        metaText="23 家全库"
+      />
+      <TopicCard
+        title="六端软件使用手册（Win/Mac/iOS）"
+        description="按操作系统分平台查看客户端下载源、TUN 模式设置与常见问题。"
+        href="/os/windows/"
+        theme="tutorials"
+        badgeText="全端手册"
+        metaText="6 大系统"
+      />
+      <TopicCard
+        title="6 款决策计算工具箱"
+        description="内含价格日均计算器、流量倍率测算器与 12 款客户端兼容性查询。"
+        href="/tools/"
+        theme="speedlab"
+        badgeText="工具箱"
+        metaText="实时交互"
+      />
+    </div>
+  </section>
+</CategoryLayout>
+
+<style>
+  .hot-banner {
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-left: 4px solid var(--color-brand-blue);
+  }
+
+  .hot-banner h2 {
+    font-size: var(--text-lg);
+    color: var(--color-deep-sea);
+    margin-bottom: 4px;
+  }
+
+  .hot-banner p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .hot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .hot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hot-item {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .hot-item__top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hot-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+  }
+
+  .hot-num.is-top {
+    background: var(--color-deep-sea);
+    color: var(--color-yellow);
+  }
+
+  .hot-cat {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-plum-gray);
+  }
+
+  .hot-heat {
+    margin-left: auto;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-blue);
+    color: #6F4A08;
+  }
+
+  .hot-item h3 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .hot-item h3 a:hover {
+    color: var(--color-brand-blue);
+  }
+
+  .hot-item p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .hot-item__link {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-brand-blue);
+  }
+</style>

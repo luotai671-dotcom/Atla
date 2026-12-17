@@ -1,61 +1,69 @@
 /**
- * 机场 Atlas (JICHANG ATLAS) — Design Tokens
- * Breakpoints (documented for media queries):
+ * 机场 Atlas (AIRPORT ATLAS) — Design Tokens
+ * Palette: Graphite Black · Amber Gold · Warm Sand · Deep Plum-Gray
+ * Breakpoints:
  *   --bp-sm: 640px
  *   --bp-md: 768px
  *   --bp-lg: 1024px
  *   --bp-xl: 1200px
- *   --bp-2xl: 1440px
+ *   --bp-2xl: 1360px
  */
 
 :root {
   /* === Global Brand & Neutral Palette === */
-  --color-brand-blue: #2878C8;
-  --color-deep-sea: #173B63;
-  --color-teal: #159B83;
-  --color-orange: #F28C45;
-  --color-coral: #EF6B65;
-  --color-yellow: #F3C75B;
-  --color-purple: #8068D9;
+  --color-graphite: #1C1D22;
+  --color-amber: #C98A1C;
+  --color-amber-bright: #E5B043;
+  --color-sand: #F5F1EA;
+  --color-plum-gray: #35303F;
 
-  --color-tint-blue: #EEF5FC;
-  --color-tint-green: #EDF7F2;
-  --color-tint-orange: #FFF3E8;
-  --color-tint-purple: #F3F0FC;
-  --color-tint-coral: #FEF0EF;
-  --color-tint-indigo: #EEF2FD;
-  --color-tint-yellow: #FEF9E7;
+  /* Mapped semantic tokens */
+  --color-brand-blue: #C98A1C;
+  --color-deep-sea: #1C1D22;
+  --color-teal: #4B6777;
+  --color-orange: #C4633A;
+  --color-coral: #B84A44;
+  --color-yellow: #E5B043;
+  --color-purple: #685483;
 
-  --color-bg: #F7F9FC;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #F1F5FA;
-  --color-text-primary: #243247;
-  --color-text-secondary: #69778A;
-  --color-text-inverse: #FFFFFF;
-  --color-border: #E4EAF1;
-  --color-border-strong: #CBD6E4;
+  --color-tint-blue: #FBF3E2;
+  --color-tint-green: #ECF3EE;
+  --color-tint-orange: #FBEFE9;
+  --color-tint-purple: #F2EEF6;
+  --color-tint-coral: #FAECEB;
+  --color-tint-indigo: #EFEFF6;
+  --color-tint-yellow: #FDF5DF;
+
+  --color-bg: #F5F1EA;
+  --color-surface: #FCFBF8;
+  --color-surface-muted: #EDE7DC;
+  --color-text-primary: #1F1E24;
+  --color-text-secondary: #5B5666;
+  --color-text-inverse: #F5F1EA;
+  --color-border: #E1D9CC;
+  --color-border-strong: #CBC0AE;
 
   /* === Category Color Management === */
-  --cat-rankings-accent: #2878C8;
-  --cat-rankings-tint: #EEF5FC;
+  --cat-rankings-accent: #C98A1C;
+  --cat-rankings-tint: #FBF3E2;
 
-  --cat-free-accent: #159B83;
-  --cat-free-tint: #EDF7F2;
+  --cat-free-accent: #4D7C5F;
+  --cat-free-tint: #ECF3EE;
 
-  --cat-oneyuan-accent: #F28C45;
-  --cat-oneyuan-tint: #FFF3E8;
+  --cat-oneyuan-accent: #C4633A;
+  --cat-oneyuan-tint: #FBEFE9;
 
-  --cat-reviews-accent: #8068D9;
-  --cat-reviews-tint: #F3F0FC;
+  --cat-reviews-accent: #685483;
+  --cat-reviews-tint: #F2EEF6;
 
-  --cat-tech-accent: #159B83;
-  --cat-tech-tint: #EDF7F2;
+  --cat-tech-accent: #4B6777;
+  --cat-tech-tint: #EDF2F5;
 
-  --cat-speedlab-accent: #5B6ED8;
-  --cat-speedlab-tint: #EEF2FD;
+  --cat-speedlab-accent: #534B78;
+  --cat-speedlab-tint: #EFEFF6;
 
-  --cat-risk-accent: #EF6B65;
-  --cat-risk-tint: #FEF0EF;
+  --cat-risk-accent: #B84A44;
+  --cat-risk-tint: #FAECEB;
 
   /* Active theme defaults (overridden via [data-theme="..."]) */
   --theme-accent: var(--color-brand-blue);
@@ -102,22 +110,23 @@
   --radius-pill: 9999px;
 
   /* === Elevation / Shadows === */
-  --shadow-xs: 0 1px 2px rgba(23, 59, 99, 0.05);
-  --shadow-sm: 0 3px 10px rgba(23, 59, 99, 0.06);
-  --shadow-md: 0 10px 28px rgba(23, 59, 99, 0.08);
-  --shadow-lg: 0 20px 48px rgba(23, 59, 99, 0.13);
+  --shadow-xs: 0 1px 2px rgba(28, 29, 34, 0.05);
+  --shadow-sm: 0 3px 10px rgba(28, 29, 34, 0.07);
+  --shadow-md: 0 10px 28px rgba(28, 29, 34, 0.1);
+  --shadow-lg: 0 20px 48px rgba(28, 29, 34, 0.15);
 
   /* === Layout & Z-Index === */
-  --header-height: 68px;
-  --sidebar-width: 248px;
-  --sidebar-active-width: 248px;
-  --container-max: 1200px;
+  --header-height: 64px;
+  --sidebar-width: 244px;
+  --sidebar-active-width: 244px;
+  --right-rail-width: 280px;
+  --container-max: 1180px;
 
   --z-base: 1;
   --z-sticky: 30;
   --z-sidebar: 40;
   --z-header: 60;
   --z-megamenu: 70;
-  --z-drawer: 90;
-  --z-modal: 110;
+  --z-drawer: 80;
+  --z-modal: 90;
 }

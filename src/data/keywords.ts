@@ -11,6 +11,51 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "section": "hub"
   },
   {
+    "keyword": "近期热搜词",
+    "url": "/hot-search/",
+    "section": "hot-search"
+  },
+  {
+    "keyword": "机场最新发布流",
+    "url": "/latest/",
+    "section": "latest"
+  },
+  {
+    "keyword": "AI工具导航",
+    "url": "/ai-tools/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "Windows机场使用教程",
+    "url": "/os/windows/",
+    "section": "os"
+  },
+  {
+    "keyword": "macOS机场使用教程",
+    "url": "/os/macos/",
+    "section": "os"
+  },
+  {
+    "keyword": "Linux机场使用教程",
+    "url": "/os/linux/",
+    "section": "os"
+  },
+  {
+    "keyword": "iOS机场使用教程",
+    "url": "/os/ios/",
+    "section": "os"
+  },
+  {
+    "keyword": "Android机场使用教程",
+    "url": "/os/android/",
+    "section": "os"
+  },
+  {
+    "keyword": "iPadOS机场使用教程",
+    "url": "/os/ipados/",
+    "section": "os"
+  },
+  {
     "keyword": "机场排行榜",
     "url": "/rankings/",
     "section": "rankings"

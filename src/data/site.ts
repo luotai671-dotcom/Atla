@@ -3,41 +3,41 @@ export const AFFILIATE_DISCLOSURE =
 
 export const SITE_CONFIG = {
   name: '机场 Atlas',
-  englishName: 'JICHANG ATLAS',
+  englishName: 'AIRPORT ATLAS',
   url: 'https://jichangatlas.shop',
   tagline: '全球地图图鉴、机场信息研究、网络线路数据、专业评测媒体',
   description:
-    '机场 Atlas（JICHANG ATLAS）致力于构建客观可复核的全球机场线路图鉴与专业评测媒体，覆盖全天候测速实验室、多维排行榜、高性价比专题与网络传输技术百科。',
+    '机场 Atlas（AIRPORT ATLAS）致力于构建客观可复核的全球机场线路图鉴与专业评测媒体，覆盖全天候测速实验室、榜单排行、价格套餐分析与六端使用手册。',
   editorialEmail: 'editorial@jichangatlas.shop',
   coverSpec: {
     ratio: '16:9 / 1200×675',
-    style: '现代科技图鉴矢量插画：经纬网格 + 区域航线弧线 + 栏目主题色徽章',
-    rules: '禁止廉价广告拼接风或暗黑霓虹赛博风，保持明亮杂志阅读呼吸感。',
+    style: '石墨黑与琥珀金航空图鉴矢量插画：经纬航迹坐标 + 暖沙底纹 + 栏目色带徽章',
+    rules: '保持编辑室高对比质感与阅读呼吸感，禁止套用廉价模板或过度暗黑霓虹。',
   },
   researchPillars: [
     {
       code: '01',
       title: '全时段双端探针监测',
-      desc: '在电信、联通、移动三网骨干环境每 15 分钟自动采集延迟、丢包与晚高峰吞吐曲线。',
-      accent: '#2878C8',
+      desc: '在电信、联通、移动三网骨干环境关注晚高峰延迟、丢包与连续吞吐表现。',
+      accent: '#C98A1C',
     },
     {
       code: '02',
       title: '品牌图鉴与架构建档',
-      desc: '统一记录入口地区、BGP/IEPL 传输类型、并发连接上限、协议矩阵与审计风险标签。',
-      accent: '#159B83',
+      desc: '统一记录入口地区、IEPL/IPLC 专线属性、协议矩阵、起步价格与真实优惠码。',
+      accent: '#4D7C5F',
     },
     {
       code: '03',
       title: '独立分级评测模型',
-      desc: '采用 10 分制五维评分体系，综合考量晚高峰表现、流媒体解锁与售后工单响应。',
-      accent: '#8068D9',
+      desc: '建立透明可核验的深度评测维度，未实测维度统一标注待核实，绝不虚构指标。',
+      accent: '#685483',
     },
     {
       code: '04',
       title: '客观风险预警机制',
-      desc: '针对超低价节点过载、长期年付跑路风险及协议兼容性变更设置珊瑚红风险警示。',
-      accent: '#EF6B65',
+      desc: '针对超低价节点过载、长期年付跑路风险及客户端兼容性设置砖红风险警示。',
+      accent: '#B84A44',
     },
   ],
 };

@@ -3,12 +3,12 @@
 .atlas-grid-bg {
   background-color: var(--color-bg);
   background-image:
-    linear-gradient(to right, rgba(40, 120, 200, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 120, 200, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 138, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 138, 28, 0.055) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
-/* Application Shell: Collapsible Left Sidebar + Fluid Main Column */
+/* Application Shell: Fixed Graphite Left Sidebar + Fluid Center + Sticky Right Rail */
 .atlas-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -27,6 +27,16 @@
   }
 }
 
+@media (min-width: 1360px) {
+  .atlas-shell:not(.atlas-shell--no-right) {
+    grid-template-columns: var(--sidebar-active-width) minmax(0, 1fr) var(--right-rail-width);
+  }
+
+  html[data-sidebar='collapsed'] .atlas-shell:not(.atlas-shell--no-right) {
+    grid-template-columns: 0px minmax(0, 1fr) var(--right-rail-width);
+  }
+}
+
 .atlas-main {
   min-width: 0;
   display: flex;
@@ -42,13 +52,13 @@
 
 @media (min-width: 768px) {
   .atlas-container {
-    padding-inline: var(--space-6);
+    padding-inline: var(--space-5);
   }
 }
 
 @media (min-width: 1200px) {
   .atlas-container {
-    padding-inline: var(--space-8);
+    padding-inline: var(--space-6);
   }
 }
 
@@ -158,7 +168,7 @@
   margin-block: var(--space-5);
   padding: var(--space-4);
   background: var(--color-deep-sea);
-  color: #EDF4FC;
+  color: #F5F1EA;
   border-radius: var(--radius-md);
   overflow-x: auto;
   font-family: var(--font-mono);

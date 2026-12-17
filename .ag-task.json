@@ -1,6 +1,6 @@
 {
   "project": "机场 Atlas",
-  "englishName": "JICHANG ATLAS",
+  "englishName": "AIRPORT ATLAS",
   "domain": "https://jichangatlas.shop",
   "stage": "STAGE_03",
   "status": "STAGE_03_COMPLETE",
@@ -171,5 +171,14 @@
     "verifiedBrands": 23,
     "disclosurePreserved": true,
     "updatedAt": "2026-12-18T00:42:00+08:00"
+  },
+  "rebrandAndLayoutUpgrade": {
+    "englishName": "AIRPORT ATLAS",
+    "palette": "Graphite Black #1C1D22 / Amber Gold #C98A1C / Warm Sand #F5F1EA / Plum Gray #35303F",
+    "threeColumnShell": true,
+    "faviconsGenerated": 5,
+    "newHubRoutes": 9,
+    "totalHtmlPages": 434,
+    "completedAt": "2026-12-18T01:03:00+08:00"
   }
 }

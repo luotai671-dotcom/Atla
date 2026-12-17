@@ -63,32 +63,32 @@
 
 .btn--primary {
   background: var(--color-brand-blue);
-  color: var(--color-text-inverse);
-  box-shadow: 0 6px 16px rgba(40, 120, 200, 0.24);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(201, 138, 28, 0.26);
 }
 
 .btn--primary:hover {
-  background: #2067B0;
+  background: #A97112;
 }
 
 .btn--deep {
   background: var(--color-deep-sea);
-  color: var(--color-text-inverse);
+  color: #F5F1EA;
   box-shadow: var(--shadow-sm);
 }
 
 .btn--deep:hover {
-  background: #1E4B7D;
+  background: #2C2936;
 }
 
 .btn--yellow {
   background: var(--color-yellow);
   color: var(--color-deep-sea);
-  box-shadow: 0 6px 16px rgba(243, 199, 91, 0.3);
+  box-shadow: 0 6px 16px rgba(229, 176, 67, 0.32);
 }
 
 .btn--yellow:hover {
-  background: #F6CF70;
+  background: #EEBD59;
 }
 
 .btn--outline {

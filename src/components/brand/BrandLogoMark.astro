@@ -18,27 +18,29 @@ const iconDim = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
     aria-hidden="true"
   >
     <defs>
-      <linearGradient id="brandMarkBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#173B63" />
-        <stop offset="100%" stop-color="#2878C8" />
+      <linearGradient id="atlasMarkBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1C1D22" />
+        <stop offset="55%" stop-color="#2D2938" />
+        <stop offset="100%" stop-color="#35303F" />
       </linearGradient>
-      <linearGradient id="brandMarkRoute" x1="14" y1="44" x2="50" y2="18" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#159B83" />
-        <stop offset="100%" stop-color="#F3C75B" />
+      <linearGradient id="atlasMarkAmber" x1="14" y1="46" x2="50" y2="16" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#C98A1C" />
+        <stop offset="100%" stop-color="#F2C96B" />
       </linearGradient>
     </defs>
-    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#brandMarkBg)" />
-    <circle cx="32" cy="32" r="19" stroke="#EEF5FC" stroke-opacity="0.34" stroke-width="1.6" />
-    <ellipse cx="32" cy="32" rx="9.5" ry="19" stroke="#EEF5FC" stroke-opacity="0.28" stroke-width="1.4" />
-    <path d="M13 32H51" stroke="#EEF5FC" stroke-opacity="0.28" stroke-width="1.4" />
-    <path d="M16 41C23 30 34 23 48 20" stroke="url(#brandMarkRoute)" stroke-width="3.2" stroke-linecap="round" />
-    <path d="M32 15L36.5 29.5L47 32L35 36.5L32 49L28.5 35.5L17 32L29 28.5L32 15Z" fill="#FFFFFF" fill-opacity="0.93" />
-    <circle cx="48" cy="20" r="4" fill="#F3C75B" stroke="#173B63" stroke-width="1.5" />
+    <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#atlasMarkBg)" stroke="#E5B043" stroke-opacity="0.38" stroke-width="1.5" />
+    <circle cx="32" cy="32" r="20" stroke="#F5F1EA" stroke-opacity="0.22" stroke-width="1.4" />
+    <ellipse cx="32" cy="32" rx="10" ry="20" stroke="#F5F1EA" stroke-opacity="0.18" stroke-width="1.2" />
+    <path d="M12 32H52" stroke="#F5F1EA" stroke-opacity="0.18" stroke-width="1.2" />
+    <path d="M15 44C24 31 35 22 49 18" stroke="url(#atlasMarkAmber)" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M32 13L37 29.5L49 32L35.5 36.5L32 51L28 35.5L15 32L28.5 28L32 13Z" fill="#F5F1EA" fill-opacity="0.95" />
+    <circle cx="32" cy="32" r="3" fill="#1C1D22" />
+    <circle cx="49" cy="18" r="4" fill="#E5B043" stroke="#1C1D22" stroke-width="1.6" />
   </svg>
   {variant !== 'mark' && (
     <span class="brand-logo__text">
       <span class="brand-logo__name">机场 Atlas</span>
-      <span class="brand-logo__sub">JICHANG ATLAS</span>
+      <span class="brand-logo__sub">AIRPORT ATLAS</span>
     </span>
   )}
 </span>
@@ -54,7 +56,7 @@ const iconDim = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
   .brand-logo__svg {
     flex-shrink: 0;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(23, 59, 99, 0.16);
+    box-shadow: 0 3px 10px rgba(28, 29, 34, 0.22);
   }
 
   .brand-logo__text {
@@ -81,10 +83,10 @@ const iconDim = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
   }
 
   .brand-logo--inverse .brand-logo__name {
-    color: #FFFFFF;
+    color: #F5F1EA;
   }
 
   .brand-logo--inverse .brand-logo__sub {
-    color: var(--color-yellow);
+    color: #E5B043;
   }
 </style>

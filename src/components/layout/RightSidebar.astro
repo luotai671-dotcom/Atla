@@ -1,0 +1,334 @@
+---
+import { getFeaturedService, getOrderedServices } from '@data/brands';
+import { AFFILIATE_DISCLOSURE } from '@data/site';
+import PriceTag from '@components/brand/PriceTag.astro';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+import AffiliateLinkButton from '@components/brand/AffiliateLinkButton.astro';
+
+const services = getOrderedServices();
+const featured = getFeaturedService();
+const topFive = services.slice(0, 5);
+
+const hotTags = [
+  { label: 'IEPL 专线', href: '/tech/iepl-vs-iplc-routes/' },
+  { label: '闪电鼠', href: '/brands/shandianshu/' },
+  { label: '免费机场', href: '/free/' },
+  { label: '一元机场', href: '/one-yuan/' },
+  { label: 'Clash Verge', href: '/tutorials/clash-verge-quickstart/' },
+  { label: 'Shadowrocket', href: '/tutorials/shadowrocket-guide/' },
+  { label: 'VLESS Reality', href: '/tech/vless-reality-protocol/' },
+  { label: '订阅失败', href: '/wiki/subscription-failed-fix/' },
+];
+
+const osShortcuts = [
+  { label: 'Windows', href: '/os/windows/' },
+  { label: 'macOS', href: '/os/macos/' },
+  { label: 'Linux', href: '/os/linux/' },
+  { label: 'iOS', href: '/os/ios/' },
+  { label: 'Android', href: '/os/android/' },
+  { label: 'iPadOS', href: '/os/ipados/' },
+];
+---
+
+<aside class="atlas-right-rail" aria-label="机场 Atlas 右侧信息栏">
+  <div class="right-rail__inner">
+    <section class="rail-card rail-card--featured">
+      <div class="rail-card__head">
+        <span class="rail-pill">#1 主推推荐</span>
+        <strong>{featured.name}</strong>
+      </div>
+      <p class="rail-card__meta">
+        {featured.lineType ?? 'IEPL+内网专线'} · {featured.protocol ?? 'VLESS'}
+      </p>
+      <div class="rail-card__pricing">
+        <PriceTag priceStart={featured.priceStart} billingUnit={featured.billingUnit} size="sm" />
+        <CouponCopy coupon={featured.coupon} brandName={featured.name} />
+      </div>
+      <div class="rail-card__cta">
+        <AffiliateLinkButton service={featured} variant="primary" label="立即访问官网" showDisclosure={false} />
+        <a class="rail-sub-link" href={`/brands/${featured.id}/`}>查看品牌详情与评测档案 →</a>
+      </div>
+    </section>
+
+    <section class="rail-card">
+      <div class="rail-card__title-row">
+        <h3>Top 5 固定席位</h3>
+        <a href="/rankings/">全榜 23 →</a>
+      </div>
+      <ul class="rail-rank-list">
+        {topFive.map((s) => (
+          <li>
+            <a href={`/brands/${s.id}/`}>
+              <span class={`rail-num ${s.rank === 1 ? 'is-top' : ''}`}>#{s.rank}</span>
+              <span class="rail-name">{s.name}</span>
+              <span class="rail-price">¥{s.priceStart ?? '-'}/月</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="rail-card">
+      <div class="rail-card__title-row">
+        <h3>近期热搜词</h3>
+        <a href="/hot-search/">热搜榜 →</a>
+      </div>
+      <div class="rail-chip-grid">
+        {hotTags.map((t) => (
+          <a class="rail-chip" href={t.href}>{t.label}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="rail-card">
+      <div class="rail-card__title-row">
+        <h3>六端手册 & 工具</h3>
+        <a href="/ai-tools/">AI 工具 →</a>
+      </div>
+      <div class="rail-os-grid">
+        {osShortcuts.map((os) => (
+          <a class="rail-os-btn" href={os.href}>{os.label}</a>
+        ))}
+      </div>
+      <div class="rail-tool-links">
+        <a href="/tools/">6 款选型计算工具箱 →</a>
+        <a href="/latest/">最新文章动态流 →</a>
+      </div>
+    </section>
+
+    <section class="rail-card rail-card--disclosure">
+      <strong>编辑与推广说明</strong>
+      <p>{AFFILIATE_DISCLOSURE}</p>
+    </section>
+  </div>
+</aside>
+
+<style>
+  .atlas-right-rail {
+    display: none;
+    background: #EFE9DF;
+    border-left: 1px solid var(--color-border);
+    min-width: 0;
+  }
+
+  @media (min-width: 1360px) {
+    .atlas-right-rail {
+      display: block;
+    }
+  }
+
+  .right-rail__inner {
+    position: sticky;
+    top: var(--header-height);
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .rail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-xs);
+    display: grid;
+    gap: 10px;
+  }
+
+  .rail-card--featured {
+    background: linear-gradient(160deg, #1C1D22 0%, #2D2938 100%);
+    border-color: rgba(229, 176, 67, 0.42);
+    color: #F5F1EA;
+  }
+
+  .rail-card__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rail-card__head strong {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: #F5F1EA;
+  }
+
+  .rail-pill {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: #E5B043;
+    color: #1C1D22;
+  }
+
+  .rail-card__meta {
+    font-size: var(--text-xs);
+    color: #D2CBD9;
+  }
+
+  .rail-card__pricing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rail-card__cta {
+    display: grid;
+    gap: 8px;
+  }
+
+  .rail-sub-link {
+    font-size: var(--text-xs);
+    color: #E5B043;
+    font-weight: 700;
+  }
+
+  .rail-sub-link:hover {
+    text-decoration: underline;
+  }
+
+  .rail-card__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .rail-card__title-row h3 {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .rail-card__title-row a {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-brand-blue);
+  }
+
+  .rail-rank-list {
+    display: grid;
+    gap: 6px;
+  }
+
+  .rail-rank-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .rail-rank-list a:hover {
+    border-color: var(--color-brand-blue);
+    background: var(--color-tint-blue);
+  }
+
+  .rail-num {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: var(--color-plum-gray);
+    min-width: 24px;
+  }
+
+  .rail-num.is-top {
+    color: #B4750C;
+  }
+
+  .rail-name {
+    flex: 1;
+    font-weight: 700;
+    color: var(--color-deep-sea);
+  }
+
+  .rail-price {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-text-secondary);
+  }
+
+  .rail-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rail-chip {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .rail-chip:hover {
+    border-color: var(--color-brand-blue);
+    background: var(--color-tint-blue);
+    color: #6F4A08;
+  }
+
+  .rail-os-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .rail-os-btn {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 4px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    border: 1px solid var(--color-border);
+  }
+
+  .rail-os-btn:hover {
+    border-color: var(--color-brand-blue);
+    background: var(--color-tint-blue);
+  }
+
+  .rail-tool-links {
+    display: grid;
+    gap: 4px;
+    padding-top: 4px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .rail-tool-links a {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-brand-blue);
+  }
+
+  .rail-tool-links a:hover {
+    text-decoration: underline;
+  }
+
+  .rail-card--disclosure {
+    background: var(--color-surface-muted);
+  }
+
+  .rail-card--disclosure strong {
+    font-size: var(--text-xs);
+    color: var(--color-deep-sea);
+  }
+
+  .rail-card--disclosure p {
+    font-size: 0.72rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+</style>

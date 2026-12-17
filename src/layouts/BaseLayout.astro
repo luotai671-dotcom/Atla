@@ -15,6 +15,7 @@ import Header from '@components/layout/Header.astro';
 import MegaMenu from '@components/layout/MegaMenu.astro';
 import MobileMenu from '@components/layout/MobileMenu.astro';
 import Sidebar from '@components/layout/Sidebar.astro';
+import RightSidebar from '@components/layout/RightSidebar.astro';
 import Footer from '@components/layout/Footer.astro';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  hideRightRail?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   description = SITE_CONFIG.description,
   ogType = 'website',
   noindex = false,
+  hideRightRail = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -54,12 +57,19 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
     <link rel="canonical" href={canonicalUrl} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <script is:inline>
       (function () {
         if (window.location.protocol !== 'file:') return;
         var root = document.documentElement.getAttribute('data-atlas-file-root') || './';
-        var icon = document.querySelector('link[rel="icon"]');
-        if (icon) icon.setAttribute('href', root + 'favicon.svg');
+        var icons = document.querySelectorAll('link[rel*="icon"]');
+        for (var k = 0; k < icons.length; k++) {
+          var ih = icons[k].getAttribute('href') || '';
+          if (ih.charAt(0) === '/') icons[k].setAttribute('href', root + ih.replace(/^\/+/, ''));
+        }
 
         function toFileUrl(raw) {
           if (!raw || raw.charAt(0) !== '/' || raw.slice(0, 2) === '//') return raw;
@@ -110,7 +120,7 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
         );
       })();
     </script>
-    <meta name="theme-color" content="#173B63" />
+    <meta name="theme-color" content="#1C1D22" />
 
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
@@ -136,7 +146,7 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
     <MegaMenu />
     <MobileMenu currentPath={currentPath} />
 
-    <div class="atlas-shell">
+    <div class={`atlas-shell ${hideRightRail ? 'atlas-shell--no-right' : ''}`}>
       <Sidebar currentPath={currentPath} />
 
       <div class="atlas-main">
@@ -145,6 +155,8 @@ const robotsContent = noindex ? 'noindex, nofollow' : 'index, follow';
         </main>
         <Footer />
       </div>
+
+      {!hideRightRail && <RightSidebar />}
     </div>
   </body>
 </html>

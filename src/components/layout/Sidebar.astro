@@ -19,8 +19,8 @@ function isLinkActive(href: string, path: string): boolean {
     <div class="atlas-sidebar__banner">
       <span class="atlas-sidebar__banner-dot" aria-hidden="true"></span>
       <div>
-        <strong>ATLAS 图鉴目录</strong>
-        <span>4 大专题组 · 全站直达</span>
+        <strong>AIRPORT ATLAS</strong>
+        <span>4 组 24 项全站直达</span>
       </div>
     </div>
 
@@ -114,8 +114,8 @@ function isLinkActive(href: string, path: string): boolean {
 <style>
   .atlas-sidebar {
     display: none;
-    background: var(--color-surface);
-    border-right: 1px solid var(--color-border);
+    background: #1C1D22;
+    border-right: 1px solid #2D2A36;
     overflow: hidden;
   }
 
@@ -130,10 +130,10 @@ function isLinkActive(href: string, path: string): boolean {
     top: var(--header-height);
     height: calc(100vh - var(--header-height));
     overflow-y: auto;
-    padding: var(--space-4);
+    padding: var(--space-3);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
     width: var(--sidebar-width);
   }
 
@@ -141,18 +141,18 @@ function isLinkActive(href: string, path: string): boolean {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, var(--color-tint-blue) 0%, #F5FAFF 100%);
-    border: 1px solid color-mix(in srgb, var(--color-brand-blue) 22%, var(--color-border));
+    background: linear-gradient(135deg, #272432 0%, #201E28 100%);
+    border: 1px solid rgba(229, 176, 67, 0.28);
   }
 
   .atlas-sidebar__banner-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: var(--color-teal);
-    box-shadow: 0 0 0 4px rgba(21, 155, 131, 0.16);
+    background: #E5B043;
+    box-shadow: 0 0 0 4px rgba(229, 176, 67, 0.18);
     flex-shrink: 0;
   }
 
@@ -160,30 +160,30 @@ function isLinkActive(href: string, path: string): boolean {
     display: block;
     font-size: var(--text-xs);
     font-weight: 800;
-    color: var(--color-deep-sea);
-    letter-spacing: 0.04em;
+    color: #F5F1EA;
+    letter-spacing: 0.06em;
   }
 
   .atlas-sidebar__banner span {
     display: block;
     font-size: 0.7rem;
-    color: var(--color-text-secondary);
+    color: #BDB6C7;
   }
 
   .atlas-sidebar__nav {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .sidebar-group__trigger {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 8px;
+    padding: 6px 8px;
     border-radius: var(--radius-xs);
     font-size: var(--text-xs);
     font-weight: 800;
-    color: var(--color-deep-sea);
+    color: #E7E0D3;
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -194,11 +194,11 @@ function isLinkActive(href: string, path: string): boolean {
   }
 
   .sidebar-group__trigger:hover {
-    background: var(--color-surface-muted);
+    background: rgba(255, 255, 255, 0.06);
   }
 
   .sidebar-group__icon {
-    color: var(--color-brand-blue);
+    color: #E5B043;
     display: inline-flex;
   }
 
@@ -209,8 +209,8 @@ function isLinkActive(href: string, path: string): boolean {
   .sidebar-group__chevron {
     width: 7px;
     height: 7px;
-    border-right: 1.8px solid var(--color-text-secondary);
-    border-bottom: 1.8px solid var(--color-text-secondary);
+    border-right: 1.8px solid #9D95A8;
+    border-bottom: 1.8px solid #9D95A8;
     transform: rotate(-45deg);
     transition: transform 0.16s ease;
   }
@@ -221,8 +221,8 @@ function isLinkActive(href: string, path: string): boolean {
 
   .sidebar-group__list {
     display: grid;
-    gap: 3px;
-    margin-top: 4px;
+    gap: 2px;
+    margin-top: 3px;
     padding-left: 4px;
   }
 
@@ -230,11 +230,11 @@ function isLinkActive(href: string, path: string): boolean {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 10px;
+    padding: 5px 8px;
     border-radius: var(--radius-xs);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--color-text-secondary);
+    color: #BDB6C7;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
@@ -243,7 +243,7 @@ function isLinkActive(href: string, path: string): boolean {
     height: 6px;
     border-radius: 50%;
     background: var(--sl-accent);
-    opacity: 0.72;
+    opacity: 0.78;
     flex-shrink: 0;
   }
 
@@ -255,36 +255,38 @@ function isLinkActive(href: string, path: string): boolean {
   }
 
   .sidebar-link:hover {
-    background: var(--color-surface-muted);
-    color: var(--color-deep-sea);
+    background: rgba(255, 255, 255, 0.07);
+    color: #F5F1EA;
   }
 
   .sidebar-link.is-active {
-    background: var(--sl-tint);
-    color: var(--sl-accent);
+    background: rgba(229, 176, 67, 0.16);
+    color: #F3CB72;
     font-weight: 800;
-    box-shadow: inset 3px 0 0 var(--sl-accent);
+    box-shadow: inset 3px 0 0 #E5B043;
   }
 
   .sidebar-link.is-active .sidebar-link__dot {
     opacity: 1;
+    background: #E5B043;
   }
 
   .sidebar-link__badge {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 800;
     padding: 1px 6px;
     border-radius: var(--radius-pill);
-    background: var(--color-yellow);
-    color: var(--color-deep-sea);
+    background: #E5B043;
+    color: #1C1D22;
   }
 
   .atlas-sidebar__callout {
     margin-top: auto;
-    padding: var(--space-4);
+    padding: var(--space-3);
     border-radius: var(--radius-md);
-    background: var(--color-deep-sea);
-    color: #FFFFFF;
+    background: linear-gradient(145deg, #272432 0%, #16161B 100%);
+    border: 1px solid rgba(229, 176, 67, 0.24);
+    color: #F5F1EA;
     display: grid;
     gap: 6px;
   }
@@ -292,20 +294,20 @@ function isLinkActive(href: string, path: string): boolean {
   .atlas-sidebar__callout-tag {
     font-size: 0.68rem;
     font-weight: 800;
-    color: var(--color-yellow);
+    color: #E5B043;
     letter-spacing: 0.06em;
   }
 
   .atlas-sidebar__callout p {
     font-size: var(--text-xs);
-    color: rgba(255, 255, 255, 0.84);
+    color: rgba(245, 241, 234, 0.8);
     line-height: 1.5;
   }
 
   .atlas-sidebar__callout a {
     font-size: var(--text-xs);
     font-weight: 700;
-    color: #9ED0FF;
+    color: #E5B043;
   }
 
   .atlas-sidebar__callout a:hover {

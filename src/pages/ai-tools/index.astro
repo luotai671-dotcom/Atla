@@ -1,0 +1,161 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import RiskCallout from '@components/ui/RiskCallout.astro';
+import { AI_TOOLS } from '@data/aiTools';
+
+const categories = ['全部', '对话大模型', 'AI 编程开发', '图像与视频', '写作与科研', '效率与语音'];
+---
+
+<CategoryLayout
+  title="AI 工具导航 — 18 款常用 AI 助手与出口地区访问建议"
+  description="汇总 ChatGPT、Claude、Gemini、Cursor、Midjourney、NotebookLM 等常用 AI 工具官方入口，附带跨境节点地区选择与防风控建议。"
+  theme="speedlab"
+  eyebrow="情报与工具 · AI 工具大全"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: 'AI 工具导航' }]}
+  stats={[
+    { label: '已整理工具', value: `${AI_TOOLS.length} 款` },
+    { label: '覆盖领域', value: '5 大生产力类别' },
+    { label: 'AI 关键避坑', value: '避开香港节点' },
+    { label: '桌面联动', value: '建议 TUN 分流' },
+  ]}
+>
+  <div class="ai-filters atlas-card" data-ai-toolbar>
+    {categories.map((cat, idx) => (
+      <button type="button" class={`ai-tab ${idx === 0 ? 'is-active' : ''}`} data-ai-cat={cat}>
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid-3" id="ai-tools-grid">
+    {AI_TOOLS.map((tool) => (
+      <article class="atlas-card atlas-card--interactive ai-card" data-ai-item data-cat={tool.category}>
+        <div class="ai-card__top">
+          <span class="ai-card__cat">{tool.category}</span>
+          <h3>{tool.name}</h3>
+        </div>
+        <p class="ai-card__desc">{tool.summary}</p>
+        <div class="ai-card__note">
+          <strong>节点建议：</strong>{tool.regionNote}
+        </div>
+        <div class="ai-card__actions">
+          <a
+            class="btn btn--primary"
+            href={tool.officialUrl}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+          >
+            访问官网 ↗
+          </a>
+          <a class="btn btn--outline" href="/wiki/unlock-streaming-guide/">分流指南</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div style="margin-top: var(--space-8);">
+    <RiskCallout
+      title="使用商业机场节点访问 AI 工具的注意事项"
+      points={[
+        'OpenAI、Anthropic (Claude) 与 Google Gemini 目前对香港地区 IP 普遍限制访问，请在客户端中将 AI 策略组指向美国、日本或新加坡节点。',
+        'Cursor、GitHub Copilot、Windsurf 等 AI 编辑器常不走系统代理，需配合客户端的 TUN 虚拟网卡模式实现稳定联网（参考 Windows / macOS 手册）。',
+        '商业机场为多人共享出口，切勿高频开启短间隔自动跳线，IP 频繁跳转更容易触发人机验证。',
+      ]}
+      linkHref="/tools/"
+      linkLabel="前往 6 款决策计算工具与兼容性查询"
+    />
+  </div>
+</CategoryLayout>
+
+<script>
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ai-cat]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-ai-item]'));
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.aiCat || '全部';
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      cards.forEach((c) => {
+        c.hidden = cat !== '全部' && c.dataset.cat !== cat;
+      });
+    });
+  });
+</script>
+
+<style>
+  .ai-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .ai-tab {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .ai-tab.is-active {
+    background: var(--color-deep-sea);
+    color: var(--color-yellow);
+    border-color: var(--color-deep-sea);
+  }
+
+  .ai-card {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-top: 3px solid var(--cat-speedlab-accent);
+  }
+
+  .ai-card__cat {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-indigo);
+    color: #2E284B;
+    margin-bottom: 6px;
+  }
+
+  .ai-card__top h3 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .ai-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .ai-card__note {
+    font-size: var(--text-xs);
+    padding: 8px 10px;
+    border-radius: var(--radius-xs);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+  }
+
+  .ai-card__actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ai-card__actions .btn {
+    flex: 1 1 auto;
+  }
+</style>

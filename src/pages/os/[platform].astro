@@ -1,0 +1,252 @@
+---
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import { OS_PLATFORMS, type OsPlatformGuide } from '@data/platforms';
+import { PROXY_CLIENTS } from '@data/clients';
+import type { FaqItem } from '@data/faq';
+
+export function getStaticPaths() {
+  return OS_PLATFORMS.map((guide) => ({
+    params: { platform: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: OsPlatformGuide;
+}
+
+const { guide } = Astro.props;
+const matchedClients = PROXY_CLIENTS.filter((c) => c.platforms.includes(guide.clientMatchName));
+const faqItems: FaqItem[] = guide.faq.map((f) => ({
+  question: f.question,
+  answer: f.answer,
+  category: `${guide.name} 手册`,
+}));
+---
+
+<CategoryLayout
+  title={guide.headline}
+  description={guide.description}
+  theme="tutorials"
+  eyebrow={`六端使用手册 · ${guide.name}`}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '全端手册总览', href: '/tutorials/' },
+    { label: `${guide.name} 手册` },
+  ]}
+  stats={[
+    { label: '目标系统', value: guide.name },
+    { label: '适配客户端', value: `${matchedClients.length} 款官方工具` },
+    { label: '推荐分流', value: 'Rule 规则模式' },
+    { label: '软件安全', value: '仅官方发布源' },
+  ]}
+  faqItems={faqItems}
+>
+  <nav class="os-switcher atlas-card" aria-label="切换操作系统手册">
+    {OS_PLATFORMS.map((p) => (
+      <a
+        href={`/os/${p.slug}/`}
+        class={`os-pill ${p.slug === guide.slug ? 'is-active' : ''}`}
+      >
+        {p.name} 手册
+      </a>
+    ))}
+  </nav>
+
+  <section class="os-section">
+    <h2 class="os-heading">{guide.name} 推荐客户端列表（{matchedClients.length} 款）</h2>
+    <div class="grid-3">
+      {matchedClients.map((client) => (
+        <article class="atlas-card atlas-card--interactive os-client-card">
+          <div class="os-client-card__head">
+            <h3>{client.name}</h3>
+            <span>{client.license}</span>
+          </div>
+          <p class="os-client-card__desc">{client.summary}</p>
+          <div class="os-client-card__protos">
+            {client.protocols.map((proto) => (
+              <span>{proto}</span>
+            ))}
+          </div>
+          <div class="os-client-card__actions">
+            <a class="btn btn--primary" href={`/tutorials/${client.slug}/`}>配置教程</a>
+            <a class="btn btn--outline" href={client.officialUrl} target="_blank" rel="nofollow noopener noreferrer">官方仓库 ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="os-section">
+    <h2 class="os-heading">{guide.name} 四步规范配置流程</h2>
+    <div class="grid-2">
+      {guide.steps.map((step) => (
+        <div class="atlas-card os-step-card">
+          <h3>{step.title}</h3>
+          <p>{step.detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="os-section">
+    <div class="atlas-card os-tips-box">
+      <h2 class="os-heading" style="margin-bottom: var(--space-3);">{guide.name} 专属排错与安全要点</h2>
+      <ul>
+        {guide.tips.map((tip) => (
+          <li>{tip}</li>
+        ))}
+      </ul>
+      <div class="os-tips-actions">
+        <a class="btn btn--primary" href="/wiki/subscription-failed-fix/">订阅失败排查 →</a>
+        <a class="btn btn--outline" href="/wiki/dns-error-fix/">DNS 污染与残留排查</a>
+        <a class="btn btn--outline" href="/rankings/">查看 23 家榜单排行</a>
+      </div>
+    </div>
+  </section>
+</CategoryLayout>
+
+<style>
+  .os-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .os-pill {
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-secondary);
+  }
+
+  .os-pill:hover {
+    border-color: var(--color-brand-blue);
+    color: var(--color-deep-sea);
+  }
+
+  .os-pill.is-active {
+    background: var(--color-deep-sea);
+    color: var(--color-yellow);
+    border-color: var(--color-deep-sea);
+  }
+
+  .os-section {
+    margin-bottom: var(--space-8);
+  }
+
+  .os-heading {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: var(--space-4);
+  }
+
+  .os-client-card {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-top: 3px solid var(--cat-tech-accent);
+  }
+
+  .os-client-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .os-client-card__head h3 {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+  }
+
+  .os-client-card__head span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint-green);
+    color: #264633;
+  }
+
+  .os-client-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .os-client-card__protos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .os-client-card__protos span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: var(--radius-xs);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-deep-sea);
+  }
+
+  .os-client-card__actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+  }
+
+  .os-client-card__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .os-step-card {
+    padding: var(--space-5);
+    border-left: 4px solid var(--color-brand-blue);
+  }
+
+  .os-step-card h3 {
+    font-size: var(--text-base);
+    font-weight: 800;
+    color: var(--color-deep-sea);
+    margin-bottom: 6px;
+  }
+
+  .os-step-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-normal);
+  }
+
+  .os-tips-box {
+    padding: var(--space-6);
+    background: var(--color-tint-blue);
+    border-color: color-mix(in srgb, var(--color-brand-blue) 26%, var(--color-border));
+  }
+
+  .os-tips-box ul {
+    display: grid;
+    gap: 8px;
+    padding-left: var(--space-4);
+    list-style: disc;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+    line-height: var(--leading-normal);
+  }
+
+  .os-tips-actions {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

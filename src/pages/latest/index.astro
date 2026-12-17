@@ -1,0 +1,175 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryLayout from '@layouts/CategoryLayout.astro';
+import TopicCard from '@components/content/TopicCard.astro';
+import Pagination from '@components/ui/Pagination.astro';
+import type { SectionThemeKey } from '@utils/theme';
+
+const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+  getCollection('guides'),
+  getCollection('reviews'),
+  getCollection('tutorials'),
+  getCollection('tech'),
+  getCollection('wiki'),
+]);
+
+type FeedItem = {
+  kind: 'reviews' | 'guides' | 'tutorials' | 'tech' | 'wiki';
+  title: string;
+  description: string;
+  href: string;
+  theme: SectionThemeKey;
+  badgeText: string;
+  updatedDate: string;
+  readingTime: string;
+  tags: string[];
+};
+
+const allFeed: FeedItem[] = [
+  ...reviews.map((r) => ({
+    kind: 'reviews' as const,
+    title: r.data.title,
+    description: r.data.description,
+    href: `/reviews/${r.id}/`,
+    theme: 'reviews' as const,
+    badgeText: `${r.data.brandName}评测`,
+    updatedDate: r.data.updatedDate,
+    readingTime: r.data.readingTime,
+    tags: r.data.tags || [],
+  })),
+  ...guides.map((g) => ({
+    kind: 'guides' as const,
+    title: g.data.title,
+    description: g.data.description,
+    href: `/guides/${g.id}/`,
+    theme: g.data.section,
+    badgeText: g.data.categoryLabel,
+    updatedDate: g.data.updatedDate,
+    readingTime: g.data.readingTime,
+    tags: g.data.tags,
+  })),
+  ...tutorials.map((t) => ({
+    kind: 'tutorials' as const,
+    title: t.data.title,
+    description: t.data.description,
+    href: `/tutorials/${t.id}/`,
+    theme: 'tutorials' as const,
+    badgeText: t.data.categoryLabel,
+    updatedDate: t.data.updatedDate,
+    readingTime: t.data.readingTime,
+    tags: t.data.tags,
+  })),
+  ...tech.map((t) => ({
+    kind: 'tech' as const,
+    title: t.data.title,
+    description: t.data.description,
+    href: `/tech/${t.id}/`,
+    theme: 'tech' as const,
+    badgeText: t.data.categoryLabel,
+    updatedDate: t.data.updatedDate,
+    readingTime: t.data.readingTime,
+    tags: t.data.tags,
+  })),
+  ...wiki.map((w) => ({
+    kind: 'wiki' as const,
+    title: w.data.title,
+    description: w.data.description,
+    href: `/wiki/${w.id}/`,
+    theme: 'wiki' as const,
+    badgeText: w.data.categoryLabel,
+    updatedDate: w.data.updatedDate,
+    readingTime: w.data.readingTime,
+    tags: w.data.tags,
+  })),
+].sort((a, b) => b.updatedDate.localeCompare(a.updatedDate));
+---
+
+<CategoryLayout
+  title="最新发布流 — 全站 101 篇评测、指南与技术文档更新"
+  description="按更新时间汇集机场 Atlas 全站深度评测、选购指南、客户端教程、专线技术分析与故障排错词条，支持按栏目实时过滤。"
+  theme="reviews"
+  eyebrow="情报与工具 · 最新发布流"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '最新发布流' }]}
+  stats={[
+    { label: '全站文章总数', value: `${allFeed.length} 篇` },
+    { label: '独立评测', value: `${reviews.length} 篇` },
+    { label: '专题与测速指南', value: `${guides.length} 篇` },
+    { label: '教程 / 技术 / 百科', value: `${tutorials.length + tech.length + wiki.length} 篇` },
+  ]}
+>
+  <div class="latest-filters atlas-card" data-latest-toolbar>
+    <button type="button" class="ranking-tab is-active" data-latest-kind="all">全部 ({allFeed.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="reviews">独立评测 ({reviews.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="guides">专题指南 ({guides.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="tech">专线技术 ({tech.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="tutorials">客户端教程 ({tutorials.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="wiki">百科排错 ({wiki.length})</button>
+  </div>
+
+  <div class="grid-3" id="latest-feed-grid">
+    {allFeed.map((item) => (
+      <div data-latest-item data-kind={item.kind}>
+        <TopicCard
+          title={item.title}
+          description={item.description}
+          href={item.href}
+          theme={item.theme}
+          badgeText={item.badgeText}
+          metaText={`${item.updatedDate} · ${item.readingTime}`}
+          tags={item.tags}
+        />
+      </div>
+    ))}
+  </div>
+
+  <Pagination totalItems={allFeed.length} pageSize={12} rootSelector="#latest-feed-grid" itemSelector="[data-latest-item]" />
+</CategoryLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-latest-kind]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-latest-item]'));
+  const pager = document.querySelector<HTMLElement>('[data-pagination-controls]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const kind = tab.dataset.latestKind || 'all';
+      tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+      if (kind === 'all') {
+        if (pager) pager.hidden = false;
+        const activePage = pager?.querySelector<HTMLButtonElement>('[data-page-goto="1"]');
+        activePage?.click();
+      } else {
+        if (pager) pager.hidden = true;
+        items.forEach((el) => {
+          el.hidden = el.dataset.kind !== kind;
+        });
+      }
+    });
+  });
+</script>
+
+<style>
+  .latest-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .ranking-tab {
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .ranking-tab.is-active {
+    background: var(--color-deep-sea);
+    color: var(--color-yellow);
+    border-color: var(--color-deep-sea);
+  }
+</style>

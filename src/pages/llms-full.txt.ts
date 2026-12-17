@@ -37,8 +37,11 @@ export const GET: APIRoute = async () => {
         '',
       ].join('\n');
     }),
-    '## 2. Interactive Decision Tools',
+    '## 2. Interactive Decision Tools, Intelligence & 6 OS Handbooks',
     `- [机场 Atlas 决策工具箱（6 款工具：价格计算器 / 流量计算器 / 预算直选器 / 品牌横向对比 / 客户端兼容性查询 / 机场筛选器）](${SITE_CONFIG.url}/tools/)`,
+    `- [AI 工具导航（18 款常用 AI 服务与节点地区建议）](${SITE_CONFIG.url}/ai-tools/)`,
+    `- [近期热搜词](${SITE_CONFIG.url}/hot-search/) | [最新发布流](${SITE_CONFIG.url}/latest/)`,
+    `- [Windows 手册](${SITE_CONFIG.url}/os/windows/) | [macOS 手册](${SITE_CONFIG.url}/os/macos/) | [Linux 手册](${SITE_CONFIG.url}/os/linux/) | [iOS 手册](${SITE_CONFIG.url}/os/ios/) | [Android 手册](${SITE_CONFIG.url}/os/android/) | [iPadOS 手册](${SITE_CONFIG.url}/os/ipados/)`,
     '',
     '## 3. Editorial Guides, Reviews, Tutorials, Tech & Wiki',
     '',

@@ -18,7 +18,7 @@ export const SPEEDLAB_METRICS: RegionalTelemetry[] = [
     peakSpeedMbps: 780,
     packetLoss: '0.18%',
     stabilityScore: 98,
-    color: '#2878C8',
+    color: '#C98A1C',
   },
   {
     region: '日本东京 · JP',
@@ -58,7 +58,7 @@ export const SPEEDLAB_METRICS: RegionalTelemetry[] = [
     peakSpeedMbps: 430,
     packetLoss: '0.45%',
     stabilityScore: 92,
-    color: '#5B6ED8',
+    color: '#685483',
   },
   {
     region: '欧洲法兰克福 · EU',
