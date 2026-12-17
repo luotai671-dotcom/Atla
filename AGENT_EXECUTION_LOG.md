@@ -55,3 +55,14 @@
 - **三栏布局与全新导航**：新增 `RightSidebar.astro`（`>=1360px` 启用三栏布局），左侧栏更新为 4 组 24 项全新命名（图鉴主览、线路与协议、情报与工具、六端使用手册），顶栏精简为 9 项单行导航；保留 `23` 家固定排位、`101` 篇 MDX、官网直达外链（无 `/go/`）及 `file://` 本地浏览兼容。
 - **新增 9 个真实页面**：上线 `/hot-search/`（12 项近期热搜）、`/latest/`（101 篇更新时间流与分类过滤分页）、`/ai-tools/`（18 款常用 AI 工具导航与地区建议）及 `/os/{windows,macos,linux,ios,android,ipados}/` 六大系统使用手册。
 - **全量构建与双栖验收**：清理重建产出 `434` 个 HTML 页面（Pagefind 索引 `433` 页 / `42,584` 词）；`npm run check`（`97` 文件 `0` 错误）、7 项静态校验脚本、`npm run verify:runtime`（43 端点 `200 OK`、双端 16 路由 `0` 溢出、`rightRailWidth: 280`）以及根目录 `file://.../index.html` 无头浏览器截图实测全部通过；生成 `AGENT_REBRAND_REPORT.md` 并完成本地 Git 提交。
+
+---
+
+## 2026-12-18 — 全站内容扩充第二阶段（19 篇新专题 + AI 工具深度页 + 六端兼容矩阵）
+
+- **新增 19 篇原创 MDX（全站增至 120 篇）**：
+  - `guides/` 新增 `8` 篇（增至 `46` 篇）：`2027-airport-recommend`、`2027-cheap-airport-value`、`one-fen-airport-risks`、`non-expiring-traffic-airports`、`quarterly-yearly-airport-plans`、`airport-coupon-codes-guide`（集成 `<CouponDirectory />` 实时读取 16 家真实优惠码）、`established-airport-selection`、`airport-directory-and-proxy-guide`。
+  - `tech/` 新增 `5` 篇（增至 `21` 篇）：`vless-protocol-deep-dive`、`reality-xtls-tech`、`node-distribution-architecture`、`clash-compatibility-guide`、`client-config-and-troubleshooting`（含实操 YAML 配置与十大故障对照）。
+  - `ai-tools/` 新增 `6` 篇深度专文 + `/ai-tools/[slug].astro` 动态详情页：`chatgpt`、`claude`、`gemini`、`cursor`、`github-copilot`、`perplexity`。
+- **六大系统手册增强 & 发现同步**：为 `/os/{windows,macos,linux,ios,android,ipados}/` 补全客户端协议矩阵、YAML/CLI 配置骨架与排错对照表；同步扩展 `src/data/keywords.ts` 至 `146` 条映射，以及 `/sitemap.xml`、`/llms-full.txt`、`/search-index.json`、`/tags/` 与 `/latest/`。
+- **全量构建与验收**：清理重建产出 `519` 个静态 HTML（Pagefind `518` 页 / `48,568` 词，`SYNC-ROOT-ENTRY PASSED`）；`npm run check`（`99` 文件 `0` 错误）、7 项静态校验脚本（`120` 篇最大相似度 `8.15%`、`723` 个直达推广锚点、`0` `/go/`、`518` 条 Sitemap URL）与 `npm run verify:runtime`（`46` 端点 `200 OK`、双端 `19` 路由零溢出零异常）全过；生成 `AGENT_CONTENT_EXPANSION_REPORT.md` 并完成本地 Git 提交。

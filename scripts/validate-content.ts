@@ -22,6 +22,7 @@ const MIN_LENGTHS: Record<string, number> = {
   tech: 1500,
   guides: 1200,
   wiki: 1200,
+  'ai-tools': 1200,
 };
 
 function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string; extraRenderedText: string } {

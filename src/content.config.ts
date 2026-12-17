@@ -86,4 +86,8 @@ export const collections = {
     loader: glob({ pattern: '**/*.mdx', base: './src/content/wiki' }),
     schema: articleSchema,
   }),
+  aiTools: defineCollection({
+    loader: glob({ pattern: '**/*.mdx', base: './src/content/ai-tools' }),
+    schema: articleSchema,
+  }),
 };

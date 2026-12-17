@@ -5,12 +5,13 @@ import TopicCard from '@components/content/TopicCard.astro';
 import type { SectionThemeKey } from '@utils/theme';
 
 export async function getStaticPaths() {
-  const [guides, tutorials, tech, wiki, reviews] = await Promise.all([
+  const [guides, tutorials, tech, wiki, reviews, aiTools] = await Promise.all([
     getCollection('guides'),
     getCollection('tutorials'),
     getCollection('tech'),
     getCollection('wiki'),
     getCollection('reviews'),
+    getCollection('aiTools'),
   ]);
 
   type TagEntry = {
@@ -90,6 +91,19 @@ export async function getStaticPaths() {
         href: `/reviews/${item.id}/`,
         theme: 'reviews',
         badgeText: `${item.data.brandName}评测`,
+        metaText: item.data.readingTime,
+        tags: item.data.tags || [],
+      });
+    }
+  }
+  for (const item of aiTools) {
+    for (const t of item.data.tags || []) {
+      push(t, {
+        title: item.data.title,
+        description: item.data.description,
+        href: `/ai-tools/${item.id}/`,
+        theme: 'speedlab',
+        badgeText: item.data.categoryLabel,
         metaText: item.data.readingTime,
         tags: item.data.tags || [],
       });

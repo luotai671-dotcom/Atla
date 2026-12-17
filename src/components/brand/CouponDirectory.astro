@@ -1,0 +1,69 @@
+---
+import { getOrderedServices } from '@data/brands';
+import CouponCopy from '@components/brand/CouponCopy.astro';
+import BrandDirectLink from '@components/brand/BrandDirectLink.astro';
+
+const services = getOrderedServices();
+const couponBrands = services.filter((s) => Boolean(s.coupon));
+const noCouponBrands = services.filter((s) => !s.coupon);
+---
+
+<div class="coupon-dir-wrap">
+  <div class="table-scroll">
+    <table class="coupon-dir-table">
+      <thead>
+        <tr>
+          <th>排位</th>
+          <th>品牌名称</th>
+          <th>起步月付</th>
+          <th>线路架构</th>
+          <th>优惠码（点击复制）</th>
+          <th>官网直达</th>
+        </tr>
+      </thead>
+      <tbody>
+        {couponBrands.map((s) => (
+          <tr>
+            <td><strong>#{s.rank}</strong></td>
+            <td><a href={`/brands/${s.id}/`}><strong>{s.name}</strong></a></td>
+            <td>¥{s.priceStart ?? '-'}/{s.billingUnit ?? '月'}</td>
+            <td>{s.lineType ?? '待核实'}</td>
+            <td><CouponCopy coupon={s.coupon} brandName={s.name} /></td>
+            <td><BrandDirectLink id={s.id} label="立即访问官网" /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="coupon-dir-note">
+    说明：其余 {noCouponBrands.length} 家品牌（{noCouponBrands.map((b) => b.name).join('、')}）当前公开资料暂未提供常驻优惠码（字段为 <code>null</code>），购买时请以各品牌官网结账页为准。
+  </p>
+</div>
+
+<style>
+  .coupon-dir-wrap {
+    margin-block: var(--space-5);
+  }
+  .coupon-dir-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  .coupon-dir-table th {
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .coupon-dir-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .coupon-dir-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+</style>

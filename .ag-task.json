@@ -180,5 +180,21 @@
     "newHubRoutes": 9,
     "totalHtmlPages": 434,
     "completedAt": "2026-12-18T01:03:00+08:00"
+  },
+  "contentExpansionPhase2": {
+    "addedMdxArticles": 19,
+    "totalMdxArticles": 120,
+    "collections": {
+      "guides": 46,
+      "reviews": 23,
+      "tech": 21,
+      "tutorials": 12,
+      "wiki": 12,
+      "aiTools": 6
+    },
+    "keywordsMapped": 146,
+    "totalHtmlPages": 519,
+    "maxPairwiseSimilarity": "8.15%",
+    "completedAt": "2026-12-18T01:12:00+08:00"
   }
 }

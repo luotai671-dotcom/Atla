@@ -78,6 +78,40 @@ const faqItems: FaqItem[] = guide.faq.map((f) => ({
   </section>
 
   <section class="os-section">
+    <h2 class="os-heading">{guide.name} 客户端协议与兼容性矩阵对比</h2>
+    <div class="table-scroll">
+      <table class="os-matrix-table">
+        <thead>
+          <tr>
+            <th>客户端名称</th>
+            <th>授权方式</th>
+            <th>VLESS</th>
+            <th>Reality</th>
+            <th>Hysteria 2</th>
+            <th>Trojan</th>
+            <th>Shadowsocks</th>
+            <th>详细教程</th>
+          </tr>
+        </thead>
+        <tbody>
+          {matchedClients.map((c) => (
+            <tr>
+              <td><strong>{c.name}</strong></td>
+              <td>{c.license}</td>
+              <td>{c.protocols.includes('VLESS') ? '支持' : '-'}</td>
+              <td>{c.protocols.includes('Reality') ? '支持' : '-'}</td>
+              <td>{c.protocols.includes('Hysteria 2') ? '支持' : '-'}</td>
+              <td>{c.protocols.includes('Trojan') ? '支持' : '-'}</td>
+              <td>{c.protocols.includes('Shadowsocks') ? '支持' : '-'}</td>
+              <td><a href={`/tutorials/${c.slug}/`}>查看教程 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="os-section">
     <h2 class="os-heading">{guide.name} 四步规范配置流程</h2>
     <div class="grid-2">
       {guide.steps.map((step) => (
@@ -86,6 +120,61 @@ const faqItems: FaqItem[] = guide.faq.map((f) => ({
           <p>{step.detail}</p>
         </div>
       ))}
+    </div>
+  </section>
+
+  <section class="os-section">
+    <div class="atlas-card os-config-box">
+      <h2 class="os-heading" style="margin-bottom: var(--space-2);">{guide.name} 快速配置参考骨架</h2>
+      <p class="os-config-note">
+        核心原则：保持 <code>Rule</code> 规则分流（国内直连、海外走专线），并把 AI 工具域名（ChatGPT / Claude / Gemini）单独指向日本、新加坡或美国节点；终端需命令行走代理时可按本地端口注入环境变量。
+      </p>
+      <pre><code>{`mode: rule
+mixed-port: 7897
+rules:
+  - DOMAIN-SUFFIX,openai.com,AI-US-JP-SG
+  - DOMAIN-SUFFIX,anthropic.com,AI-US-JP-SG
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+# 终端临时代理示例（Windows PowerShell / macOS & Linux zsh）：
+# $env:HTTPS_PROXY="http://127.0.0.1:7897"  |  export https_proxy=http://127.0.0.1:7897`}</code></pre>
+    </div>
+  </section>
+
+  <section class="os-section">
+    <h2 class="os-heading">{guide.name} 常见故障速查对照表</h2>
+    <div class="table-scroll">
+      <table class="os-matrix-table">
+        <thead>
+          <tr>
+            <th>常见症状</th>
+            <th>首要排查方向</th>
+            <th>解决方案手册</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>导入订阅失败 / YAML 解析错误</td>
+            <td>关闭死代理直连刷新，或核对订阅格式与 UA 设置</td>
+            <td><a href="/wiki/subscription-failed-fix/">订阅失败排查 →</a></td>
+          </tr>
+          <tr>
+            <td>节点全部测速 Timeout 超时</td>
+            <td>立即同步系统北京时间（误差须小于 30 秒）并升级内核</td>
+            <td><a href="/wiki/node-timeout-fix/">节点超时排查 →</a></td>
+          </tr>
+          <tr>
+            <td>浏览器行但终端 / IDE 无法联网</td>
+            <td>安装服务权限并打开 TUN 虚拟网卡模式</td>
+            <td><a href="/wiki/tun-mode-guide/">TUN 模式配置 →</a></td>
+          </tr>
+          <tr>
+            <td>关掉软件后国内网页反而打不开</td>
+            <td>关闭残留系统代理开关并刷新系统与浏览器 DNS 缓存</td>
+            <td><a href="/wiki/dns-error-fix/">DNS 错误修复 →</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -248,5 +337,53 @@ const faqItems: FaqItem[] = guide.faq.map((f) => ({
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .os-matrix-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .os-matrix-table th,
+  .os-matrix-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .os-matrix-table th {
+    background: var(--color-surface-muted);
+    color: var(--color-deep-sea);
+    font-weight: 800;
+  }
+
+  .os-matrix-table a {
+    color: var(--color-brand-blue);
+    font-weight: 700;
+  }
+
+  .os-config-box {
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .os-config-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .os-config-box pre {
+    margin: 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-deep-sea);
+    color: #F5F1EA;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
   }
 </style>

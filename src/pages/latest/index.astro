@@ -5,16 +5,17 @@ import TopicCard from '@components/content/TopicCard.astro';
 import Pagination from '@components/ui/Pagination.astro';
 import type { SectionThemeKey } from '@utils/theme';
 
-const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+const [guides, reviews, tutorials, tech, wiki, aiTools] = await Promise.all([
   getCollection('guides'),
   getCollection('reviews'),
   getCollection('tutorials'),
   getCollection('tech'),
   getCollection('wiki'),
+  getCollection('aiTools'),
 ]);
 
 type FeedItem = {
-  kind: 'reviews' | 'guides' | 'tutorials' | 'tech' | 'wiki';
+  kind: 'reviews' | 'guides' | 'tutorials' | 'tech' | 'wiki' | 'aiTools';
   title: string;
   description: string;
   href: string;
@@ -81,12 +82,23 @@ const allFeed: FeedItem[] = [
     readingTime: w.data.readingTime,
     tags: w.data.tags,
   })),
+  ...aiTools.map((a) => ({
+    kind: 'aiTools' as const,
+    title: a.data.title,
+    description: a.data.description,
+    href: `/ai-tools/${a.id}/`,
+    theme: 'speedlab' as const,
+    badgeText: a.data.categoryLabel,
+    updatedDate: a.data.updatedDate,
+    readingTime: a.data.readingTime,
+    tags: a.data.tags,
+  })),
 ].sort((a, b) => b.updatedDate.localeCompare(a.updatedDate));
 ---
 
 <CategoryLayout
-  title="最新发布流 — 全站 101 篇评测、指南与技术文档更新"
-  description="按更新时间汇集机场 Atlas 全站深度评测、选购指南、客户端教程、专线技术分析与故障排错词条，支持按栏目实时过滤。"
+  title={`最新发布流 — 全站 ${allFeed.length} 篇评测、指南与技术文档更新`}
+  description="按更新时间汇集机场 Atlas 全站深度评测、选购指南、客户端教程、专线技术分析、AI 工具指南与故障排错词条，支持按栏目实时过滤。"
   theme="reviews"
   eyebrow="情报与工具 · 最新发布流"
   breadcrumbs={[{ label: '首页', href: '/' }, { label: '最新发布流' }]}
@@ -94,7 +106,7 @@ const allFeed: FeedItem[] = [
     { label: '全站文章总数', value: `${allFeed.length} 篇` },
     { label: '独立评测', value: `${reviews.length} 篇` },
     { label: '专题与测速指南', value: `${guides.length} 篇` },
-    { label: '教程 / 技术 / 百科', value: `${tutorials.length + tech.length + wiki.length} 篇` },
+    { label: '技术 / 教程 / AI / 百科', value: `${tutorials.length + tech.length + wiki.length + aiTools.length} 篇` },
   ]}
 >
   <div class="latest-filters atlas-card" data-latest-toolbar>
@@ -104,6 +116,7 @@ const allFeed: FeedItem[] = [
     <button type="button" class="ranking-tab" data-latest-kind="tech">专线技术 ({tech.length})</button>
     <button type="button" class="ranking-tab" data-latest-kind="tutorials">客户端教程 ({tutorials.length})</button>
     <button type="button" class="ranking-tab" data-latest-kind="wiki">百科排错 ({wiki.length})</button>
+    <button type="button" class="ranking-tab" data-latest-kind="aiTools">AI 工具 ({aiTools.length})</button>
   </div>
 
   <div class="grid-3" id="latest-feed-grid">

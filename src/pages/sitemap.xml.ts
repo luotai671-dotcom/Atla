@@ -14,16 +14,17 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+  const [guides, reviews, tutorials, tech, wiki, aiTools] = await Promise.all([
     getCollection('guides'),
     getCollection('reviews'),
     getCollection('tutorials'),
     getCollection('tech'),
     getCollection('wiki'),
+    getCollection('aiTools'),
   ]);
 
   const tagSet = new Set<string>();
-  for (const item of [...guides, ...reviews, ...tutorials, ...tech, ...wiki]) {
+  for (const item of [...guides, ...reviews, ...tutorials, ...tech, ...wiki, ...aiTools]) {
     for (const tag of item.data.tags || []) {
       if (tag && !/[\\/:*?"<>|]/.test(tag)) {
         tagSet.add(tag);
@@ -95,6 +96,12 @@ export const GET: APIRoute = async () => {
       lastmod: w.data.updatedDate || today,
       changefreq: 'monthly',
       priority: '0.7',
+    })),
+    ...aiTools.map((a) => ({
+      loc: buildCanonicalUrl(`/ai-tools/${a.id}/`),
+      lastmod: a.data.updatedDate || today,
+      changefreq: 'weekly',
+      priority: '0.8',
     })),
     ...[...tagSet].map((tag) => ({
       loc: buildCanonicalUrl(`/tags/${encodeURIComponent(tag)}/`),

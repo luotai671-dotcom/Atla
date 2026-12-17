@@ -136,6 +136,26 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "section": "faq"
   },
   {
+    "keyword": "2027机场推荐",
+    "url": "/guides/2027-airport-recommend/",
+    "section": "rankings"
+  },
+  {
+    "keyword": "2027便宜机场",
+    "url": "/guides/2027-cheap-airport-value/",
+    "section": "budget"
+  },
+  {
+    "keyword": "机场优惠码",
+    "url": "/guides/airport-coupon-codes-guide/",
+    "section": "rankings"
+  },
+  {
+    "keyword": "机场导航指南",
+    "url": "/guides/airport-directory-and-proxy-guide/",
+    "section": "rankings"
+  },
+  {
     "keyword": "机场排名",
     "url": "/guides/airport-ranking-guide/",
     "section": "rankings"
@@ -164,6 +184,11 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "keyword": "下载速度",
     "url": "/guides/download-speed-guide/",
     "section": "speedlab"
+  },
+  {
+    "keyword": "老牌机场推荐",
+    "url": "/guides/established-airport-selection/",
+    "section": "rankings"
   },
   {
     "keyword": "免费机场替代方案",
@@ -271,8 +296,18 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "section": "speedlab"
   },
   {
+    "keyword": "不限时机场",
+    "url": "/guides/non-expiring-traffic-airports/",
+    "section": "budget"
+  },
+  {
     "keyword": "一分机场推荐",
     "url": "/guides/one-fen-airport-recommend/",
+    "section": "oneyuan"
+  },
+  {
+    "keyword": "一分机场风险",
+    "url": "/guides/one-fen-airport-risks/",
     "section": "oneyuan"
   },
   {
@@ -294,6 +329,11 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "keyword": "晚高峰测速",
     "url": "/guides/peak-hour-speed-test/",
     "section": "speedlab"
+  },
+  {
+    "keyword": "季付年付机场",
+    "url": "/guides/quarterly-yearly-airport-plans/",
+    "section": "budget"
   },
   {
     "keyword": "机场测速报告",
@@ -511,6 +551,16 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "section": "tech"
   },
   {
+    "keyword": "Clash兼容性指南",
+    "url": "/tech/clash-compatibility-guide/",
+    "section": "tech"
+  },
+  {
+    "keyword": "客户端配置与故障排查",
+    "url": "/tech/client-config-and-troubleshooting/",
+    "section": "tech"
+  },
+  {
     "keyword": "直连线路对比",
     "url": "/tech/direct-line-guide/",
     "section": "tech"
@@ -546,6 +596,11 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "section": "tech"
   },
   {
+    "keyword": "节点分布与网络架构",
+    "url": "/tech/node-distribution-architecture/",
+    "section": "tech"
+  },
+  {
     "keyword": "节点延迟测试原理",
     "url": "/tech/node-latency-tech/",
     "section": "tech"
@@ -553,6 +608,11 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   {
     "keyword": "网络丢包率分析",
     "url": "/tech/packet-loss-tech/",
+    "section": "tech"
+  },
+  {
+    "keyword": "Reality技术原理",
+    "url": "/tech/reality-xtls-tech/",
     "section": "tech"
   },
   {
@@ -573,6 +633,11 @@ export const KEYWORD_MAP: KeywordEntry[] = [
   {
     "keyword": "Trojan协议原理",
     "url": "/tech/trojan-protocol/",
+    "section": "tech"
+  },
+  {
+    "keyword": "VLESS协议详解",
+    "url": "/tech/vless-protocol-deep-dive/",
     "section": "tech"
   },
   {
@@ -639,5 +704,35 @@ export const KEYWORD_MAP: KeywordEntry[] = [
     "keyword": "流媒体与AI访问指南",
     "url": "/wiki/unlock-streaming-guide/",
     "section": "wiki"
+  },
+  {
+    "keyword": "ChatGPT使用指南",
+    "url": "/ai-tools/chatgpt/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "Claude使用指南",
+    "url": "/ai-tools/claude/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "Cursor使用指南",
+    "url": "/ai-tools/cursor/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "Gemini使用指南",
+    "url": "/ai-tools/gemini/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "GitHubCopilot指南",
+    "url": "/ai-tools/github-copilot/",
+    "section": "ai-tools"
+  },
+  {
+    "keyword": "Perplexity使用指南",
+    "url": "/ai-tools/perplexity/",
+    "section": "ai-tools"
   }
 ];

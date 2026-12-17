@@ -1,0 +1,66 @@
+---
+title: "XTLS-Reality 技术原理解析：零自签证书、SNI 借壳与主动探测对抗"
+description: "深度拆解 Reality 协议如何在不采购节点域名和 SSL 证书的前提下完成可信 TLS 1.3 握手，并把非授权探针透明转发至真实目标网站。"
+categoryLabel: "网络技术"
+primaryKeyword: "Reality技术原理"
+directAnswer: "Reality 是 XTLS 团队推出的下一代 TLS 抗探测封装机制。它取消了服务端自购域名与 SSL 证书的需求，改用非对称密钥签名在 TLS ClientHello 的 Random/SessionId 隐蔽字段完成鉴权；合法流量直接通入代理隧道，非法探测与直接访问则无缝回落（Steal）高信誉大站的真实证书与网页响应。"
+publishDate: "2026-12-18"
+updatedDate: "2026-12-18"
+readingTime: "9 分钟"
+tags: ["Reality", "XTLS", "SNI伪装", "抗探测"]
+featured: false
+faq:
+  - question: "开启 Reality 借用外部高信誉网站域名时，对方网站会知道或者配合转发吗？"
+    answer: "完全不需要目标网站知情或配合。Reality 利用的是公网标准 TLS 握手在密钥交换完成前服务器返回证书链的公开物理特征。你的节点服务器充当了一个只在未授权访问时才透明中继的中间转发器，真实目标网站的公共证书由节点实时拉取并转递给外部探测者，只有校验了客户端携带正确公钥签名的合法用户才会被切换进入真实的 VLESS 加密隧道，因此彻底消除了小众廉价域名证书的指纹暴露风险。"
+  - question: "为什么使用 Reality 节点时客户端配置必须强制打开 uTLS（client-fingerprint）？"
+    answer: "因为不同编程语言标准库自带的 TLS ClientHello 指纹特征极其明显——例如直接用 Go 语言原生 crypto/tls 发出的密码套件列表、扩展顺序与真正 Chrome 或 Safari 浏览器的指纹差异很大，极易被现代 DPI 深度包检测网关一眼识别并拦截。通过配置 client-fingerprint: chrome 启用 uTLS 指纹模拟，让握手指纹与主流浏览器高度一致，这是 Reality 能够隐蔽伪装的必要前提。"
+  - question: "商业机场节点在已经接入 IEPL/IPLC 专线的情况下，还有必要关心 Reality 技术吗？"
+    answer: "在商业专线架构中，数据跨越国境的那一段走行于运营商隔离内网，不经过公共互联网边界探针，因此稳定性主要取决于专线带宽余量与入口三网 BGP 质量；不过客户端连接到国内入口节点的前端接入段仍走在公网之上，许多机场与前沿核心（如 Mihomo / sing-box）都在同步支持 Reality 与 VLESS Vision 组合，尤其在海外直连备用节点或防本地复杂宽带特征干扰场景中依然具备极高实战价值。"
+---
+
+在传统加密代理方案里，围绕“证书特征”展开的攻防战曾持续了多年。早期自签证书极易被识别封锁，后来即便申请到了 Let's Encrypt 免费可信域名证书，中间检测设备仍可通过**主动探测（Active Probing）**访问该域名 443 端口，一旦发现后面只是单调的 Nginx 默认欢迎页或反复跳转的套壳博客模板，整体 IP 依旧面临标记风险。**XTLS-Reality** 正是为从根本上终结“服务器伪装像不像真网站”的死循环而生。
+
+## 一、Reality 如何做到“不买域名也能呈现大站真证书”
+
+Reality 的核心思想非常精妙：与其在代理服务器上费力维护一个高仿假网站，不如在遭遇未授权探测时，**实时透明地充当某个真实高信誉目标网站的反向代理中继**。整个握手阶段按以下四步运行：
+
+1. **非对称密钥预处理**：服务端保存一对 X25519 私钥，并把对应的 `PublicKey`（公钥）连同约定的短标识符 `shortId`（1–16 位十六进制字符串）一并下发给合法客户端配置。
+2. **携带隐蔽签名的 ClientHello**：客户端通过 `uTLS` 模拟主流浏览器（如 Chrome）生成标准 TLS 1.3 握手请求，把目标伪装站点（如 `servername`）填入 SNI，并把经过服务端公钥加密协商产生的临时鉴权凭据巧妙嵌入 TLS `SessionId` 字段中发出。
+3. **服务端零痕迹分流**：
+   - **面对合法用户**：服务端用本地私钥解密 `SessionId` 校验通过，确认该连接来自授权客户，立即用自定义服务端握手机制接管通道，直接跑起 VLESS + Vision 加密流；
+   - **面对探针、爬虫或普通浏览器**：`SessionId` 校验失败，Reality 立即悄无声息地把这一路 TCP 字节流原样转发给预设的真实目标大站。探测端收到的证书链、ALPN 参数、网页 HTML 及所有 TLS 错误行为与直连真正大站 **100% 物理一致**。
+
+## 二、目标伪装站（Target / SNI）选择的工程严苛标准
+
+Reality 虽无需买域名，却对借用的目标站有着严格的网络前提要求，选错目标站同样会暴露或导致握手卡顿：
+
+| 筛选条件 | 工程合规标准 | 常见错误选型隐患 |
+| :--- | :--- | :--- |
+| 协议支持门槛 | 必须支持 **TLS 1.3** 与 **HTTP/2 (`h2`)**，不可跳转低版本重定向 | 借用老旧仅支持 TLS 1.2 网站直接触发回落异常 |
+| 链路地理位置 | 目标站最好距离节点或入口机房物理延迟极低（如境内/同城 CDN 或同洲枢纽） | 节点在东京却借用欧洲小站作 SNI，握手转发超时 |
+| 避免干扰节点服务 | 目标站自身不被所在本地网络屏蔽或限流 | 选取已经遭到拦截无法正常访问的境外域名作为 SNI |
+
+## 三、客户端 Reality 配置结构参考（Sing-box / Mihomo 口径）
+
+当订阅文件采用 YAML 风格下发或需要排查客户端解析异常时，完整的 `reality-opts` 包含两个不可缺省的关键参数：`public-key` 与 `short-id`：
+
+```yaml
+proxies:
+  - name: "Atlas-Reality-Demo"
+    type: vless
+    server: 198.51.100.10
+    port: 443
+    uuid: 00000000-0000-0000-0000-000000000000
+    network: tcp
+    tls: true
+    flow: xtls-rprx-vision
+    servername: example.org
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: REPLACE_WITH_SERVER_PUBLIC_KEY
+      short-id: 0123abcd
+```
+
+## 四、技术落地与选型延伸对照
+
+相比单纯的直连抗探测工具，在面对晚高峰跨海骨干拥塞时，协议层伪装并不能替代底层传输物理线路的质量（详细原理可参照[IEPL 与 IPLC 专线技术架构](/tech/iepl-architecture/)及[带宽与线路区别指南](/tech/bandwidth-and-route-diff/)）。用户在选择日常生产力基础设施时，最稳妥的路径是在[机场排行榜](/rankings/)优先挑选采用正规多线 BGP 入口与专线架构且支持 modern VLESS 内核的方案，再用支持 Reality 的直连节点作为极简备份。如果导入包含 `reality-opts` 参数的订阅报错，请优先对照[客户端配置与故障排查指南](/tech/client-config-and-troubleshooting/)核验软件内核版本。

@@ -6,12 +6,13 @@ import { FAQ_ITEMS } from '@data/faq';
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+  const [guides, reviews, tutorials, tech, wiki, aiTools] = await Promise.all([
     getCollection('guides'),
     getCollection('reviews'),
     getCollection('tutorials'),
     getCollection('tech'),
     getCollection('wiki'),
+    getCollection('aiTools'),
   ]);
 
   const lines: string[] = [
@@ -50,6 +51,7 @@ export const GET: APIRoute = async () => {
     ...tutorials.map((t) => `- [Tutorial] ${t.data.title} -> ${SITE_CONFIG.url}/tutorials/${t.id}/`),
     ...tech.map((t) => `- [Tech] ${t.data.title} -> ${SITE_CONFIG.url}/tech/${t.id}/`),
     ...wiki.map((w) => `- [Wiki] ${w.data.title} -> ${SITE_CONFIG.url}/wiki/${w.id}/`),
+    ...aiTools.map((a) => `- [AI Tool] ${a.data.title} -> ${SITE_CONFIG.url}/ai-tools/${a.id}/`),
     '',
     '## 4. Frequently Asked Questions',
     '',

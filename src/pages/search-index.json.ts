@@ -4,12 +4,13 @@ import { getOrderedServices } from '@data/brands';
 
 export const GET: APIRoute = async () => {
   const services = getOrderedServices();
-  const [guides, reviews, tutorials, tech, wiki] = await Promise.all([
+  const [guides, reviews, tutorials, tech, wiki, aiTools] = await Promise.all([
     getCollection('guides'),
     getCollection('reviews'),
     getCollection('tutorials'),
     getCollection('tech'),
     getCollection('wiki'),
+    getCollection('aiTools'),
   ]);
 
   const docs = [
@@ -180,6 +181,13 @@ export const GET: APIRoute = async () => {
       description: w.data.description,
       category: '知识百科',
       keywords: w.data.tags.join(' '),
+    })),
+    ...aiTools.map((a) => ({
+      title: a.data.title,
+      url: `/ai-tools/${a.id}/`,
+      description: a.data.description,
+      category: 'AI 工具指南',
+      keywords: `${a.data.primaryKeyword ?? ''} ${a.data.tags.join(' ')}`,
     })),
   ];
 

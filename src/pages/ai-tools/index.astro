@@ -4,6 +4,7 @@ import RiskCallout from '@components/ui/RiskCallout.astro';
 import { AI_TOOLS } from '@data/aiTools';
 
 const categories = ['全部', '对话大模型', 'AI 编程开发', '图像与视频', '写作与科研', '效率与语音'];
+const detailSlugs = new Set(['chatgpt', 'claude', 'gemini', 'cursor', 'github-copilot', 'perplexity']);
 ---
 
 <CategoryLayout
@@ -47,7 +48,11 @@ const categories = ['全部', '对话大模型', 'AI 编程开发', '图像与�
           >
             访问官网 ↗
           </a>
-          <a class="btn btn--outline" href="/wiki/unlock-streaming-guide/">分流指南</a>
+          {detailSlugs.has(tool.id) ? (
+            <a class="btn btn--outline" href={`/ai-tools/${tool.id}/`}>深度教程</a>
+          ) : (
+            <a class="btn btn--outline" href="/wiki/unlock-streaming-guide/">分流指南</a>
+          )}
         </div>
       </article>
     ))}
